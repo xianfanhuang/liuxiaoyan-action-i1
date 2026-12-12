@@ -2,7 +2,45 @@ import {existsSync,readFileSync,writeFileSync,renameSync,mkdirSync} from 'node:f
 import {dirname} from 'node:path';
 import {fsrs,createEmptyCard,Rating} from '../vendor/ts-fsrs/index.mjs';
 import {allBookWords,requireBook} from './wordbooks.mjs';
-import {ANSWER_MODES,isChoice} from './choice-questions.mjs';
+import {ANSWER_MODES,isChoice,shortMeaning} from './choice-questions.mjs';
+
+// i+1 batching helpers -------------------------------------------------------
+// Comprehending a batch gets harder than the words in it: three words that look
+// alike (consider / considerable / considering) or share the same first sense
+// read as near-duplicates for a beginner eye. Keep one "new idea" per slot.
+const stem = word => String(word?.word ?? word ?? '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);
+const senseTokens = word =>
+  new Set(
+    String(word.meaning ?? '')
+      .split(/[；;]/)
+      .flatMap(group => group.replace(/^\s*[a-z]{1,6}\.\s*/i, '').split(/[,，、\/\n]/))
+      .map(x => x.replace(/\s+/g, '').trim())
+      .filter(Boolean)
+  );
+const nearDuplicate = (a, b) => {
+  if (stem(a) === stem(b)) return true;
+  if (shortMeaning(a).replace(/\s+/g, '') === shortMeaning(b).replace(/\s+/g, '')) return true;
+  const x = senseTokens(a);
+  const y = senseTokens(b);
+  let hit = 0;
+  for (const item of y) if (x.has(item)) hit += 1;
+  const smaller = Math.min(x.size, y.size) || 1;
+  return hit >= 2 || hit / smaller >= 0.6;
+};
+export const batchWords = (rows, size) => {
+  const picked = [];
+  const skipped = [];
+  for (const word of rows) {
+    if (picked.length >= size) break;
+    if (picked.some(x => nearDuplicate(x, word))) skipped.push(word);
+    else picked.push(word);
+  }
+  for (const word of skipped) {
+    if (picked.length >= size) break;
+    picked.push(word);
+  }
+  return picked;
+};
 
 const scheduler=fsrs({enable_fuzz:false,enable_short_term:true,request_retention:0.9,maximum_interval:365});
 const DAY=86400000;
@@ -122,9 +160,16 @@ export class StudyPlanner {
     const wrong=w=>this.data.evidence[w.id]?.unresolved||cards[w.id]?.lastRating===Rating.Again||(!cards[w.id]&&(profile.words[w.id]?.attempts??0)>(profile.words[w.id]?.correct??0)&&(profile.words[w.id]?.streak??0)<3);
     const rules={new:w=>!seen(w),due,wrong,saved:w=>saved.has(w.id),all:()=>true};
     const counts=Object.fromEntries(Object.entries(rules).map(([k,fn])=>[k,base.filter(fn).length]));
-    const rows=base.filter(rules[s.source]).sort((a,b)=>s.source==='due'?(new Date(cards[a.id]?.due??profile.words[a.id]?.due??0)-new Date(cards[b.id]?.due??profile.words[b.id]?.due??0))||a.frequency-b.frequency:a.frequency-b.frequency||a.word.localeCompare(b.word));
+    // New words are ordered by nearest known anchor first (same word stem as a
+    // word already met), then by frequency: the closest step above what is known
+    // is the cheapest one to take. Without any known word this reduces to the
+    // original frequency order.
+    const anchors = s.source === 'new' ? new Set(allBookWords(book).filter(seen).map(stem)) : null;
+    const anchorRank = w => (anchors && anchors.has(stem(w)) ? 0 : 1);
+    const rows=base.filter(rules[s.source]).sort((a,b)=>s.source==='due'?(new Date(cards[a.id]?.due??profile.words[a.id]?.due??0)-new Date(cards[b.id]?.due??profile.words[b.id]?.due??0))||a.frequency-b.frequency:anchorRank(a)-anchorRank(b)||a.frequency-b.frequency||a.word.localeCompare(b.word));
     const chapters=Math.max(1,Math.ceil(rows.length/100)),chapter=Math.min(s.chapter,chapters-1);
-    const range=rows.slice(chapter*100,chapter*100+100),pool=range.slice(0,s.batch);
+    const range=rows.slice(chapter*100,chapter*100+100);
+    const pool=s.source==='new'?batchWords(range,s.batch):range.slice(0,s.batch);
     const recallRequired=['due','wrong'].includes(s.source);
     const value={settings:{...s,chapter,recall:recallRequired||s.recall},recallRequired,counts,chapters,available:rows.length,rangeCount:range.length,pool,preview:pool.map(w=>({id:w.id,word:w.word,meaning:w.meaning,phonetic:w.phonetic??''})),sourceLabel:SOURCES[s.source]};
     if(this.selectionCache.size>=24)this.selectionCache.clear();
@@ -139,7 +184,7 @@ export class StudyPlanner {
     let action='done',pool=[],recall=false,title='今日计划已完成',detail='当前没有到期词。下次到期再来复习，也可以进入自主练习。';
     if(today.ready&&!today.checked){action='checkin';title='完成今日打卡';detail='今日总目标已达到。打卡后，仍可继续复习到期词。';}
     else if(due.available){action='review';pool=due.pool;recall=true;title='先复习到期词';detail='按到期时间从早到晚安排；根据中文独立拼写，提示后会穿插复测。';}
-    else if(remaining&&fresh.available){action='learn';pool=fresh.pool.slice(0,remaining);title='学习一组新词';detail='先看词义、听读音并拼写，再遮住英文回忆同一组单词。';}
+    else if(remaining&&fresh.available){action='learn';pool=fresh.pool.slice(0,remaining);title='学习一组新词';detail='先看词义、听读音并拼写，再遮住英文回忆同一组单词；同批已避开词形与词义相近的词。';}
     else if(remaining){action='empty';title='本书暂无未学新词';detail='当前也没有到期词。可以换一本词书，或进入自主练习巩固已学内容。';}
     if(isChoice(this.data.settings.answerMode)&&pool.length)detail='四选一辨认词义，答后查看解析；错题会穿插重练，辨认不计入独立拼写掌握。';
     const value={action,title,detail,book,remaining,due:due.available,newAvailable:fresh.available,recall,pool,
