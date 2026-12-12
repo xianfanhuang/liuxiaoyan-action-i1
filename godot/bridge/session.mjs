@@ -146,6 +146,8 @@ export class Session {
     }else this.save(learning.recordResult(this.profile, record));
     this.result = record;
   }
+  // 低压模式只在学习任务里停表：状态机照常推进，但敌方时钟不消耗。
+  calmStudy(){return !!(this.stage?.studyMode&&!this.stage?.bossMode&&this.study?.data?.settings?.calm);}
   command(action, p = {}) {
     let choiceAnswer=null;
     if(action==='choose'){
@@ -189,7 +191,7 @@ export class Session {
       const waitForNext = choiceRecap && !this.stage.bossMode;
       if (!this.stopped) this.state = this.stage.bossMode
         ? advanceDirector(this.state,dt)
-        : duel.advanceDuel(this.state,recap?Math.max(0,dt-this.cooldown):dt);
+        : duel.advanceDuel(this.state,this.calmStudy()?0:recap?Math.max(0,dt-this.cooldown):dt);
       if (this.cooldown > 0 && !waitForNext && (!(this.stage?.studyMode||this.stage?.bossMode)||!this.stopped)) {
         this.cooldown = Math.max(0,this.cooldown-dt);
         if (this.cooldown <= 0 && !this.state.outcome) {

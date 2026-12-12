@@ -119,9 +119,9 @@ func build_plan(h) -> void:
 		var card=button(h,"",book_rect(i),func():draft_book=id;h.rebuild(),draft_book==id,start_pending,"MobileBook_"+id)
 		card.add_theme_stylebox_override("normal",T.style(Color.TRANSPARENT,T.GREEN if draft_book==id else T.EDGE))
 		card.add_theme_stylebox_override("hover",T.style(Color(T.GREEN,0.05),T.GREEN))
-	for i in 3:
+	for i in Q.MODES.size():
 		var mode=Q.MODES[i]
-		button(h,["拼写单词","选择词义","选择单词"][i],Rect2(x+i*(area+8)/3,204,(area-16)/3,42),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
+		button(h,["拼写","选词义","选单词","听音选义"][i],Rect2(x+i*(area+8)/4,204,(area-24)/4,42),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
 	var half=(area-24)/2
 	for i in 3:
 		var amount=[5,10,15][i]

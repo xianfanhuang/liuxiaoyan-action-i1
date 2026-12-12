@@ -17,6 +17,7 @@ const SupplyShop=preload("res://scripts/supply_shop.gd")
 const ChoiceUI=preload("res://scripts/choice_ui.gd")
 var mobile_ui=preload("res://scripts/mobile_ui.gd").new()
 var choice_controls_stamp=[]
+var listen_audio_token=""
 const ProgressionCenter=preload("res://scripts/progression_center.gd")
 var ledger_page=0
 var level_notice_time=0.0
@@ -1020,9 +1021,10 @@ func draw_battle() -> void:
 	if success_time>0: draw_rect(T.BATTLE_INPUT.grow(3),Color(T.GREEN,minf(1,success_time)),false,2)
 	var remaining=maxf(0,(float(s.nextBotAt)-float(s.elapsed))/1000)
 	panel(Rect2(1000,82,248,36),T.SURFACE,T.RED if remaining<3 else T.EDGE)
-	text_at("总监蓄力" if is_boss else "敌袭倒计时",1014,106,13,T.ORANGE if is_boss else T.MUTED)
-	text_at("%04.1fs" % remaining,1174,107,18,T.RED if remaining<3 else T.TEXT,-1,true)
-	bar(Rect2(32,408,1216,3),remaining*1000,float(data.get("intent",{}).get("interval",14000)),T.RED if remaining<3 else T.GREEN)
+	var calm_study=not is_boss and bool(data.get("study",{}).get("settings",{}).get("calm",false))
+	text_at("低压 · 不计时" if calm_study else "总监蓄力" if is_boss else "敌袭倒计时",1014,106,13,T.MUTED if calm_study else T.ORANGE if is_boss else T.MUTED)
+	text_at("∞" if calm_study else "%04.1fs" % remaining,1174,107,18,T.MUTED if calm_study else T.RED if remaining<3 else T.TEXT,-1,true)
+	bar(Rect2(32,408,1216,3),0.0 if calm_study else remaining*1000,float(data.get("intent",{}).get("interval",14000)),T.GREEN if calm_study else T.RED if remaining<3 else T.GREEN)
 	if skill_banner_time<=0:
 		text_at(feedback if success_time>0 or (fx_kind=="miss" and fx_time>0) else "输入与技能",648,444,13,T.RED if fx_kind=="miss" and fx_time>0 else T.GREEN if success_time>0 else T.MUTED,450)
 	text_at("连续命中 %02d" % s.combo,1112,444,13,T.GREEN if s.combo>=3 else T.MUTED)

@@ -14,9 +14,16 @@
 
 规则：释义重写是幂等的，重复运行不会二次裁剪；干扰项去重仍按精简后的可显示释义判断，已用 1200 次随机四选一生成验证 0 失败。
 
-## 待做（需要 Godot 4.5.1 + 导出模板）
+## v2｜进到画面层：听音选义 + 低压模式
 
-- 听音选义 / 听句挖空（复用 `docs/speech/*.ogg`）
-- 例句区与「一义一例」（`example`/`translation` 字段当前全为空，需要语料来源）
-- 低压模式（去血量与倒计时）
-- 「先输入后产出」的流程顺序调整
+v1 只能改 JS 层。v2 装上 Godot 4.5.1 与同版本 Web 导出模板（`~/.local/share/godot/export_templates/4.5.1.stable/`），确认本机重导出与上游产物逐字节一致（`index.js`/`index.wasm`/两个 worklet 的 md5 相同，仅 `index.html` 里的 pck 体积字段随构建变化），才开始改画面层。
+
+1. **听音选义**：新增答题模式 `listen_meaning`。题目只播音、不显示拼写，选项是中文义项；题干区给「▶ 重听发音」按钮，进入题目时自动播一次。发音复用 `WordSpeech` → `speech/*.ogg`，不新增音频资产。
+2. **低压模式**：学习任务的时钟停走（`calmStudy()` 里把 `advanceDuel` 的 `dt` 传 0），界面倒计时位显示「低压 · 不计时 / ∞」。只作用于学习任务，Boss 百词挑战照常计时。开关在学习中心底部，写入 `study.settings.calm`，与存档一起持久化。
+
+改动文件：`choice-questions.mjs`、`study.mjs`、`session.mjs`、`choice_ui.gd`、`study_center.gd`、`mobile_ui.gd`、`delta_ui.gd`、`action_flow.gd`。导出前对 5 个改动脚本跑了 `--check-only` 语法检查，全部通过。
+
+## 待做
+
+- 例句区：「一义一例」需要语料来源。词库 `example`/`translation` 字段全空，ECDICT 原表也不带例句，得接外部语料或人工撰写，才能上线这个区。
+- 听句挖空（句级音频，现有 `speech/` 只有单词级）

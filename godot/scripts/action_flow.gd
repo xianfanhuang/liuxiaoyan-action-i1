@@ -11,7 +11,7 @@ static func describe(h) -> Dictionary:
 	if (active or (weak and h.page!="books")) and d.get("stage") is Dictionary and d.stage.get("bookMode",false): book=str(d.stage.pack)
 	var name="经典行动"
 	var mode=str(d.get("study",{}).get("settings",{}).get("answerMode","spelling"))
-	var mode_label="选中文意思" if mode=="choose_meaning" else "选英文单词" if mode=="choose_word" else ""
+	var mode_label="选中文意思" if mode=="choose_meaning" else "选英文单词" if mode=="choose_word" else "听音选义" if mode=="listen_meaning" else ""
 	for item in d.get("books",[]):
 		if item.id==book: name=str(item.name)
 	var result={"book":book,"context":name+" · %d 词计划" % d.get("study",{}).get("preview",[]).size(),"action":"plan","label":"确认词单并出击"}

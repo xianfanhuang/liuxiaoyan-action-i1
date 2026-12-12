@@ -21,9 +21,9 @@ static func build(h) -> void:
 	option(h,"今日计划",Rect2(32,206,196,42),func():h.bridge.request("study_settings",{"planMode":"daily"}),daily(h),false,17).name="DailyPlan"
 	option(h,"自主练习",Rect2(240,206,196,42),func():h.bridge.request("study_settings",{"planMode":"custom"}),not daily(h),false,17).name="CustomPlan"
 	option(h,"记忆曲线 / 复习排期",Rect2(1024,80,224,36),func():h.go("memory"),false,false,15)
-	for i in 3:
+	for i in h.ChoiceUI.MODES.size():
 		var mode=h.ChoiceUI.MODES[i]
-		option(h,["拼写单词","看词选义","看义选词"][i],Rect2(460+i*126,206,116,42),func():h.bridge.request("study_settings",{"answerMode":mode}),s.get("answerMode","spelling")==mode,false,15).name="AnswerMode_"+mode
+		option(h,["拼写单词","看词选义","看义选词","听音选义"][i],Rect2(460+i*122,206,114,42),func():h.bridge.request("study_settings",{"answerMode":mode}),s.get("answerMode","spelling")==mode,false,15).name="AnswerMode_"+mode
 	if not daily(h):
 		for i in SOURCES.size():
 			var id=SOURCES[i][0]
@@ -40,6 +40,7 @@ static func build(h) -> void:
 	option(h,"已保存 / 每轮 %d 词" % s.batch,Rect2(48,554,252,36),func():h.BookLibrary.open(h),false,false,15)
 	option(h,"整备干员",Rect2(328,554,172,36),func():h.go("spirits"),false,false,15)
 	option(h,"调整计划",Rect2(1108,394,116,36),func():h.BookLibrary.open(h),false,false,14)
+	option(h,"低压模式（%s）" % ("开" if s.get("calm",false) else "关"),Rect2(512,554,176,36),func():h.bridge.request("study_settings",{"calm":not s.get("calm",false)}),bool(s.get("calm",false)),false,14).name="CalmMode"
 	var label="今日已打卡 ✓" if today.checked else "完成本轮后打卡" if active(h) and today.ready else "完成今日打卡" if today.ready else "距目标还差 %d 词" % maxi(0,int(today.goal-today.count))
 	option(h,label,Rect2(888,450,336,48),func():h.bridge.request("check_in"),true,today.checked or not today.ready or active(h),17).name="StudyCheckIn"
 

@@ -59,7 +59,7 @@ export class StudyPlanner {
   constructor(path=null,now=()=>new Date()){
     this.path=path;this.now=now;this.cache=null;this.memoryCache=null;this.dailyCache=null;
     this.revision=0;this.selectionCache=new Map();this.selectionEpoch='';this.selectionProfile=null;
-    this.data={version:1,settings:{source:'new',pos:'all',chapter:0,batch:10,goal:20,recall:false,planMode:'daily',answerMode:'spelling'},cards:{},days:{},evidence:{}};
+    this.data={version:1,settings:{source:'new',pos:'all',chapter:0,batch:10,goal:20,recall:false,calm:false,planMode:'daily',answerMode:'spelling'},cards:{},days:{},evidence:{}};
     if(path&&existsSync(path)){
       const stored=JSON.parse(readFileSync(path,'utf8'));
       if(stored.version!==1||!stored.cards||!stored.days)throw Error('学习计划文件无法识别，请保留备份后检查。');
@@ -85,6 +85,8 @@ export class StudyPlanner {
       if(!(key==='batch'?[5,10,15]:[5,10,20,30]).includes(p[key]))throw Error('请选择支持的学习数量。');s[key]=p[key];
     }
     if(p.recall!==undefined)s.recall=!!p.recall;
+    // 低压模式：学习任务的计时停走，不因超时受击；Boss 挑战不受影响。
+    if(p.calm!==undefined)s.calm=!!p.calm;
     this.data.settings=s;this.save();
   }
   day(date=this.now()){

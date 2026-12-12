@@ -1,7 +1,7 @@
 extends RefCounted
 const T=preload("res://scripts/design_tokens.gd")
-const MODES=["spelling","choose_meaning","choose_word"]
-const NAMES=["拼写单词","看单词选意思","看意思选单词"]
+const MODES=["spelling","choose_meaning","choose_word","listen_meaning"]
+const NAMES=["拼写单词","看单词选意思","看意思选单词","听发音选意思"]
 static func active(h) -> bool:return h.data.get("choice") is Dictionary and not h.data.get("chanting",false)
 static func option(h,item:Dictionary,index:int,rect:Rect2,size_px:int=16) -> Button:
 	var q:Dictionary=h.data.choice
@@ -30,6 +30,8 @@ static func build(h) -> void:
 		var locked=h.data.choice.answered or h.data.paused or (s.energy<30 if i==0 else s.energy<20 if i==1 else s.tacticUsed or s.normalHits<3 if i==2 else s.energy<100)
 		var b=h.button(label,Rect2(48+i*106,557,98,35),func():h.bridge.request(action if action in ["tactic","chant"] else "prepare",{} if action in ["tactic","chant"] else {"spell":action}),false,locked)
 		b.name=["Surge","Ward","Tactic","Chant"][i];b.add_theme_font_size_override("font_size",12)
+	if h.data.choice.mode=="listen_meaning" and not h.data.choice.answered:
+		h.button("▶ 重听发音",Rect2(48,494,168,40),func():h.battle_audio.enqueue_word({"id":h.data.choice.token,"word":str(h.data.choice.get("speak",""))}),false,h.data.paused).name="ListenReplay"
 	if h.data.choice.answered:h.button("下一题",Rect2(480,557,120,35),func():h.bridge.request("choice_next",{"token":h.data.choice.token}),true,h.data.paused).name="ChoiceNext"
 static func draw(h) -> void:
 	if not active(h):return
@@ -37,10 +39,16 @@ static func draw(h) -> void:
 	h.draw_rect(Rect2(32,420,1216,184),T.INK)
 	h.panel(Rect2(32,420,584,184),T.SURFACE)
 	h.panel(Rect2(632,420,616,184),T.SURFACE)
-	h.text_at("看单词，选择对应意思" if q.mode=="choose_meaning" else "看意思，选择对应单词",48,447,15,T.GREEN)
+	h.text_at("看单词，选择对应意思" if q.mode=="choose_meaning" else "看意思，选择对应单词" if q.mode=="choose_word" else "听发音，选择对应意思",48,447,15,T.GREEN)
 	h.text_at("选择一个答案" if not q.answered else "辨认正确" if q.correct else "正确答案已标绿",648,442,13,T.GREEN if not q.answered or q.correct else T.RED)
 	if q.answered:
 		h.text_at(h.data.lastAnswer.word,48,483,29,T.TEXT,548,true)
 		h.wrapped(h.data.lastAnswer.meaning,Rect2(48,510,548,34),14,T.MUTED)
+	elif q.mode=="listen_meaning":
+		# The spelling stays hidden on purpose: the audio is the prompt.
+		if h.listen_audio_token!=q.token:
+			h.listen_audio_token=q.token
+			h.battle_audio.enqueue_word({"id":q.token,"word":str(q.get("speak",""))})
+		h.text_at("先听发音，再选意思",48,584,13,T.MUTED)
 	else:
 		h.wrapped(q.prompt,Rect2(48,490,548,48),24 if q.mode=="choose_meaning" else 19,T.TEXT)
