@@ -23,7 +23,17 @@ v1 只能改 JS 层。v2 装上 Godot 4.5.1 与同版本 Web 导出模板（`~/.
 
 改动文件：`choice-questions.mjs`、`study.mjs`、`session.mjs`、`choice_ui.gd`、`study_center.gd`、`mobile_ui.gd`、`delta_ui.gd`、`action_flow.gd`。导出前对 5 个改动脚本跑了 `--check-only` 语法检查，全部通过。
 
+## v3｜例句上线：Tatoeba + i+1 门槛
+
+公共语料用 Tatoeba 的公开 API（免密钥），它直接返回「英文句子 + 人工简体中文译文」，天然偏口语，正合「先攻破口语高频」的次序。
+
+- `tools/fetch-examples.mjs` 按 `frequency` 升序取词，三级词库分别采集；四级覆盖前 350 词，六级前 95 词。
+- 选句规则：3–14 词、必须含目标词（变形可退让）、必须有 Hans 中文译文；**词外新词 ≤2、专名 ≤1**，即 i+1 门槛；剔除暴力、政治、侮辱类内容；同分时偏好疑问句与短句。
+- 署名：逐句出处与译者写入 `godot/data/books/examples.json`，许可说明见 `godot/data/books/EXAMPLES.md`（CC BY 2.0 FR）。
+- 界面：学习阶段在词义下方显示英文例句 + 中文译文；回忆阶段不显示（否则等于给答案）；选择题答后解析面板同样补上例句。
+- 重跑只花打分时间（响应缓存在 `.cache/tatoeba/`），扩词量不需要重新抓已抓过的词。
+
 ## 待做
 
-- 例句区：「一义一例」需要语料来源。词库 `example`/`translation` 字段全空，ECDICT 原表也不带例句，得接外部语料或人工撰写，才能上线这个区。
+- 例句覆盖继续向后推进（四级 350→1000、六级、考研），学术类词句会更长，需要单独放宽词数上限
 - 听句挖空（句级音频，现有 `speech/` 只有单词级）

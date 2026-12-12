@@ -1018,6 +1018,12 @@ func draw_battle() -> void:
 				var phonetic=str(data.word.get("phonetic",""))
 				text_at("/"+phonetic+"/" if not phonetic.is_empty() else "听发音，记住含义",48,508,13,T.MUTED)
 				draw_fitted_prompt(str(data.word.meaning),Rect2(48,532,556,22),14,T.MUTED)
+				# 一义一例：学习阶段先给一句真实例句，回忆阶段不显示（否则等于给答案）。
+				var example=str(data.word.get("example",""))
+				if not example.is_empty():
+					text_at(example,48,558,13,T.TEXT,556,true)
+					var example_zh=str(data.word.get("translation",""))
+					if not example_zh.is_empty(): text_at(example_zh,48,576,12,T.DIM,556,true)
 	if success_time>0: draw_rect(T.BATTLE_INPUT.grow(3),Color(T.GREEN,minf(1,success_time)),false,2)
 	var remaining=maxf(0,(float(s.nextBotAt)-float(s.elapsed))/1000)
 	panel(Rect2(1000,82,248,36),T.SURFACE,T.RED if remaining<3 else T.EDGE)

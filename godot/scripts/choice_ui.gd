@@ -43,7 +43,13 @@ static func draw(h) -> void:
 	h.text_at("选择一个答案" if not q.answered else "辨认正确" if q.correct else "正确答案已标绿",648,442,13,T.GREEN if not q.answered or q.correct else T.RED)
 	if q.answered:
 		h.text_at(h.data.lastAnswer.word,48,483,29,T.TEXT,548,true)
-		h.wrapped(h.data.lastAnswer.meaning,Rect2(48,510,548,34),14,T.MUTED)
+		h.wrapped(h.data.lastAnswer.meaning,Rect2(48,510,548,28),14,T.MUTED)
+		var answered_word=h.data.get("word",{})
+		var example=str(answered_word.get("example","")) if answered_word is Dictionary else ""
+		if not example.is_empty():
+			h.text_at(example,48,542,12,T.TEXT,548,true)
+			var example_zh=str(answered_word.get("translation",""))
+			if not example_zh.is_empty(): h.text_at(example_zh,48,560,12,T.DIM,548,true)
 	elif q.mode=="listen_meaning":
 		# The spelling stays hidden on purpose: the audio is the prompt.
 		if h.listen_audio_token!=q.token:
