@@ -1,4 +1,4 @@
-# 迭代记录
+# 刘晓艳行动 · i+1 版｜迭代记录
 
 本仓库是 `sqwu/liuxiaoyan-action` 的 fork，改动围绕「可理解输入」（comprehensible input）这条主线做最小侵入式迭代。
 

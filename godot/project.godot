@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="刘晓艳行动"
+config/name="刘晓艳行动 · i+1 版"
+config/description="Comprehensible Input Edition：用 i+1 的可理解输入重新组织背单词。"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/LiuXiaoyanAction-GitHub"
 run/main_scene="res://scenes/boot.tscn"
