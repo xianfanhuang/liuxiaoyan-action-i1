@@ -12,7 +12,7 @@
 
 这个公开仓库用于分享游戏项目、提供版本下载、记录后续更新，也欢迎大家反馈体验和问题。
 
-**[本 fork 在线试玩（Netlify）](https://liuxiaoyan-action.netlify.app)** · **[镜像（GitHub Pages）](https://xianfanhuang.github.io/liuxiaoyan-action/)** · **[上游在线试玩](https://gityuanbao.github.io/liuxiaoyan-action/)** · **[查看所有版本](https://github.com/gityuanbao/liuxiaoyan-action/releases)** · **[反馈问题](https://github.com/gityuanbao/liuxiaoyan-action/issues)**
+**[本 fork 在线试玩（Netlify）](https://liuxiaoyan-action.netlify.app)** · **[镜像（GitHub Pages）](https://xianfanhuang.github.io/liuxiaoyan-action-i1/)** · **[上游在线试玩](https://gityuanbao.github.io/liuxiaoyan-action/)** · **[查看所有版本](https://github.com/gityuanbao/liuxiaoyan-action/releases)** · **[反馈问题](https://github.com/gityuanbao/liuxiaoyan-action/issues)**
 
 ## 为什么叫 i+1
 
@@ -41,7 +41,7 @@
 
 ### 方式一：直接在线试玩（推荐）
 
-打开 **[刘晓艳行动网页版](https://gityuanbao.github.io/liuxiaoyan-action/)**，等待页面显示“整备完成”，再点击“开始行动”。首次打开需要加载游戏资源。手机游玩时请横屏使用。
+打开 **[刘晓艳行动网页版](https://liuxiaoyan-action.netlify.app)**，等待页面显示“整备完成”，再点击“开始行动”。首次打开需要加载游戏资源。手机游玩时请横屏使用。
 
 在线试玩无需安装 Python、Godot 或 Node.js，也不用在电脑上启动服务。分享给朋友时，直接发送这个在线试玩链接即可。
 
@@ -78,7 +78,7 @@
 1. 下载并解压项目，或克隆仓库：
 
    ```bash
-   git clone https://github.com/gityuanbao/liuxiaoyan-action.git
+   git clone https://github.com/xianfanhuang/liuxiaoyan-action-i1.git
    ```
 
 2. 在 Godot 项目管理器中导入 `godot/project.godot`。
@@ -156,7 +156,7 @@ node tools/fetch-examples.mjs --book cet4 --limit 600   # 例句采集，响应�
 
 这是本机服务地址，需要先按“方式二”启动服务，并保持终端开启。如果终端没有显示服务已启动，先检查 Python 是否可用，以及当前目录中是否有 `docs` 文件夹。浏览器地址栏应只有 `http://127.0.0.1:8000/`，不要包含星号或说明文字。
 
-想直接游玩，可以打开 [在线试玩入口](https://gityuanbao.github.io/liuxiaoyan-action/)，无需启动本机服务。
+想直接游玩，可以打开 [在线试玩入口](https://liuxiaoyan-action.netlify.app)，无需启动本机服务。
 
 **Godot 提示找不到 Node.js 或玩法服务未连接？**
 
