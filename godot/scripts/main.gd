@@ -387,8 +387,8 @@ func _draw() -> void:
 	draw_rect(Rect2(0,0,1280,64),T.DEEP)
 	draw_line(Vector2(32,63),Vector2(1248,63),T.EDGE)
 	if page == "home":
-		text_at("刘晓艳行动", 32, 41, T.FONT_LABEL)
-		text_at("战术学习终端", 160, 39, T.FONT_SMALL, T.MUTED)
+		text_at("刘晓艳行动 · i+1 版", 32, 41, T.FONT_LABEL)
+		text_at("战术学习终端", 246, 39, T.FONT_SMALL, T.MUTED)
 	else: text_at("刘晓艳行动  /  " + {"map":"远征航路","battle":"拼写交战","collection":"词汇仓库","spirits":"出战搭配","arsenal":"补给整备","result":"战后报告"}.get(page,""),148,39,T.FONT_BODY)
 	text_at("本地已连接" if bridge and bridge.ready_to_play else "正在连接…", 875, 38, T.FONT_SMALL, T.GREEN if bridge and bridge.ready_to_play else T.ORANGE)
 	for i in 4: draw_rect(Rect2(1165+i*6,35-i*4,3,6+i*4),T.GREEN)
@@ -420,9 +420,10 @@ func _draw() -> void:
 
 func draw_home() -> void:
 	text_at("远征基地 / 01",48,112,T.FONT_SMALL,T.ORANGE)
-	text_at("XIAOYAN / OPS",48,185,T.FONT_TITLE,T.ORANGE,-1,true)
+	text_at("XIAOYAN / OPS · I+1",48,185,T.FONT_TITLE,T.ORANGE,-1,true)
 	text_at("刘晓艳行动",46,250,T.FONT_HERO)
 	text_at("把每一个词，打进记忆。",48,278,T.FONT_BODY,T.MUTED)
+	text_at("i+1 版｜可理解输入 · 一次只多一个未知点",48,306,T.FONT_SMALL,T.ORANGE)
 	panel(Rect2(380,96,596,470),T.DEEP)
 	backdrop(Rect2(382,150,592,416))
 	text_at("整备区",404,128,T.FONT_LABEL)

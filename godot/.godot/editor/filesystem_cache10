@@ -881,7 +881,7 @@ design_tokens.gd::GDScript::6739047904976548476::1797084416::0::1::::DesignToken
 director_boss.gd::GDScript::7949252080273035844::1797084416::0::1::::<>RefCounted<><>0<>0<><>::
 director_portrait.gd::GDScript::8861218952018319637::1797084416::0::1::::<>RefCounted<><>0<>0<><>::
 game_bridge.gd::GDScript::4360361936872949735::1797084416::0::1::::GameBridge<>Node<><>0<>0<><>::
-main.gd::GDScript::8758361512991906577::1797084416::0::1::::<>Control<><>0<>0<><>::
+main.gd::GDScript::8758361512991906577::1797091715::0::1::::<>Control<><>0<>0<><>::
 memory_center.gd::GDScript::3906397664001556877::1797084416::0::1::::<>RefCounted<><>0<>0<><>::
 mobile_ui.gd::GDScript::4287648654756414734::1797085679::0::1::::<>RefCounted<><>0<>0<><>::
 mode_selector.gd::GDScript::5801880923343701752::1797084416::0::1::::<>RefCounted<><>0<>0<><>::
