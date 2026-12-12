@@ -95,7 +95,8 @@ func build(h) -> void:
 		"spirits":build_operators(h)
 		"progression","arsenal","supplies":build_growth(h)
 		"sound","voices":
-			var controls=[["游戏音效",h.battle_audio.effects_enabled,func():h.battle_audio.toggle_effects();h.rebuild()],["单词读音",h.battle_audio.words_enabled,func():h.battle_audio.toggle_words();h.rebuild()],["总监语音",h.mentor_voice.enabled,func():h.mentor_voice.toggle();h.rebuild()],["减少动效",h.slow_motion,func():h.slow_motion=not h.slow_motion;h.rebuild()]]
+			var calm_on=bool(h.data.get("study",{}).get("settings",{}).get("calm",false))
+			var controls=[["游戏音效",h.battle_audio.effects_enabled,func():h.battle_audio.toggle_effects();h.rebuild()],["单词读音",h.battle_audio.words_enabled,func():h.battle_audio.toggle_words();h.rebuild()],["总监语音",h.mentor_voice.enabled,func():h.mentor_voice.toggle();h.rebuild()],["减少动效",h.slow_motion,func():h.slow_motion=not h.slow_motion;h.rebuild()],["低压模式（学习不计时）",calm_on,func():h.bridge.request("study_settings",{"calm":not calm_on});h.rebuild()]]
 			for i in controls.size():button(h,controls[i][0]+("：开" if controls[i][1] else "：关"),Rect2(16 if portrait else 16+(i%2)*w/2,100+(i if portrait else i/2)*60,w-32 if portrait else w/2-24,48),controls[i][2],controls[i][1])
 		"memory","collection":
 			button(h,"复习到期词",Rect2(16,ht-106,w-32,48),func():h.bridge.request("review_start"),true,h.data.get("memory",{}).get("due",0)==0)
@@ -155,6 +156,8 @@ func build_battle(h) -> void:
 		for i in 4:
 			var option=Q.option(h,h.data.choice.options[i],i,r.options[i],17)
 			option.tooltip_text="";option.focus_mode=Control.FOCUS_NONE
+		if h.data.choice.mode=="listen_meaning" and not h.data.choice.answered:
+			button(h,"▶ 重听发音",Rect2(r.next.position.x-140,r.next.position.y,132,r.next.size.y),func():h.battle_audio.enqueue_word({"id":h.data.choice.token,"word":str(h.data.choice.get("speak",""))}),false,h.data.paused,"MobileListenReplay")
 		button(h,"下一题" if h.data.choice.answered else "请选择一个答案",r.next,func():h.bridge.request("choice_next",{"token":h.data.choice.token}),true,not h.data.choice.answered or h.data.paused,"ChoiceNext")
 	else:
 		var rect:Rect2=r.options[0]
@@ -365,9 +368,20 @@ func draw_battle(h) -> void:
 	var q=h.data.get("choice")
 	h.panel(r.question,T.SURFACE)
 	if q is Dictionary:
-		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词"
+		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词" if q.mode=="choose_word" else "听发音，选择意思"
 		h.text_at("答对了" if q.answered and q.correct else "看清正确答案" if q.answered else title,r.question.position.x+12,r.question.position.y+23,13,T.GREEN if not q.answered or q.correct else T.RED)
-		label(h,(h.data.lastAnswer.word+" · "+str(h.data.lastAnswer.meaning).split(";")[0].split("；")[0]) if q.answered else q.prompt,Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),14 if q.answered else 19 if q.mode=="choose_word" else 27,T.TEXT)
+		if q.mode=="listen_meaning" and not q.answered:
+			# 拼写不上屏：题目只有声音，进入题目自动播一次，可点重听。
+			if h.listen_audio_token!=q.token:
+				h.listen_audio_token=q.token
+				h.battle_audio.enqueue_word({"id":q.token,"word":str(q.get("speak",""))})
+			label(h,"先听发音，再选意思",Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),15,T.MUTED)
+		else:
+			label(h,(h.data.lastAnswer.word+" · "+str(h.data.lastAnswer.meaning).split(";")[0].split("；")[0]) if q.answered else q.prompt,Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),14 if q.answered else 19 if q.mode=="choose_word" else 27,T.TEXT)
+			if q.answered:
+				var answered=h.data.get("word")
+				if answered is Dictionary and not str(answered.get("example","")).is_empty():
+					h.text_at(str(answered.get("example","")),r.question.position.x+12,r.question.position.y+80,10,T.DIM,r.question.size.x-24,true)
 	else:
 		h.text_at("输入短语释放大招" if h.data.get("chanting",false) else "拼写正确" if h.data.get("answerFeedback",false) else "根据提示拼写",r.question.position.x+12,r.question.position.y+22,12,T.GREEN)
 		label(h,str(h.data.get("prompt","")),Rect2(r.question.position+Vector2(12,30),r.question.size-Vector2(24,38)),22 if str(h.data.get("prompt","")).length()<20 else 15,T.TEXT)
