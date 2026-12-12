@@ -2,11 +2,13 @@
 
 **把背单词变成一场行动。**
 
+> **本仓库是 `captain` 的 fork。** 上游是 [sqwu/liuxiaoyan-action](https://github.com/sqwu/liuxiaoyan-action)，游戏由 **Git源宝团队** 制作并完整开源——玩法、美术、词库、语音、Godot 工程都是他们的成果，这里只是站在他们的肩膀上做学习体验的迭代。**感谢原作者把这样一款作品完整交出来**，也感谢他们把构建与导出流程写得足够清楚，让后续改动有据可依。上游原始说明保留在 [README.original.md](README.original.md)，版权与许可文件一字未改。
+
 刘晓艳行动是一款把英语单词学习融入闯关战斗的游戏，由 Git源宝团队制作。选择四级、六级或考研词书，通过拼写和四选一练习完成训练，在战斗中积累经验、获得哈弗币，并按学习计划持续复习。
 
 这个公开仓库用于分享游戏项目、提供版本下载、记录后续更新，也欢迎大家反馈体验和问题。
 
-**[在线试玩](https://gityuanbao.github.io/liuxiaoyan-action/)** · **[下载 v51 完整项目包](https://github.com/gityuanbao/liuxiaoyan-action/releases/download/v51/liuxiaoyan-action-v51-godot-github.zip)** · **[查看所有版本](https://github.com/gityuanbao/liuxiaoyan-action/releases)** · **[反馈问题](https://github.com/gityuanbao/liuxiaoyan-action/issues)**
+**[本 fork 在线试玩（Netlify）](https://liuxiaoyan-action.netlify.app)** · **[镜像（GitHub Pages）](https://xianfanhuang.github.io/liuxiaoyan-action/)** · **[上游在线试玩](https://gityuanbao.github.io/liuxiaoyan-action/)** · **[下载 v51 完整项目包](https://github.com/gityuanbao/liuxiaoyan-action/releases/download/v51/liuxiaoyan-action-v51-godot-github.zip)** · **[查看所有版本](https://github.com/gityuanbao/liuxiaoyan-action/releases)** · **[反馈问题](https://github.com/gityuanbao/liuxiaoyan-action/issues)**
 
 > 当前版本：**v51（Godot）**。可直接在线试玩，也可下载完整源码、素材、词库、语音和已导出的网页版，在本机运行或继续开发。当前未提供独立的 Windows `.exe` 安装包。
 
@@ -94,6 +96,26 @@
 
 以上为各词书的词条数，不同词书之间可能包含相同单词。
 
+## 本 fork 改了什么
+
+改动主线只有一条：**可理解输入**（comprehensible input）。原来的训练以“输出”为主——看中文拼英文、看词选义；学习者必须在信息不足的情况下硬凑答案。这个 fork 把重心往前挪，先让输入变得可理解，再要求输出。
+
+**v1 · 把输入变干净**
+- 词库释义按词性分组精简：每条最多 3 个词性、每词性 2–3 个义项，去掉 `[计]`、`DOS外部命令:` 一类领域噪声。14,034 条词目里有 9,479 条被重写，平均长度 30.7 → 20.2 字。
+- 同一批新词避开词形相近（consider / considerable）与义项重叠的词，一批只留一个“新点”。
+- 新词优先挑与已学词同词根的，再按词频升序；零基础时自动退化为原词频顺序。
+
+**v2 · 进到画面层**
+- **听音选义**：新增答题模式，题目只播音、不显示拼写，选项是中文义项，题干区可「重听发音」。复用原有的单词发音资源，没有新增音频。
+- **低压模式**：学习任务的敌方时钟停走，倒计时位显示「低压 · 不计时」。只作用于学习任务，百词挑战照常计时；开关写在存档里。
+
+**v3 · 例句上线**
+- 例句与译文来自 [Tatoeba](https://tatoeba.org) 公开 API（CC BY 2.0 FR），逐句署名见 `godot/data/books/examples.json`，说明见 [EXAMPLES.md](godot/data/books/EXAMPLES.md)。
+- 选句本身也过 i+1 门槛：3–14 词、必须含目标词、必须有简体中文译文、词外新词 ≤2、专名 ≤1，并剔除暴力、政治、侮辱类内容。
+- 学习阶段在词义下显示英文例句 + 中文译文；回忆阶段不显示，因为那是答案。
+
+细节、口径与验证记录见 [ITERATIONS.md](ITERATIONS.md)。
+
 ## 下载与运行
 
 ### 方式一：直接在线试玩（推荐）
@@ -167,6 +189,7 @@ liuxiaoyan-action/
 │   ├── legacy/             # 项目保留的原有玩法代码
 │   └── vendor/             # 随项目提供的第三方依赖
 ├── web/                    # 浏览器适配与构建脚本
+├── tools/                  # 词库与例句的离线处理脚本（释义精简、Tatoeba 采集）
 ├── COPYRIGHT.md            # 项目制作与版权声明
 ├── README.original.md      # v51 压缩包自带的原始说明
 └── README.md
@@ -181,9 +204,26 @@ npm ci
 npm run build
 ```
 
-这会更新 `docs/learning.js`。修改场景、Godot 脚本或美术后，还需在 Godot 中安装与 **4.5.1** 匹配的导出模板，在 **项目 → 导出 → Web** 中按现有预设重新导出到 `docs/index.html`。
+这会更新 `docs/learning.js`。修改场景、Godot 脚本或美术后，还需安装与 **4.5.1** 匹配的导出模板（放到 `~/.local/share/godot/export_templates/4.5.1.stable/`），然后命令行导出：
+
+```bash
+# 语法先过一遍（改过哪些就检查哪些）
+godot --headless --path godot --check-only --script scripts/study_center.gd
+
+# 按现有 Web 预设导出到临时目录，再拷回 docs/（避免误删 docs/ 下的语音与截图）
+mkdir -p /tmp/export
+godot --headless --path godot --export-release "Web" /tmp/export/index.html
+cp -f /tmp/export/* docs/
+```
 
 重新导出后，先用上面的本地 HTTP 服务检查，再提交修改过的源文件与 `docs/`。
+
+词库与例句是离线处理，跑完要重新执行 `npm run build` 才会进 `learning.js`：
+
+```bash
+node tools/trim-meanings.mjs                 # 释义精简（幂等）
+node tools/fetch-examples.mjs --book cet4 --limit 600   # 例句采集，响应缓存到 .cache/tatoeba/
+```
 
 ## 常见问题
 
@@ -209,8 +249,11 @@ npm run build
 
 **Git源宝团队制作。** 项目制作署名见 [版权声明](COPYRIGHT.md)。
 
+本 fork 的迭代、词库清洗与例句采集由 **captain** 完成；游戏本体的著作权仍归 **Git源宝团队**，本仓库不改变上游的授权范围。再一次感谢原作者把完整工程、素材与词库一起开源——没有这个前提，上面这些改动一行都无从谈起。
+
 - 词典、复习算法及依赖说明：[godot/OPEN_SOURCE.md](godot/OPEN_SOURCE.md)。
 - 图片、人物、音视频及其他素材出处：[godot/ASSET_SOURCES.md](godot/ASSET_SOURCES.md)。
 - 第三方许可与声明：[docs/licenses/](docs/licenses/)。
+- 例句语料（Tatoeba，CC BY 2.0 FR）的逐句署名与许可说明：[godot/data/books/EXAMPLES.md](godot/data/books/EXAMPLES.md)。
 
 仓库保留原项目的版权及许可文件；第三方代码和素材适用各自的许可条款。
