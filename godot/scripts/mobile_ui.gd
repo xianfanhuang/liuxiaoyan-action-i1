@@ -265,7 +265,8 @@ func draw(h) -> void:
 		h.text_at("学习行动" if h.page=="battle" else "行动结算",116,31,17,T.TEXT)
 	else:
 		if h.textures.has("brand_icon"):h.draw_texture_rect(h.textures.brand_icon,Rect2(20,9,30,30),false)
-		if h.textures.has("brand_wordmark"):h.draw_texture_rect(h.textures.brand_wordmark,Rect2(58,17,112,22),false)
+		h.text_at("刘晓艳行动",58,33,18,T.TEXT)
+		h.text_at("i+1 版",150,32,11,T.GREEN)
 	if not h.bridge or not h.bridge.ready_to_play:label(h,"正在整备学习计划…",Rect2(24,130,w-48,80),22);return
 	if h.page!="battle":
 		h.CurrencyUI.amount(h,int(h.data.recruitment.coins),Vector2(w-175,31),13,T.TEXT,false,17)

@@ -860,8 +860,9 @@ func _draw() -> void:
 	draw_line(Vector2(32,63),Vector2(1248,63),T.EDGE)
 	if not startup_locked:
 		draw_texture_rect(textures["brand_icon"],T.BRAND_ICON_RECT,false)
-		draw_texture_rect(textures["brand_wordmark"],T.BRAND_WORDMARK_RECT,false)
-		text_at("●" if bridge.ready_to_play else "○",212,38,12,T.GREEN)
+		text_at("刘晓艳行动",84,44,24,T.TEXT)
+		text_at("i+1 版",206,43,13,T.GREEN)
+		text_at("●" if bridge.ready_to_play else "○",262,38,12,T.GREEN)
 	match page:
 		"modes":ModeSelector.draw(self)
 		"home": draw_home()
