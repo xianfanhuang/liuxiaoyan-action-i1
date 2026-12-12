@@ -4,7 +4,7 @@
 
 把背单词变成一场“刚好难一点点”的行动。
 
-> **本仓库是 `captain` 的 fork，定位是 i+1 版。** 上游是 [sqwu/liuxiaoyan-action](https://github.com/sqwu/liuxiaoyan-action)，游戏由 **Git源宝团队** 制作并完整开源——玩法、美术、词库、语音、Godot 工程都是他们的成果，这里只是站在他们的肩膀上重排学习体验。**感谢原作者把这样一款作品完整交出来**，也感谢他们把构建与导出流程写得足够清楚，让后续改动有据可依。上游原始说明保留在 [README.original.md](README.original.md)，版权与许可文件一字未改。
+> **本仓库是 [captain](https://github.com/xianfanhuang) 的 fork，定位是 i+1 版。** 上游是 [sqwu/liuxiaoyan-action](https://github.com/sqwu/liuxiaoyan-action)，游戏由 **Git源宝团队** 制作并完整开源——玩法、美术、词库、语音、Godot 工程都是他们的成果，这里只是站在他们的肩膀上重排学习体验。**感谢原作者把这样一款作品完整交出来**，也感谢他们把构建与导出流程写得足够清楚，让后续改动有据可依。上游原始说明保留在 [README.original.md](README.original.md)，版权与许可文件一字未改。
 
 刘晓艳行动是一款把英语单词学习融入闯关战斗的游戏，由 Git源宝团队制作。选择四级、六级或考研词书，通过拼写和四选一练习完成训练，在战斗中积累经验、获得哈弗币，并按学习计划持续复习。
 
@@ -168,7 +168,7 @@ node tools/fetch-examples.mjs --book cet4 --limit 600   # 例句采集，响应�
 
 **Git源宝团队制作。** 项目制作署名见 [版权声明](COPYRIGHT.md)。
 
-本 fork 的迭代、词库清洗与例句采集由 **captain** 完成；游戏本体的著作权仍归 **Git源宝团队**，本仓库不改变上游的授权范围。再一次感谢原作者把完整工程、素材与词库一起开源——没有这个前提，上面这些改动一行都无从谈起。
+本 fork 的迭代、词库清洗与例句采集由 [**captain**](https://github.com/xianfanhuang) 完成；游戏本体的著作权仍归 **Git源宝团队**，本仓库不改变上游的授权范围。再一次感谢原作者把完整工程、素材与词库一起开源——没有这个前提，上面这些改动一行都无从谈起。
 
 - 词典、复习算法及依赖说明：[godot/OPEN_SOURCE.md](godot/OPEN_SOURCE.md)。
 - 图片、人物、音视频及其他素材出处：[godot/ASSET_SOURCES.md](godot/ASSET_SOURCES.md)。
