@@ -883,6 +883,18 @@ func _draw() -> void:
 	text_at("刘晓艳行动  /  四级 · 六级 · 考研",32,711,11,T.MUTED)
 	text_at("ESC 暂停 / 返回       F11 全屏",1006,711,11,T.MUTED)
 
+func ai_ask(word: String, meaning: String) -> void:
+	bridge.request("ai_explain", {"word": word, "meaning": meaning})
+	rebuild()
+	if not bool(data.get("ai", {}).get("configured", false)): return
+	for i in 15:
+		await get_tree().create_timer(1.0).timeout
+		bridge.request("state")
+		await get_tree().create_timer(0.3).timeout
+		var phase = str(data.get("ai", {}).get("state", ""))
+		rebuild()
+		if phase in ["done", "error"]: return
+
 func draw_communications() -> void:
 	ActionFlow.draw(self)
 	Communications.draw(self)

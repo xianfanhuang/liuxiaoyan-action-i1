@@ -33,6 +33,7 @@ static func build(h) -> void:
 	if h.data.choice.mode=="listen_meaning" and not h.data.choice.answered:
 		h.button("▶ 重听发音",Rect2(48,494,168,40),func():h.battle_audio.enqueue_word({"id":h.data.choice.token,"word":str(h.data.choice.get("speak",""))}),false,h.data.paused).name="ListenReplay"
 	if h.data.choice.answered:h.button("下一题",Rect2(480,557,120,35),func():h.bridge.request("choice_next",{"token":h.data.choice.token}),true,h.data.paused).name="ChoiceNext"
+	if h.data.choice.answered and bool(h.data.get("ai",{}).get("configured",false)):h.button("AI 讲解",Rect2(612,557,120,35),func():h.ai_ask(str(h.data.lastAnswer.word),str(h.data.lastAnswer.meaning)),false,h.data.paused).name="AiExplain"
 static func draw(h) -> void:
 	if not active(h):return
 	var q:Dictionary=h.data.choice
@@ -45,11 +46,21 @@ static func draw(h) -> void:
 		h.text_at(h.data.lastAnswer.word,48,483,29,T.TEXT,548,true)
 		h.wrapped(h.data.lastAnswer.meaning,Rect2(48,510,548,28),14,T.MUTED)
 		var answered_word=h.data.get("word",{})
-		var example=str(answered_word.get("example","")) if answered_word is Dictionary else ""
-		if not example.is_empty():
-			h.text_at(example,48,542,12,T.TEXT,548,true)
-			var example_zh=str(answered_word.get("translation",""))
-			if not example_zh.is_empty(): h.text_at(example_zh,48,560,12,T.DIM,548,true)
+		var ai=h.data.get("ai",{})
+		var ai_same=str(ai.get("word",""))==str(h.data.lastAnswer.word)
+		var ai_done=ai_same and str(ai.get("state",""))=="done"
+		if ai_done:
+			h.wrapped(str(ai.get("text","")),Rect2(48,542,548,56),11,T.GREEN)
+		else:
+			var example=str(answered_word.get("example","")) if answered_word is Dictionary else ""
+			if not example.is_empty():
+				h.text_at(example,48,542,12,T.TEXT,548,true)
+				var example_zh=str(answered_word.get("translation",""))
+				if not example_zh.is_empty(): h.text_at(example_zh,48,560,12,T.DIM,548,true)
+			if ai_same and str(ai.get("state",""))=="loading":
+				h.text_at("AI 讲解 · 生成中…",48,586,11,T.MUTED,548,true)
+			elif ai_same and str(ai.get("state","")) in ["error","unconfigured"]:
+				h.text_at("AI 讲解 · "+str(ai.get("text","")),48,586,11,T.RED,548,true)
 	elif q.mode=="listen_meaning":
 		# The spelling stays hidden on purpose: the audio is the prompt.
 		if h.listen_audio_token!=q.token:

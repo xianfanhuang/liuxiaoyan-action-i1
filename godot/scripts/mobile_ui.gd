@@ -173,6 +173,11 @@ func build_battle(h) -> void:
 		if h.data.choice.mode=="listen_meaning" and not h.data.choice.answered:
 			button(h,"▶ 重听发音",Rect2(r.next.position.x-140,r.next.position.y,132,r.next.size.y),func():h.battle_audio.enqueue_word({"id":h.data.choice.token,"word":str(h.data.choice.get("speak",""))}),false,h.data.paused,"MobileListenReplay")
 		button(h,"下一题" if h.data.choice.answered else "请选择一个答案",r.next,func():h.bridge.request("choice_next",{"token":h.data.choice.token}),true,not h.data.choice.answered or h.data.paused,"ChoiceNext")
+		if h.data.choice.answered and bool(h.data.get("ai",{}).get("configured",false)):
+			button(h,"AI 讲解" if str(h.data.get("ai",{}).get("state",""))!="done" else "收起讲解",Rect2(r.next.position.x-140,r.next.position.y,132,r.next.size.y),func():
+				if str(h.data.get("ai",{}).get("state",""))=="done":h.bridge.request("ai_clear")
+				else:h.ai_ask(str(h.data.lastAnswer.word),str(h.data.lastAnswer.meaning))
+				,false,h.data.paused,"MobileAiExplain")
 	else:
 		var rect:Rect2=r.options[0]
 		var new_field=not is_instance_valid(h.field)
@@ -377,6 +382,11 @@ func draw_battle(h) -> void:
 	h.bar(Rect2(scene.position+Vector2(8,8),Vector2(scene.size.x*0.42,4)),s.playerHp,140,T.GREEN)
 	h.bar(Rect2(scene.position+Vector2(scene.size.x*0.55,8),Vector2(scene.size.x*0.42-8,4)),s.botHp,s.enemyMaxHp,T.RED)
 	h.draw_rect(Rect2(scene.position+Vector2(0,scene.size.y-24),Vector2(scene.size.x,24)),Color(0.03,0.06,0.04,0.72))
+	var ai=h.data.get("ai",{})
+	if str(ai.get("state",""))=="done" and str(ai.get("word",""))==str(h.data.get("lastAnswer",{}).get("word","")):
+		var box=Rect2(scene.position.x+8,scene.position.y+scene.size.y-104,scene.size.x-16,78)
+		h.draw_rect(box,Color(0.02,0.05,0.03,0.88))
+		h.wrapped(str(ai.get("text","")),Rect2(box.position+Vector2(10,8),box.size-Vector2(20,14)),11,T.GREEN)
 	h.text_at("生命 %d" % s.playerHp,scene.position.x+8,scene.end.y-8,12,T.TEXT)
 	h.text_at("敌方 %d" % s.botHp,scene.end.x-90,scene.end.y-8,12,T.TEXT)
 	var q=h.data.get("choice")
