@@ -120,9 +120,13 @@ func build_plan(h) -> void:
 		var card=button(h,"",book_rect(i),func():draft_book=id;h.rebuild(),draft_book==id,start_pending,"MobileBook_"+id)
 		card.add_theme_stylebox_override("normal",T.style(Color.TRANSPARENT,T.GREEN if draft_book==id else T.EDGE))
 		card.add_theme_stylebox_override("hover",T.style(Color(T.GREEN,0.05),T.GREEN))
+	# 五种训练方式同一排：拼写 / 选词义 / 选单词 / 听音选义 / 听音选图。
+	var mode_short=["拼写","选词义","选单词","听音选义","听音选图"]
+	var mw=(area-32)/5
 	for i in Q.MODES.size():
 		var mode=Q.MODES[i]
-		button(h,["拼写","选词义","选单词","听音选义"][i],Rect2(x+i*(area+8)/4,204,(area-24)/4,42),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
+		var mb=button(h,mode_short[i],Rect2(x+i*(mw+8),204,mw,42),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
+		mb.add_theme_font_size_override("font_size",12 if mode_short[i].length()>3 else 14)
 	var half=(area-24)/2
 	# 每轮词数：5/10/15 一组，同一比例 ×10 得到 50/100/150。
 	var bboost=draft_batch>15
@@ -170,7 +174,7 @@ func build_battle(h) -> void:
 		for i in 4:
 			var option=Q.option(h,h.data.choice.options[i],i,r.options[i],17)
 			option.tooltip_text="";option.focus_mode=Control.FOCUS_NONE
-		if h.data.choice.mode=="listen_meaning" and not h.data.choice.answered:
+		if h.data.choice.mode in ["listen_meaning","listen_picture"] and not h.data.choice.answered:
 			button(h,"▶ 重听发音",Rect2(r.next.position.x-140,r.next.position.y,132,r.next.size.y),func():h.battle_audio.enqueue_word({"id":h.data.choice.token,"word":str(h.data.choice.get("speak",""))}),false,h.data.paused,"MobileListenReplay")
 		button(h,"下一题" if h.data.choice.answered else "请选择一个答案",r.next,func():h.bridge.request("choice_next",{"token":h.data.choice.token}),true,not h.data.choice.answered or h.data.paused,"ChoiceNext")
 		if h.data.choice.answered and bool(h.data.get("ai",{}).get("configured",false)):
@@ -392,14 +396,14 @@ func draw_battle(h) -> void:
 	var q=h.data.get("choice")
 	h.panel(r.question,T.SURFACE)
 	if q is Dictionary:
-		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词" if q.mode=="choose_word" else "听发音，选择意思"
+		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词" if q.mode=="choose_word" else "听发音，选择图片" if q.mode=="listen_picture" else "听发音，选择意思"
 		h.text_at("答对了" if q.answered and q.correct else "看清正确答案" if q.answered else title,r.question.position.x+12,r.question.position.y+23,13,T.GREEN if not q.answered or q.correct else T.RED)
-		if q.mode=="listen_meaning" and not q.answered:
+		if q.mode in ["listen_meaning","listen_picture"] and not q.answered:
 			# 拼写不上屏：题目只有声音，进入题目自动播一次，可点重听。
 			if h.listen_audio_token!=q.token:
 				h.listen_audio_token=q.token
 				h.battle_audio.enqueue_word({"id":q.token,"word":str(q.get("speak",""))})
-			label(h,"先听发音，再选意思",Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),15,T.MUTED)
+			label(h,"先听发音，再选图片" if q.mode=="listen_picture" else "先听发音，再选意思",Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),15,T.MUTED)
 		else:
 			label(h,(h.data.lastAnswer.word+" · "+str(h.data.lastAnswer.meaning).split(";")[0].split("；")[0]) if q.answered else q.prompt,Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),14 if q.answered else 19 if q.mode=="choose_word" else 27,T.TEXT)
 			if q.answered:

@@ -21,9 +21,11 @@ static func build(h) -> void:
 	option(h,"今日计划",Rect2(32,206,196,42),func():h.bridge.request("study_settings",{"planMode":"daily"}),daily(h),false,17).name="DailyPlan"
 	option(h,"自主练习",Rect2(240,206,196,42),func():h.bridge.request("study_settings",{"planMode":"custom"}),not daily(h),false,17).name="CustomPlan"
 	option(h,"记忆曲线 / 复习排期",Rect2(1024,80,224,36),func():h.go("memory"),false,false,15)
+	# 五种训练方式：最后一种是「听音选图」，题面只有声音，选项只有图。
 	for i in h.ChoiceUI.MODES.size():
 		var mode=h.ChoiceUI.MODES[i]
-		option(h,["拼写单词","看词选义","看义选词","听音选义"][i],Rect2(460+i*122,206,114,42),func():h.bridge.request("study_settings",{"answerMode":mode}),s.get("answerMode","spelling")==mode,false,15).name="AnswerMode_"+mode
+		var mode_label=["拼写单词","看词选义","看义选词","听音选义","听音选图"][i]
+		option(h,mode_label,Rect2(460+i*116,206,108,42),func():h.bridge.request("study_settings",{"answerMode":mode}),s.get("answerMode","spelling")==mode,false,13 if mode_label.length()>4 else 15).name="AnswerMode_"+mode
 	if not daily(h):
 		for i in SOURCES.size():
 			var id=SOURCES[i][0]

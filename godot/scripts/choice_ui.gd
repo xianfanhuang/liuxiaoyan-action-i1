@@ -1,7 +1,9 @@
 extends RefCounted
 const T=preload("res://scripts/design_tokens.gd")
-const MODES=["spelling","choose_meaning","choose_word","listen_meaning"]
-const NAMES=["拼写单词","看单词选意思","看意思选单词","听发音选意思"]
+const MODES=["spelling","choose_meaning","choose_word","listen_meaning","listen_picture"]
+const NAMES=["拼写单词","看单词选意思","看意思选单词","听发音选意思","听发音选图片"]
+const LISTEN_MODES=["listen_meaning","listen_picture"]
+const E=preload("res://scripts/emoji_tex.gd")
 static func active(h) -> bool:return h.data.get("choice") is Dictionary and not h.data.get("chanting",false)
 static func option(h,item:Dictionary,index:int,rect:Rect2,size_px:int=16) -> Button:
 	var q:Dictionary=h.data.choice
@@ -12,6 +14,23 @@ static func option(h,item:Dictionary,index:int,rect:Rect2,size_px:int=16) -> But
 	b.add_theme_stylebox_override("disabled",T.style(T.SELECTED if edge==T.GREEN else T.DEEP,edge,2 if edge!=T.EDGE else 1))
 	var letter=Label.new();letter.text=["A","B","C","D"][index];letter.position=Vector2(12,0);letter.size=Vector2(24,rect.size.y)
 	letter.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;letter.add_theme_color_override("font_color",edge if edge!=T.EDGE else T.MUTED);letter.add_theme_font_size_override("font_size",17);letter.mouse_filter=Control.MOUSE_FILTER_IGNORE;b.add_child(letter)
+	# 听音选图：选项只有图，不含任何文字（中文和英文拼写都不上屏）。
+	var icon=str(item.get("icon",""))
+	if not icon.is_empty():
+		b.tooltip_text=""
+		var texture=E.tex(icon)
+		var side=minf(rect.size.y-14.0,minf(rect.size.x-58.0,56.0))
+		if texture!=null:
+			var art=TextureRect.new();art.texture=texture
+			art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			art.size=Vector2(side,side);art.position=Vector2(44+maxf(0.0,(rect.size.x-54.0-side)/2.0),(rect.size.y-side)/2.0)
+			art.mouse_filter=Control.MOUSE_FILTER_IGNORE;b.add_child(art)
+		else:
+			# 取不到字形时不留白块，直接显示字母序号，题目仍然可答。
+			var mark=Label.new();mark.text="?";mark.position=Vector2(44,0);mark.size=rect.size-Vector2(54,0)
+			mark.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;mark.add_theme_font_size_override("font_size",18)
+			mark.add_theme_color_override("font_color",T.MUTED);mark.mouse_filter=Control.MOUSE_FILTER_IGNORE;b.add_child(mark)
+		return b
 	var label=Label.new();label.text=item.label;label.position=Vector2(44,7);label.size=rect.size-Vector2(54,14)
 	label.autowrap_mode=TextServer.AUTOWRAP_ARBITRARY;label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;label.clip_text=true
 	label.add_theme_font_override("font",h.font);label.add_theme_font_size_override("font_size",mini(size_px,13) if item.label.length()>28 else size_px);label.add_theme_color_override("font_color",T.TEXT if edge!=T.RED else T.RED);label.mouse_filter=Control.MOUSE_FILTER_IGNORE;b.add_child(label);label.size=rect.size-Vector2(54,14)
@@ -30,7 +49,7 @@ static func build(h) -> void:
 		var locked=h.data.choice.answered or h.data.paused or (s.energy<30 if i==0 else s.energy<20 if i==1 else s.tacticUsed or s.normalHits<3 if i==2 else s.energy<100)
 		var b=h.button(label,Rect2(48+i*106,557,98,35),func():h.bridge.request(action if action in ["tactic","chant"] else "prepare",{} if action in ["tactic","chant"] else {"spell":action}),false,locked)
 		b.name=["Surge","Ward","Tactic","Chant"][i];b.add_theme_font_size_override("font_size",12)
-	if h.data.choice.mode=="listen_meaning" and not h.data.choice.answered:
+	if h.data.choice.mode in LISTEN_MODES and not h.data.choice.answered:
 		h.button("▶ 重听发音",Rect2(48,494,168,40),func():h.battle_audio.enqueue_word({"id":h.data.choice.token,"word":str(h.data.choice.get("speak",""))}),false,h.data.paused).name="ListenReplay"
 	if h.data.choice.answered:h.button("下一题",Rect2(480,557,120,35),func():h.bridge.request("choice_next",{"token":h.data.choice.token}),true,h.data.paused).name="ChoiceNext"
 	if h.data.choice.answered and bool(h.data.get("ai",{}).get("configured",false)):h.button("AI 讲解",Rect2(612,557,120,35),func():h.ai_ask(str(h.data.lastAnswer.word),str(h.data.lastAnswer.meaning)),false,h.data.paused).name="AiExplain"
@@ -40,7 +59,7 @@ static func draw(h) -> void:
 	h.draw_rect(Rect2(32,420,1216,184),T.INK)
 	h.panel(Rect2(32,420,584,184),T.SURFACE)
 	h.panel(Rect2(632,420,616,184),T.SURFACE)
-	h.text_at("看单词，选择对应意思" if q.mode=="choose_meaning" else "看意思，选择对应单词" if q.mode=="choose_word" else "听发音，选择对应意思",48,447,15,T.GREEN)
+	h.text_at("看单词，选择对应意思" if q.mode=="choose_meaning" else "看意思，选择对应单词" if q.mode=="choose_word" else "听发音，选择对应图片" if q.mode=="listen_picture" else "听发音，选择对应意思",48,447,15,T.GREEN)
 	h.text_at("选择一个答案" if not q.answered else "辨认正确" if q.correct else "正确答案已标绿",648,442,13,T.GREEN if not q.answered or q.correct else T.RED)
 	if q.answered:
 		h.text_at(h.data.lastAnswer.word,48,483,29,T.TEXT,548,true)
@@ -61,11 +80,11 @@ static func draw(h) -> void:
 				h.text_at("AI 讲解 · 生成中…",48,586,11,T.MUTED,548,true)
 			elif ai_same and str(ai.get("state","")) in ["error","unconfigured"]:
 				h.text_at("AI 讲解 · "+str(ai.get("text","")),48,586,11,T.RED,548,true)
-	elif q.mode=="listen_meaning":
+	elif q.mode in LISTEN_MODES:
 		# The spelling stays hidden on purpose: the audio is the prompt.
 		if h.listen_audio_token!=q.token:
 			h.listen_audio_token=q.token
 			h.battle_audio.enqueue_word({"id":q.token,"word":str(q.get("speak",""))})
-		h.text_at("先听发音，再选意思",48,584,13,T.MUTED)
+		h.text_at("先听发音，再选图片" if q.mode=="listen_picture" else "先听发音，再选意思",48,584,13,T.MUTED)
 	else:
 		h.wrapped(q.prompt,Rect2(48,490,548,48),24 if q.mode=="choose_meaning" else 19,T.TEXT)

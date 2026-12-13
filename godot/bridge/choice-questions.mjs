@@ -1,15 +1,54 @@
 import {allBookWords} from './wordbooks.mjs';
-export const ANSWER_MODES=Object.freeze({spelling:'拼写单词',choose_meaning:'看单词选意思',choose_word:'看意思选单词',listen_meaning:'听发音选意思'});
+import pictograms from '../data/pictograms.json';
+
+export const ANSWER_MODES=Object.freeze({spelling:'拼写单词',choose_meaning:'看单词选意思',choose_word:'看意思选单词',listen_meaning:'听发音选意思',listen_picture:'听发音选图片'});
 // Listening is a meaning-side question: the prompt is the audio, the options are meanings.
-export const isChoice=mode=>mode==='choose_meaning'||mode==='choose_word'||mode==='listen_meaning';
+export const isChoice=mode=>mode==='choose_meaning'||mode==='choose_word'||mode==='listen_meaning'||mode==='listen_picture';
 const meaningSide=mode=>mode==='choose_meaning'||mode==='listen_meaning';
 const normal=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const meanings=w=>new Set(normal(w.meaning).replace(/\b(?:n|v|vt|vi|adj|adv|a|prep|pron|conj|int)\./g,'').split(/[;；,，、\/\n]/).map(x=>x.trim()).filter(x=>x.length>=2));
 const overlaps=(a,b)=>{const x=meanings(a),y=meanings(b);return [...x].some(k=>y.has(k));};
 const shuffle=(rows,rng)=>{for(let i=rows.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]];}return rows;};
 export const shortMeaning=w=>String(w.meaning).split(/[;；]/)[0].split(/[,，、]/).slice(0,3).join("，").trim();
+
+// 听音选图：图不现场生成，而是一张离线校验过的词→图映射表。
+// 表里没有的词不出图题，退回「听发音选意思」，宁可少一道题也不给会误导的图。
+const picture=w=>{
+  const row=pictograms[String(w?.word??'').toLowerCase()];
+  return row&&row.e?row:null;
+};
+export const hasPicture=w=>!!picture(w);
+
+function pictureChoice(word,book,token,rng){
+  const own=picture(word);
+  const taken=new Set([own.e]);
+  const candidates=[...allBookWords(book)].filter(w=>w.id!==word.id&&hasPicture(w));
+  // i+1：干扰项优先取难度相邻的词，跨难度太远的图起不到干扰作用。
+  const ranked=candidates.map(w=>({w,gap:Math.abs((w.frequency??9999)-(word.frequency??9999))})).sort((a,b)=>a.gap-b.gap).slice(0,60);
+  const wrong=[];
+  for(const {w} of shuffle(ranked,rng)){
+    const row=picture(w);
+    if(taken.has(row.e)||overlaps(word,w)||wrong.some(x=>overlaps(x,w)))continue;
+    taken.add(row.e);wrong.push(w);
+    if(wrong.length===3)break;
+  }
+  if(wrong.length!==3)return null;
+  const choices=shuffle([word,...wrong],rng).map((w,index)=>{
+    const row=picture(w);
+    return {id:token+':'+index,label:'',icon:row.e,gloss:row.g??'',correct:w.id===word.id};
+  });
+  return {token,mode:'listen_picture',prompt:'',speak:word.word,phonetic:'',options:choices,
+    answered:false,selected:null,correctId:choices.find(o=>o.correct).id};
+}
+
 export function createChoice(word,book,mode,token,rng=Math.random){
   if(!isChoice(mode))throw Error('请选择有效的选择题型。');
+  if(mode==='listen_picture'){
+    const built=hasPicture(word)?pictureChoice(word,book,token,rng):null;
+    if(built)return built;
+    // 没有可靠图示，或凑不出四个不同的图，就退回听音选义。
+    mode='listen_meaning';
+  }
   const label=w=>normal(meaningSide(mode)?shortMeaning(w):w.word);
   const used=new Set([label(word)]),spellings=new Set([normal(word.word)]);
   const candidates=shuffle([...allBookWords(book)],rng),wrong=[];

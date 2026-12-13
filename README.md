@@ -4,7 +4,7 @@
 
 把背单词变成一场“刚好难一点点”的行动。
 
-**状态：i+1 版持续迭代中**　|　当前线上版本 v3（释义精简 + 听音选义 + 低压模式 + Tatoeba 例句）
+**状态：i+1 版持续迭代中**　|　当前线上版本 v4（释义精简 + 听音选义 + 听音选图 + 低压模式 + Tatoeba 例句）
 
 > **本仓库是 [captain](https://github.com/xianfanhuang) 的 fork，定位是 i+1 版。** 上游是 [sqwu/liuxiaoyan-action](https://github.com/sqwu/liuxiaoyan-action)，游戏由 **Git源宝团队** 制作并完整开源——玩法、美术、词库、语音、Godot 工程都是他们的成果，这里只是站在他们的肩膀上重排学习体验。**感谢原作者把这样一款作品完整交出来**，也感谢他们把构建与导出流程写得足够清楚，让后续改动有据可依。上游原始说明保留在 [README.original.md](README.original.md)，版权与许可文件一字未改。
 
@@ -28,12 +28,14 @@
 | 输出排在输入之后 | 学习阶段给词义与例句，回忆阶段才遮英文 | 回忆阶段不显示例句，避免把答案递到眼前 |
 | 压力可关 | 低压模式：学习任务敌方时钟停走 | 倒计时位显示「低压 · 不计时」，百词挑战照常计时 |
 | 听得懂再选 | 听音选义：题目只播音，选项是中文义项 | 复用原有单词发音，无新增音频 |
+| 母语少介入 · 声音直连图像 | 听音选图：题目只播音，四个选项是图，没有任何文字 | 四级 3,837 词中 2,172 词有可用的图（57%），其余自动退回听音选义 |
 
 ## 三个版本的迭代
 
 - **v1 · 把输入变干净**：释义精简、批内去重、词根锚点排序。只动 JS 层，不需要重新导出。
 - **v2 · 进到画面层**：装上 Godot 4.5.1 与同版本导出模板，新增听音选义与低压模式。
 - **v3 · 例句上线**：Tatoeba 语料 + i+1 选句门槛，学习阶段显示“一义一例”。
+- **v4 · 图像进题**：新增「听音选图」，听发音选图、零文字选项；词→图映射离线生成并二次复核，覆盖不到的词自动退回听音选义。
 
 口径、验证记录与未做项见 [ITERATIONS.md](ITERATIONS.md)。
 
@@ -176,5 +178,6 @@ node tools/fetch-examples.mjs --book cet4 --limit 600   # 例句采集，响应�
 - 图片、人物、音视频及其他素材出处：[godot/ASSET_SOURCES.md](godot/ASSET_SOURCES.md)。
 - 第三方许可与声明：[docs/licenses/](docs/licenses/)。
 - 例句语料（Tatoeba，CC BY 2.0 FR）的逐句署名与许可说明：[godot/data/books/EXAMPLES.md](godot/data/books/EXAMPLES.md)。
+- 图示（Twemoji，CC-BY 4.0）的来源与用途：[godot/assets/emoji/LICENSE.md](godot/assets/emoji/LICENSE.md)；词→图对应表在 `godot/data/pictograms.json`。
 
 仓库保留原项目的版权及许可文件；第三方代码和素材适用各自的许可条款。
