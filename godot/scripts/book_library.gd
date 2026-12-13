@@ -29,11 +29,20 @@ static func build(h) -> void:
 		b.tooltip_text="ECDICT 开源词库 · 已学进度与复习记录保留。"
 	for i in 3:
 		var amount=[5,10,15][i]
-		var b=h.button("%d 词" % amount,Rect2(48+i*112,508,100,42),func():choose(h,"batch",amount),h.book_draft.batch==amount)
+		var b=h.button("%d 词" % amount,Rect2(48+i*112,508,100,42),func():
+			var was=mini(h.book_draft.batch*10,300)
+			h.book_draft.batch=amount
+			if h.book_draft.goal==was:h.book_draft.goal=mini(amount*10,300)
+			h.rebuild(),h.book_draft.batch==amount)
 		b.name="Batch_"+str(amount);b.add_theme_font_size_override("font_size",17)
-	for i in 4:
-		var amount=[5,10,20,30][i]
-		var b=h.button("%d 词" % amount,Rect2(452+i*100,508,90,42),func():choose(h,"goal",amount),h.book_draft.goal==amount)
+	# 加一组：本轮量 ×10，封顶 300。
+	var goals=[5,10,20,30,mini(h.book_draft.batch*10,300)]
+	if goals[4]==goals[3]:goals.remove_at(4)
+	var gap=8
+	var gw=(456-gap*(goals.size()-1))/goals.size()
+	for i in goals.size():
+		var amount=goals[i]
+		var b=h.button("%d 词" % amount,Rect2(452+i*(gw+gap),508,gw,42),func():choose(h,"goal",amount),h.book_draft.goal==amount)
 		b.name="Goal_"+str(amount);b.add_theme_font_size_override("font_size",17)
 	var save=h.button("保存词书与计划",Rect2(920,508,304,42),func():h.bridge.request("book_plan_save",h.book_draft.duplicate()),true)
 	save.name="SaveBookPlan";save.add_theme_font_size_override("font_size",19)

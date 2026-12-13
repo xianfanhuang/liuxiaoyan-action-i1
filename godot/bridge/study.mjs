@@ -81,8 +81,10 @@ export class StudyPlanner {
     if(p.source!==undefined){if(!Object.hasOwn(SOURCES,p.source))throw Error('未知学习范围。');s.source=p.source;s.chapter=0;}
     if(p.pos!==undefined){if(!validPos.has(p.pos))throw Error('未知词性。');s.pos=p.pos;s.chapter=0;}
     if(p.chapter!==undefined)s.chapter=Math.max(0,Math.floor(Number(p.chapter)||0));
+    // 每日目标放宽到 5–300 的 5 的倍数：留出「加一组」的大目标档位。
     for(const key of ['batch','goal'])if(p[key]!==undefined){
-      if(!(key==='batch'?[5,10,15]:[5,10,20,30]).includes(p[key]))throw Error('请选择支持的学习数量。');s[key]=p[key];
+      const ok=key==='batch'?[5,10,15].includes(p[key]):Number.isInteger(p[key])&&p[key]>=5&&p[key]<=300&&p[key]%5===0;
+      if(!ok)throw Error('请选择支持的学习数量。');s[key]=p[key];
     }
     if(p.recall!==undefined)s.recall=!!p.recall;
     // 低压模式：学习任务的计时停走，不因超时受击；Boss 挑战不受影响。

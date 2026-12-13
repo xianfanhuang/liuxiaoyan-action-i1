@@ -126,10 +126,19 @@ func build_plan(h) -> void:
 	var half=(area-24)/2
 	for i in 3:
 		var amount=[5,10,15][i]
-		button(h,str(amount),Rect2(x+i*(half+6)/3,278,(half-12)/3,40),func():draft_batch=amount;h.rebuild(),draft_batch==amount,start_pending,"MobileBatch_%d" % amount)
-	for i in 4:
-		var amount=[5,10,20,30][i]
-		button(h,str(amount),Rect2(x+half+24+i*(half+6)/4,278,(half-18)/4,40),func():draft_goal=amount;h.rebuild(),draft_goal==amount,start_pending,"MobileGoal_%d" % amount)
+		button(h,str(amount),Rect2(x+i*(half+6)/3,278,(half-12)/3,40),func():
+			var was=mini(draft_batch*10,300)
+			draft_batch=amount
+			if draft_goal==was:draft_goal=mini(amount*10,300)
+			h.rebuild(),draft_batch==amount,start_pending,"MobileBatch_%d" % amount)
+	# 加一组：本轮量 ×10，封顶 300。
+	var goals=[5,10,20,30,mini(draft_batch*10,300)]
+	if goals[4]==goals[3]:goals.remove_at(4)
+	var gap=6
+	var gw=(half-24-gap*(goals.size()-1))/goals.size()
+	for i in goals.size():
+		var amount=goals[i]
+		button(h,str(amount),Rect2(x+half+24+i*(gw+gap),278,gw,40),func():draft_goal=amount;h.rebuild(),draft_goal==amount,start_pending,"MobileGoal_%d" % amount)
 	var active=not h.state().is_empty() and h.state().get("outcome")==null
 	button(h,"正在准备行动…" if start_pending else "继续当前行动" if active else "保存计划并开始",Rect2(x,334,area,44),func():
 		if active:h.ActionFlow.run(h)

@@ -93,7 +93,7 @@ export class Session {
   }
   saveBookPlan({id,batch,goal}){
     requireBook(id);
-    if(![5,10,15].includes(batch)||![5,10,20,30].includes(goal))throw Error('请选择支持的每轮词数与每日目标。');
+    if(![5,10,15].includes(batch)||!(Number.isInteger(goal)&&goal>=5&&goal<=300&&goal%5===0))throw Error('请选择支持的每轮词数与每日目标。');
     // The study file is authoritative for the saved plan. The book file remains a legacy mirror.
     this.study.configure({selectedBook:id,batch,goal,chapter:0,planMode:'daily'});
     this.bookSettings={...this.bookSettings,selected:id};
