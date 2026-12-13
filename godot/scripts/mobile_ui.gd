@@ -124,9 +124,14 @@ func build_plan(h) -> void:
 		var mode=Q.MODES[i]
 		button(h,["拼写","选词义","选单词","听音选义"][i],Rect2(x+i*(area+8)/4,204,(area-24)/4,42),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
 	var half=(area-24)/2
+	# 每轮词数：5/10/15 一组，同一比例 ×10 得到 50/100/150。
+	var bboost=draft_batch>15
+	var bgw=(half-18)/4
 	for i in 3:
-		var amount=[5,10,15][i]
-		button(h,str(amount),Rect2(x+i*(half+6)/3,278,(half-12)/3,40),func():draft_batch=amount;h.rebuild(),draft_batch==amount,start_pending,"MobileBatch_%d" % amount)
+		var base=[5,10,15][i]
+		var value=base*10 if bboost else base
+		button(h,str(value),Rect2(x+i*(bgw+6),278,bgw,40),func():draft_batch=base*10 if bboost else base;h.rebuild(),draft_batch==value,start_pending,"MobileBatch_%d" % value)
+	button(h,"÷10" if bboost else "×10",Rect2(x+3*(bgw+6),278,bgw,40),func():draft_batch=int(ceil(draft_batch/10.0)) if bboost else mini(draft_batch*10,150);h.rebuild(),bboost,start_pending,"MobileBatchBoost")
 	# 每日目标：5/10/20/30 为一组，按同一比例 ×10 得到 50/100/200/300（封顶 300）。
 	var boost=draft_goal>30
 	var gap=5

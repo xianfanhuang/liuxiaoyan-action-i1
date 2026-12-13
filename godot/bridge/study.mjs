@@ -83,7 +83,7 @@ export class StudyPlanner {
     if(p.chapter!==undefined)s.chapter=Math.max(0,Math.floor(Number(p.chapter)||0));
     // 每日目标放宽到 5–300 的 5 的倍数：留出「加一组」的大目标档位。
     for(const key of ['batch','goal'])if(p[key]!==undefined){
-      const ok=key==='batch'?[5,10,15].includes(p[key]):Number.isInteger(p[key])&&p[key]>=5&&p[key]<=300&&p[key]%5===0;
+      const ok=key==='batch'?[5,10,15,50,100,150].includes(p[key]):Number.isInteger(p[key])&&p[key]>=5&&p[key]<=300&&p[key]%5===0;
       if(!ok)throw Error('请选择支持的学习数量。');s[key]=p[key];
     }
     if(p.recall!==undefined)s.recall=!!p.recall;

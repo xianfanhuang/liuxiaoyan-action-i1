@@ -27,10 +27,16 @@ static func build(h) -> void:
 		b.add_theme_stylebox_override("normal",T.style(Color.TRANSPARENT,T.GREEN if selected else T.EDGE,2 if selected else 1))
 		b.add_theme_stylebox_override("hover",T.style(Color(T.GREEN,0.06),T.GREEN,2))
 		b.tooltip_text="ECDICT 开源词库 · 已学进度与复习记录保留。"
+	# 每轮词数：5/10/15 一组，同一比例 ×10 得到 50/100/150。
+	var bboost=h.book_draft.batch>15
+	var bgw=(336-18)/4
 	for i in 3:
-		var amount=[5,10,15][i]
-		var b=h.button("%d 词" % amount,Rect2(48+i*112,508,100,42),func():choose(h,"batch",amount),h.book_draft.batch==amount)
-		b.name="Batch_"+str(amount);b.add_theme_font_size_override("font_size",17)
+		var base=[5,10,15][i]
+		var value=base*10 if bboost else base
+		var b=h.button("%d 词" % value,Rect2(48+i*(bgw+6),508,bgw,42),func():choose(h,"batch",base*10 if bboost else base),h.book_draft.batch==value)
+		b.name="Batch_"+str(value);b.add_theme_font_size_override("font_size",17)
+	var batch_btn=h.button("÷10" if bboost else "×10",Rect2(48+3*(bgw+6),508,bgw,42),func():choose(h,"batch",int(ceil(h.book_draft.batch/10.0)) if bboost else mini(h.book_draft.batch*10,150)),bboost)
+	batch_btn.name="BatchBoost";batch_btn.add_theme_font_size_override("font_size",17)
 	# 每日目标：5/10/20/30 一组，×10 得到同比例的 50/100/200/300（封顶 300）。
 	var boost=h.book_draft.goal>30
 	var gap=6

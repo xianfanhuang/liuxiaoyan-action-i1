@@ -868,7 +868,7 @@ main.tscn::PackedScene::-1::1797092930::0::1::::<><><>0<>0<><>::res://scripts/de
 ::res://scripts/::1797092930
 action_flow.gd::GDScript::1373191420429856177::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
 battle_audio.gd::GDScript::5881040195093882603::1797092930::0::1::::BattleAudio<>Node<><>0<>0<><>::
-book_library.gd::GDScript::4972936790674738734::1797177407::0::1::::<>RefCounted<><>0<>0<><>::
+book_library.gd::GDScript::4972936790674738734::1797177951::0::1::::<>RefCounted<><>0<>0<><>::
 boot_loader.gd::GDScript::497134589217282712::1797092930::0::1::::<>Control<><>0<>0<><>::
 browser_bridge.gd::GDScript::7247387716757313172::1797092930::0::1::::<>GameBridge<><>0<>0<><>::
 character_animations.gd::GDScript::2684307322107643513::1797092930::0::1::::CharacterAnimations<>RefCounted<><>0<>0<><>::
@@ -883,7 +883,7 @@ director_portrait.gd::GDScript::8861218952018319637::1797092930::0::1::::<>RefCo
 game_bridge.gd::GDScript::4360361936872949735::1797092930::0::1::::GameBridge<>Node<><>0<>0<><>::
 main.gd::GDScript::8758361512991906577::1797092930::0::1::::<>Control<><>0<>0<><>::
 memory_center.gd::GDScript::3906397664001556877::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
-mobile_ui.gd::GDScript::4287648654756414734::1797177402::0::1::::<>RefCounted<><>0<>0<><>::
+mobile_ui.gd::GDScript::4287648654756414734::1797177951::0::1::::<>RefCounted<><>0<>0<><>::
 mode_selector.gd::GDScript::5801880923343701752::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
 music_director.gd::GDScript::3401347160276660650::1797092930::0::1::::<>Node<><>0<>0<><>::
 operator_select.gd::GDScript::1623599280752209148::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
