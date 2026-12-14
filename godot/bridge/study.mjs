@@ -59,11 +59,15 @@ export class StudyPlanner {
   constructor(path=null,now=()=>new Date()){
     this.path=path;this.now=now;this.cache=null;this.memoryCache=null;this.dailyCache=null;
     this.revision=0;this.selectionCache=new Map();this.selectionEpoch='';this.selectionProfile=null;
-    this.data={version:1,settings:{source:'new',pos:'all',chapter:0,batch:10,goal:20,recall:false,calm:false,planMode:'daily',answerMode:'spelling'},cards:{},days:{},evidence:{}};
+    this.data={version:1,settings:{source:'new',pos:'all',chapter:0,batch:10,goal:20,recall:false,calm:false,planMode:'daily',answerMode:'listen_picture'},cards:{},days:{},evidence:{}};
     if(path&&existsSync(path)){
       const stored=JSON.parse(readFileSync(path,'utf8'));
       if(stored.version!==1||!stored.cards||!stored.days)throw Error('学习计划文件无法识别，请保留备份后检查。');
       this.data={...this.data,...stored,settings:{...this.data.settings,...stored.settings}};
+    }
+    // 听力优先：拼写是历史默认值，不是用户的选择，迁移一次到听音选图。
+    if(this.data.settings.answerMode==='spelling'&&!this.data.settings.listenMigrated){
+      this.data.settings.answerMode='listen_picture';this.data.settings.listenMigrated=true;
     }
   }
   save(){
@@ -166,6 +170,20 @@ export class StudyPlanner {
     }
     if(!correct||(assisted&&context.recall))evidence.unresolved=true;
     if(context.attempt)evidence.attempt=context.attempt;
+    // 听力三关第一关的原始证据：反应时、对错、错因。归因决定后面给什么题。
+    const ms=Number(context.latency);
+    if(Number.isFinite(ms)&&ms>=0&&ms<60000){
+      const L=evidence.listen??{n:0,ok:0,sum:0,fast:0,missAudio:0,missFamily:0,missUnknown:0,days:[]};
+      L.n++;L.sum+=Math.min(ms,20000);
+      if(correct){L.ok++;if(ms<1000)L.fast++;}
+      else{
+        const kind=context.errorKind==='missFamily'?'missFamily':context.errorKind==='missUnknown'?'missUnknown':'missAudio';
+        L[kind]=(L[kind]??0)+1;
+      }
+      if(!L.days.includes(key))L.days.push(key);
+      if(L.days.length>30)L.days=L.days.slice(-30);
+      evidence.listen=L;
+    }
     this.data.evidence[word.id]=evidence;
     this.save();
     const card=this.data.cards[word.id];
@@ -223,7 +241,23 @@ export class StudyPlanner {
       count:pool.length,steps:pool.length*(recall||isChoice(this.data.settings.answerMode)?1:2),settings:{source:recall?'due':'new',recall,answerMode:this.data.settings.answerMode},sourceLabel:recall?'今日到期复习':'今日新词'};
     this.dailyCache={key,profile,value};return value;
   }
-  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);return {...value,daily,today:this.dayStatus(),scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
+  listeningPassed(id){
+    const L=this.data.evidence[id]?.listen;
+    if(!L||!L.n)return false;
+    return L.ok>=3&&L.days.length>=3&&L.fast>=2&&L.sum/L.n<1200;
+  }
+  listenStats(){
+    let words=0,attempts=0,sum=0,ok=0,fast=0,audio=0,family=0,unknown=0;
+    for(const [id,e] of Object.entries(this.data.evidence)){
+      const L=e?.listen;if(!L||!L.n)continue;
+      attempts+=L.n;sum+=L.sum;ok+=L.ok;fast+=L.fast??0;
+      audio+=L.missAudio??0;family+=L.missFamily??0;unknown+=L.missUnknown??0;
+      if(this.listeningPassed(id))words++;
+    }
+    return {words,attempts,avgMs:attempts?Math.round(sum/attempts):0,fastRate:attempts?Math.round(fast/attempts*100):0,
+      accuracy:attempts?Math.round(ok/attempts*100):0,missAudio:audio,missFamily:family,missUnknown:unknown,target:5000};
+  }
+  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
   wordStatus(w,profile,now=this.now()){
     const card=this.data.cards[w.id],e=this.data.evidence[w.id],due=card?.due??profile.words[w.id]?.due??0;
     const stable=(e?.recallDays.length??0)>=3&&(card?.scheduled_days??0)>=7&&card?.lastRating===Rating.Good&&!e?.unresolved&&new Date(due)>now;

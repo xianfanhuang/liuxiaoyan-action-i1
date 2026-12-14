@@ -159,6 +159,7 @@ async function aiExplain({word,meaning}){
   const r=await aiGenerate(aiPrompt(word,meaning),0.4,400);
   ai=r.ok?{state:'done',text:r.text,word}:{state:'error',text:r.error==='busy'?'AI 通道忙，稍后再试。':r.error,word};
 }
+let choiceClock={token:'',at:0};
 const ready=(async()=>{
   selectPlayer(null);
   session=new Session('/learning.json');
@@ -173,6 +174,10 @@ window.WordGame={
     try{
       if(!session)throw Error(window.WordGameError||'学习存档尚未载入。');
       const {action='state',payload={}}=JSON.parse(json);
+      if(action==='choose'){
+        const stale=choiceClock.token&&choiceClock.token!==payload.token;
+        payload.latency=stale||!choiceClock.token?null:Math.max(0,Date.now()-choiceClock.at);
+      }
       if(action==='ai_explain'){aiExplain(payload);return JSON.stringify({ok:true,ai:aiSnapshot()});}
       if(action==='ai_clear'){ai={state:'idle',text:'',word:''};return JSON.stringify({ok:true,ai:aiSnapshot()});}
       if(action==='passage_start'){
@@ -199,7 +204,11 @@ window.WordGame={
         const result=startSavedPlan(session,payload);
         return JSON.stringify({ok:true,...result,uiAction:'daily_start',ai:aiSnapshot()});
       }
-      return JSON.stringify({ok:true,...session.command(action,payload),ai:aiSnapshot()});
+      const out=session.command(action,payload);
+      const token=out&&out.choice&&out.choice.token;
+      if(token&&token!==choiceClock.token&&!out.choice.answered)choiceClock={token,at:Date.now()};
+      if(out&&out.choice&&out.choice.answered)choiceClock={token:'',at:0};
+      return JSON.stringify({ok:true,...out,ai:aiSnapshot()});
     }catch(error){return JSON.stringify({ok:false,error:error.message});}
   },
   backup:exportSave,

@@ -184,6 +184,14 @@ export class Session {
       if(!selected)throw Error('请选择当前题目的一个选项。');
       if(q.answered||this.stopped||this.state?.outcome||this.cooldown>0)return this.snapshot();
       q.answered=true;q.selected=selected.id;q.correct=selected.correct;
+      // 错因三分：近音/未抓住、词族混淆、词本身不认识。处方完全不同。
+      if(!selected.correct){
+        const correctOption=q.options.find(o=>o.correct)??{};
+        const stem=value=>String(value??'').toLowerCase().replace(/[^a-z]/g,'').slice(0,4);
+        const mine=stem(selected.gloss||selected.label),right=stem(correctOption.gloss||correctOption.label);
+        const listening=q.mode==='listen_picture'||q.mode==='listen_gloss'||q.mode==='listen_meaning';
+        this.answerMeta={latency:Number(p.latency),errorKind:listening?(mine&&right&&mine===right?'missFamily':'missAudio'):'missUnknown'};
+      }else this.answerMeta={latency:Number(p.latency),errorKind:''};
       choiceAnswer=selected;action='submit';p={text:selected.correct?this.expected:'__incorrect_choice__'};
     }else if(action==='submit'&&this.choiceMode&&!this.chanting)throw Error('当前为选择题，请点选答案。');
     if (action === 'start') this.start(p.id);
@@ -245,7 +253,8 @@ export class Session {
       }
       if (!this.chanting) {
         this.attempts.push({id:this.word.id, correct:success, hinted:!!choiceAnswer||assisted||this.wrong});
-        this.lastAnswer=this.study.record(this.word,success,assisted||this.wrong,{attempt:`${this.id}:${this.index}`,recall:!choiceAnswer&&(this.recalling||this.stage.lesson==='listening'),corrected:this.wrong,answerMode:choiceAnswer?this.stage.answerMode:'spelling'});
+        const meta=this.answerMeta??{};this.answerMeta=null;
+        this.lastAnswer=this.study.record(this.word,success,assisted||this.wrong,{attempt:`${this.id}:${this.index}`,recall:!choiceAnswer&&(this.recalling||this.stage.lesson==='listening'),corrected:this.wrong,answerMode:choiceAnswer?this.stage.answerMode:'spelling',latency:Number.isFinite(meta.latency)?meta.latency:undefined,errorKind:meta.errorKind});
         if(this.stage.bookMode){
           const credited=(choiceAnswer?awardRecognition:awardRecall)(this.profile,this.word,this.lastAnswer,this.study.now(),this.state.avatar);
           this.lastAnswer.reward=credited.reward;
