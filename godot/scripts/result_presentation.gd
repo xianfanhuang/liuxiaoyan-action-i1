@@ -67,7 +67,8 @@ static func draw(h) -> void:
 		h.text_at("辨认 %d/%d  ·  待巩固 %d" % [mission.recognized,mission.selectedTotal,mission.needsReview] if choice else "独立回忆 %d/%d  ·  跟打 %d  ·  待巩固 %d" % [mission.recalled,mission.selectedTotal,mission.copied,mission.needsReview],x,469,15,T.GREEN if mission.needsReview==0 else T.ORANGE,T.RESULT_TEXT_WIDTH)
 		h.text_at("辨认与拼写分别记录，请按排期继续复习。" if choice else "本局回忆不等于记牢，请按排期继续复习。",x,495,12,T.MUTED,T.RESULT_TEXT_WIDTH)
 	else:
-		h.text_at("独立回忆 %d 词  ·  打断攻击 %d 次" % [h.data.boss.independent,h.data.boss.interrupts] if boss else "命中 %d 次  ·  总伤害 %d  ·  大招 %d 次" % [s.hits,s.dealt,s.ultimateUses],x,469,14,T.MUTED,T.RESULT_TEXT_WIDTH)
+		var interval_gain=int(h.data.get("learningRewards",{}).get("intervalGain",0))
+		h.text_at("独立回忆 %d 词  ·  打断攻击 %d 次" % [h.data.boss.independent,h.data.boss.interrupts] if boss else "命中 %d 次  ·  总伤害 %d  ·  大招 %d 次" % [s.hits,s.dealt,s.ultimateUses]+("  ·  复习间隔 +%d 天" % interval_gain if interval_gain>0 else ""),x,469,14,T.MUTED,T.RESULT_TEXT_WIDTH)
 		var answer=h.data.get("lastAnswer")
 		if answer is Dictionary and answer.get("correct",false):h.text_at("末词  "+str(answer.word),x,495,14,T.GREEN,T.RESULT_TEXT_WIDTH)
 	h.text_at("英语总监",728,181,16,T.TEXT)

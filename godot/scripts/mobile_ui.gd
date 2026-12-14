@@ -406,7 +406,12 @@ func draw_battle(h) -> void:
 	h.panel(r.question,T.SURFACE)
 	if q is Dictionary:
 		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词" if q.mode=="choose_word" else "听发音，选择图片" if q.mode=="listen_picture" else "听发音，选英文释义" if q.mode=="listen_gloss" else "听发音，选择意思"
-		h.text_at("答对了" if q.answered and q.correct else "看清正确答案" if q.answered else title,r.question.position.x+12,r.question.position.y+23,13,T.GREEN if not q.answered or q.correct else T.RED)
+		var head=title
+		if q.answered:
+			head="看清正确答案" if not q.correct else "答对了"
+			var card=h.data.get("lastAnswer",{})
+			if card is Dictionary and card.get("retention")!=null: head+=" · 保留 %d%%" % int(card.get("retention"))
+		h.text_at(head,r.question.position.x+12,r.question.position.y+23,13,T.GREEN if not q.answered or q.correct else T.RED)
 		if q.mode in ["listen_meaning","listen_picture","listen_gloss"] and not q.answered:
 			# 拼写不上屏：题目只有声音，进入题目自动播一次，可点重听。
 			if h.listen_audio_token!=q.token:

@@ -1118,8 +1118,12 @@ func draw_success_card(card:Rect2) -> void:
 		CurrencyUI.amount(self,reward.coins,Vector2(436,444),14,T.GREEN,true,18)
 		text_at("哈弗币已到账",516,444,12,T.REWARD_INK,84)
 	elif not reward.is_empty():text_at(str(reward.get("reason","")),332,443,11,T.MUTED,272)
-	text_at("下次回忆 / "+str(answer.get("reviewIn","稍后")),48,584,13,T.GREEN)
-	text_at("保留原排期" if not answer.get("accepted",false) else "排期已更新",480,584,12,T.MUTED)
+	var keep=int(answer.get("retention",-1))
+	var gain=int(answer.get("gainDays",0))
+	var line="下次回忆 / "+str(answer.get("reviewIn","稍后"))
+	if keep>=0: line+="　保留约 %d%%" % keep
+	text_at(line,48,584,13,T.GREEN)
+	text_at(("间隔 +%d 天" % gain) if gain>0 else ("排期已更新" if answer.get("accepted",false) else "保留原排期"),470,584,12,T.GREEN if gain>0 else T.MUTED)
 	bar(Rect2(48,596,556,2),float(data.get("cooldown",0)),650 if DirectorBoss.active(self) else 1600,T.GREEN)
 
 func draw_battle_bag(s:Dictionary) -> void:

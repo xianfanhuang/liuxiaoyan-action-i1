@@ -107,6 +107,13 @@ export class StudyPlanner {
     for(let i=6;i>=0;i--){const date=new Date(now);date.setDate(date.getDate()-i);const key=localDay(date);week.push({date:key,count:this.data.days[key]?.words.length??0,checked:!!this.data.days[key]?.checked});}
     return {date:today,count:d.words.length,practiceRecallCount:d.practiceRecalled?.length??0,recallCount:d.recalled?.length??0,reviewCount:d.reviewed?.length??0,goal,checked:d.checked,ready:d.words.length>=goal,streak,totalDays:Object.values(this.data.days).filter(x=>x.checked).length,accuracy:d.attempts?Math.round(d.correct/d.attempts*100):0,week};
   }
+  // 记忆强度 0–1：间隔越长、独立回忆次数越多越稳。战斗伤害与答错惩罚都按它缩放。
+  strengthOf(id){
+    const card=this.data.cards[id],e=this.data.evidence[id];
+    if(!card)return 0;
+    const interval=Math.max(0,Number(card.scheduled_days)||0);
+    return Math.max(0,Math.min(1,Math.min(1,interval/60)*0.7+Math.min(1,(e?.independent??0)/4)*0.3));
+  }
   checkIn(){
     const status=this.dayStatus();if(status.checked)return status;
     if(!status.ready)throw Error(`今天还需完成 ${status.goal-status.count} 个不同单词。`);
@@ -130,9 +137,13 @@ export class StudyPlanner {
     const rating=!correct||(assisted&&context.recall)?Rating.Again:choice||assisted?Rating.Hard:Rating.Good;
     // Copying cannot postpone a mature card; rapid corrections/retries are one review.
     const accepted=!sameAttempt&&(!previous||(rating===Rating.Again&&(previous.lastRating!==Rating.Again||elapsed>=60000))||((independent||recognized)&&due&&elapsed>=60000));
+    const intervalBefore=Math.max(0,Number(previous?.scheduled_days)||0);
+    const retentionBefore=previous?retention(previous,now):null;
+    let intervalAfter=intervalBefore;
     if(accepted){
       const card=previous?cleanCard(previous):createEmptyCard(now);
       const next=scheduler.repeat(card,now)[rating].card;
+      intervalAfter=Math.max(0,Number(next.scheduled_days)||0);
       this.data.cards[word.id]={...next,lastRating:rating,word:word.word};
       evidence.history.push({at:now.toISOString(),rating,independent,before:retention(previous,now),due:next.due});
       evidence.history=evidence.history.slice(-64);
@@ -151,6 +162,8 @@ export class StudyPlanner {
     this.save();
     const card=this.data.cards[word.id];
     return {wordId:word.id,word:word.word,meaning:word.meaning,phonetic:word.phonetic??'',correct,independent,recognized,accepted,
+      strength:this.strengthOf(word.id),retention:retentionBefore===null?null:Math.round(retentionBefore*100),
+      intervalBefore,intervalAfter,gainDays:Math.max(0,intervalAfter-intervalBefore),
       kind:!correct?'wrong':recognized?'recognition':context.corrected?'corrected':independent?'recall':context.recall?'hinted':'copy',due:card.due,reviewIn:reviewDelay(card.due,now),
       message:choice?(correct?'辨认正确；还可用拼写检验记忆。':'看清正确答案，稍后再练这个词。'):!correct?'校对拼写后再试；稍后还会安排回忆。':!independent?'拼写正确；还需遮住答案独立回忆。':accepted?'独立回忆成功，复习时间已更新。':'本次拼写正确；原复习时间保留。'};
   }

@@ -45,7 +45,7 @@ export function normalizeSentence(text: string): string {
   return (text.normalize('NFKC').toLowerCase().replace(/[‘’]/g, "'").match(/[a-z]+(?:'[a-z]+)?|[0-9]+/g) ?? []).join(' ')
 }
 function miss(state: DuelState): DuelState { return { ...state, combo: 0, mistakes: state.mistakes + 1, reactionReady: state.avatar === 'alchemist' || state.reactionReady } }
-export function castWord(state: DuelState, typed: string, expected: string, kind: 'word' | 'sentence' = 'word'): DuelState {
+export function castWord(state: DuelState, typed: string, expected: string, kind: 'word' | 'sentence' = 'word', strength = 0): DuelState {
   if (state.outcome || !typed.trim()) return state
   const matched = kind === 'sentence' ? normalizeSentence(typed) === normalizeSentence(expected) && !!normalizeSentence(expected) : typed.trim().toLowerCase() === expected.toLowerCase()
   if (!matched) return miss(state)
@@ -53,7 +53,9 @@ export function castWord(state: DuelState, typed: string, expected: string, kind
   const base = kind === 'sentence' ? 6 + Math.min(24, normalizeSentence(expected).split(' ').length * 2) : 6 + Math.floor(expected.length / 2)
   const prepared = state.preparedSpell && canPrepareSpell(state, state.preparedSpell) ? state.preparedSpell : null
   const card = prepared ? SPELL_CARDS[prepared] : null, energySpent = card?.cost ?? 0
-  let power = base + Math.min(combo, 5) + (burst ? 12 : 0) + (card?.damage ?? 0), energy = state.energy - energySpent + 20, heal = 0, shield = state.shield + (card?.shield ?? 0)
+  // 记忆强度缩放：生词的命中只能算轻击，越稳的词打得越重（0.7x–1.3x）。
+  const stamina = 0.7 + 0.6 * Math.max(0, Math.min(1, strength))
+  let power = Math.round((base + Math.min(combo, 5) + (burst ? 12 : 0) + (card?.damage ?? 0)) * stamina), energy = state.energy - energySpent + 20, heal = 0, shield = state.shield + (card?.shield ?? 0)
   const rune = state.encounter?.rune
   if (rune?.id === 'dawn') power += rune.rank * 2
   if (rune?.id === 'ward') shield += rune.rank

@@ -27,7 +27,7 @@ export class Session {
     if(BOOKS.some(b=>b.id===this.study.data.settings.selectedBook))this.bookSettings.selected=this.study.data.settings.selectedBook;
     const migrated=migrateProgression(migrateRecruitment(this.profile,this.study));
     if(migrated!==this.profile)this.save(migrated);
-    this.learningRewards={xp:0,coins:0,newWords:0,reviewWords:0};
+    this.learningRewards={xp:0,coins:0,newWords:0,reviewWords:0,intervalGain:0};
     this.deployedSupplies=[];
     this.state = null; this.stage = null; this.pool = []; this.index = 0;
     this.attempts = []; this.result = null; this.peak = 0; this.lesson=null;
@@ -71,7 +71,7 @@ export class Session {
     this.hinted = false; this.wrong = false; this.chanting = false; this.heard = false; this.playing = false; this.paused = false; this.cooldown = 0;
     this.id = `expedition:${id}:${randomUUID()}`;
     this.choiceQuestion=null;
-    this.learningRewards={xp:0,coins:0,newWords:0,reviewWords:0};
+    this.learningRewards={xp:0,coins:0,newWords:0,reviewWords:0,intervalGain:0};
     this.state = duel.createDuel(stage.difficulty, avatar, companion, growth.heroBond(this.profile, avatar).rank,
       growth.spiritBond(this.profile, companion).rank, !!stage.seal,
       { monster: stage.monster, hp: stage.hp, elite: stage.boss, rune: expedition.activeRune(this.profile) });
@@ -203,9 +203,19 @@ export class Session {
     if (action === 'submit' && this.state && !this.state.outcome && !this.stopped && this.cooldown<=0 && p.text?.trim()) {
       const previous = this.state;
       const assisted = choiceAnswer?this.hinted:this.chanting || this.hinted || (this.stage.lesson !== 'listening' && !this.recalling);
-      this.state = this.chanting ? duel.castUltimate(previous,p.text) : duel.castWord(previous,p.text,this.expected,this.stage.lesson==='sentence'?'sentence':'word');
+      const strength = this.word ? this.study.strengthOf(this.word.id) : 0;
+      this.state = this.chanting ? duel.castUltimate(previous,p.text) : duel.castWord(previous,p.text,this.expected,this.stage.lesson==='sentence'?'sentence':'word',strength);
       if(this.stage.bossMode)this.state=directorCast(previous,this.state,this.chanting);
       const success = this.state.hits > previous.hits;
+      // 答错要痛：按记忆强度反比扣血，生词错得更狠；低压模式减半，不致死。
+      if (!success && !this.chanting) {
+        const calm = this.calmStudy();
+        const lethal = !!this.stage.bossMode;
+        const penalty = Math.max(3, Math.round((6 + 8 * (1 - strength)) * (lethal ? 1.3 : 1) * (calm ? 0.5 : 1)));
+        const hp = Math.max(lethal ? 0 : 1, (this.state.playerHp ?? 0) - penalty);
+        this.state = {...this.state, playerHp: hp, outcome: hp <= 0 && lethal ? 'defeat' : this.state.outcome,
+          last: {...(this.state.last ?? {}), penalty, id: (this.state.last?.id ?? 0) + 1}};
+      }
       if (!this.chanting) {
         this.attempts.push({id:this.word.id, correct:success, hinted:!!choiceAnswer||assisted||this.wrong});
         this.lastAnswer=this.study.record(this.word,success,assisted||this.wrong,{attempt:`${this.id}:${this.index}`,recall:!choiceAnswer&&(this.recalling||this.stage.lesson==='listening'),corrected:this.wrong,answerMode:choiceAnswer?this.stage.answerMode:'spelling'});
@@ -218,6 +228,7 @@ export class Session {
             this.learningRewards[credited.reward.kind==='new'?'newWords':'reviewWords']++;
           }
         }
+        if(this.lastAnswer?.gainDays>0)this.learningRewards.intervalGain+=this.lastAnswer.gainDays;
         if(this.mission){
           this.mission.record(this.index,this.lastAnswer);
           this.lesson.total=this.mission.items.length;
