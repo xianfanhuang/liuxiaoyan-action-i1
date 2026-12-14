@@ -8,37 +8,34 @@
 body{margin:0;padding:24px 18px 60px;background:#0e0f11;color:#e8e8e8;
   font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;max-width:640px;margin:0 auto}
 h1{font-size:19px;font-weight:600;margin:0 0 6px}
-p.lead{color:#8b8f96;font-size:13px;margin:0 0 22px}
-h2{font-size:13px;font-weight:600;color:#8b8f96;letter-spacing:.08em;margin:26px 0 10px}
+p.lead{color:#8b8f96;font-size:13px;margin:0 0 8px}
+h2{font-size:13px;font-weight:600;color:#8b8f96;letter-spacing:.08em;margin:28px 0 4px}
 .row{padding:12px 0;border-bottom:1px solid #1c1e22}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .name{font-size:15px}
-.note{color:#7d828a;font-size:12px;white-space:nowrap}
+.note{color:#7d828a;font-size:12px;text-align:right;flex:0 0 auto}
 audio{width:100%;margin-top:8px;height:34px}
-.warn{margin-top:26px;padding:12px 14px;border-left:2px solid #4a4f57;color:#9aa0a8;font-size:12.5px;background:#14161a}
+.warn{margin-top:30px;padding:12px 14px;border-left:2px solid #4a4f57;color:#9aa0a8;font-size:12.5px;background:#14161a}
 </style>
 <h1>语音样本试听</h1>
-<p class="lead">Gemini 2.5 Flash TTS · 音色 Kore · 32 kbps AAC。变速档由同一条母带转码，音高不变。</p>
-
-<h2>单词</h2>
-<div id="words"></div>
-
-<h2>语速档（同一词）</h2>
-<div id="speeds"></div>
-
-<div class="warn">短语与部分单词未生成：中转通道对 TTS 模型返回 403（上游密钥被标记为泄露），与本页音频质量无关。密钥更换后可按同一脚本补齐短语与惯用语。</div>
-
+<p class="lead">同样四类内容（单词、短语、惯用语、句子），两个来源对比。</p>
+<div id="body"></div>
+<div class="warn">Gemini 一组里短语与部分单词没生成出来：中转通道对该模型返回 403（上游密钥被标记泄露），与音质无关。豆包一组走平台内建语音合成，不经过中转站。</div>
 <script>
 fetch('manifest.json').then(r=>r.json()).then(data=>{
-  const words=document.getElementById('words'),sp=document.getElementById('speeds');
-  data.items.forEach(item=>{
-    const box=document.createElement('div');box.className='row';
-    box.innerHTML=`<div class="top"><span class="name"></span><span class="note"></span></div>
-      <audio controls preload="none" src=""></audio>`;
-    box.querySelector('.name').textContent=item.label;
-    box.querySelector('.note').textContent=`${item.note} · ${item.seconds}s`;
-    box.querySelector('audio').src=item.file;
-    (item.speed===1?words:sp).appendChild(box);
+  const root=document.getElementById('body');
+  const groups={};
+  data.items.forEach(i=>{(groups[i.source]=groups[i.source]||[]).push(i)});
+  Object.entries(groups).forEach(([source,items])=>{
+    const h=document.createElement('h2');h.textContent=source;root.appendChild(h);
+    items.forEach(item=>{
+      const box=document.createElement('div');box.className='row';
+      box.innerHTML='<div class="top"><span class="name"></span><span class="note"></span></div><audio controls preload="none" src=""></audio>';
+      box.querySelector('.name').textContent=item.label;
+      box.querySelector('.note').textContent=item.note+' · '+item.seconds+'s';
+      box.querySelector('audio').src=item.file;
+      root.appendChild(box);
+    });
   });
 });
 </script>

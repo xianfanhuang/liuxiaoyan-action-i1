@@ -1,6 +1,4 @@
 {
- "voice": "Kore",
- "model": "gemini-2.5-flash-preview-tts",
  "items": [
   {
    "file": "w_abandon.m4a",
@@ -9,7 +7,8 @@
    "kind": "word",
    "speed": 1.0,
    "seconds": 1.13,
-   "bytes": 5749
+   "bytes": 5749,
+   "source": "Gemini 2.5 Flash TTS · Kore"
   },
   {
    "file": "w_abandon@0.85x.m4a",
@@ -18,7 +17,8 @@
    "kind": "word",
    "speed": 0.85,
    "seconds": 1.32,
-   "bytes": 6597
+   "bytes": 6597,
+   "source": "Gemini 2.5 Flash TTS · Kore"
   },
   {
    "file": "w_abandon@1.15x.m4a",
@@ -27,7 +27,8 @@
    "kind": "word",
    "speed": 1.15,
    "seconds": 0.99,
-   "bytes": 5192
+   "bytes": 5192,
+   "source": "Gemini 2.5 Flash TTS · Kore"
   },
   {
    "file": "w_efficient.m4a",
@@ -36,7 +37,8 @@
    "kind": "word",
    "speed": 1.0,
    "seconds": 0.93,
-   "bytes": 4976
+   "bytes": 4976,
+   "source": "Gemini 2.5 Flash TTS · Kore"
   },
   {
    "file": "w_visible.m4a",
@@ -45,7 +47,8 @@
    "kind": "word",
    "speed": 1.0,
    "seconds": 1.13,
-   "bytes": 5759
+   "bytes": 5759,
+   "source": "Gemini 2.5 Flash TTS · Kore"
   },
   {
    "file": "w_temporary.m4a",
@@ -54,7 +57,8 @@
    "kind": "word",
    "speed": 1.0,
    "seconds": 1.09,
-   "bytes": 5621
+   "bytes": 5621,
+   "source": "Gemini 2.5 Flash TTS · Kore"
   },
   {
    "file": "w_domestic.m4a",
@@ -63,7 +67,8 @@
    "kind": "word",
    "speed": 1.0,
    "seconds": 1.25,
-   "bytes": 6288
+   "bytes": 6288,
+   "source": "Gemini 2.5 Flash TTS · Kore"
   },
   {
    "file": "w_harvest.m4a",
@@ -72,7 +77,8 @@
    "kind": "word",
    "speed": 1.0,
    "seconds": 0.97,
-   "bytes": 5174
+   "bytes": 5174,
+   "source": "Gemini 2.5 Flash TTS · Kore"
   },
   {
    "file": "w_tolerate.m4a",
@@ -81,7 +87,40 @@
    "kind": "word",
    "speed": 1.0,
    "seconds": 1.05,
-   "bytes": 5484
+   "bytes": 5484,
+   "source": "Gemini 2.5 Flash TTS · Kore"
+  },
+  {
+   "file": "doubao/word_abandon.m4a",
+   "label": "Abandon",
+   "note": "v. 放弃 · 单词",
+   "seconds": 0.89,
+   "bytes": 4728,
+   "source": "豆包语音"
+  },
+  {
+   "file": "doubao/phrase_giveup.m4a",
+   "label": "Give up",
+   "note": "短语动词 · 放弃，整体连读",
+   "seconds": 0.85,
+   "bytes": 4546,
+   "source": "豆包语音"
+  },
+  {
+   "file": "doubao/idiom_bluemoon.m4a",
+   "label": "Once in a blue moon",
+   "note": "惯用语 · 千载难逢",
+   "seconds": 2.29,
+   "bytes": 10800,
+   "source": "豆包语音"
+  },
+  {
+   "file": "doubao/sent_cat.m4a",
+   "label": "The hungry cat had to abandon its small home.",
+   "note": "i+1 句子 · 10 词",
+   "seconds": 2.87,
+   "bytes": 13204,
+   "source": "豆包语音"
   }
  ]
 }
