@@ -1,3 +1,4 @@
+import BASE_WORDS from './base_words.mjs';
 import {Session} from '../godot/bridge/session.mjs';
 import {exportSave,selectPlayer} from './storage.mjs';
 import {startSavedPlan} from '../godot/bridge/plan-start.mjs';
@@ -10,7 +11,67 @@ let session;
 // AI 讲解：密钥与地址只存在本机 localStorage，不进仓库、不上传。
 const AI_URL='liuxiaoyan-action:ai-url',AI_KEY='liuxiaoyan-action:ai-key',AI_MODEL='liuxiaoyan-action:ai-model';
 let ai={state:'idle',text:'',word:''};
+
+const BASE_SET=new Set(BASE_WORDS);
+const WORD_SUF=['s','es','ed','d','ing','ly','er','est'];
+function baseKnown(token){
+  const n=String(token).toLowerCase().replace(/[^a-z']/g,'');
+  if(!n)return true;
+  if(BASE_SET.has(n))return true;
+  if(n.endsWith('ies')&&BASE_SET.has(n.slice(0,-3)+'y'))return true;
+  for(const suf of WORD_SUF){
+    if(n.endsWith(suf)&&n.length>suf.length+2){
+      const stem=n.slice(0,-suf.length);
+      if(BASE_SET.has(stem)||BASE_SET.has(stem+'e'))return true;
+    }
+  }
+  return false;
+}
+function freshWords(sentences,word){
+  const out=new Map();
+  for(const line of sentences||[]){
+    for(const t of (String(line).match(/[A-Za-z']+/g)||[])){
+      const n=t.toLowerCase().replace(/[^a-z']/g,'');
+      if(!n||n===pNorm(word))continue;
+      if(baseKnown(n))continue;
+      out.set(n,(out.get(n)||0)+1);
+    }
+  }
+  return [...out.keys()];
+}
 const aiCfg=()=>({url:(localStorage.getItem(AI_URL)||'').trim(),key:(localStorage.getItem(AI_KEY)||'').trim(),model:(localStorage.getItem(AI_MODEL)||'gemini-3.5-flash-lite').trim()});
+const AI_FALLBACK=['gemini-3.1-flash-lite','gemini-3-flash-preview'];
+const AI_DEAD=['gemini-3.5-flash-lite','gemini-flash-lite-latest','gemini-2.5-flash'];
+function aiModels(){
+  const cfg=aiCfg();
+  const list=[];
+  if(cfg.model&&!AI_DEAD.includes(cfg.model))list.push(cfg.model);
+  for(const m of AI_FALLBACK)if(!list.includes(m))list.push(m);
+  return list;
+}
+async function aiGenerate(text,temperature,maxTokens){
+  const cfg=aiCfg(),base=cfg.url.replace(/\/+$/,'');
+  let lastErr='接口不可用';
+  for(const model of aiModels()){
+    try{
+      const res=await fetch(`${base}/gemini/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
+        method:'POST',headers:{'Content-Type':'application/json','X-Proxy-Key':cfg.key},
+        body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{temperature,maxOutputTokens:maxTokens}})
+      });
+      const data=await res.json().catch(()=>null);
+      if(!res.ok){
+        const busy=res.status===403||res.status===429||res.status>=500;
+        lastErr=busy?'busy':(data?.error?.message||('HTTP '+res.status));
+        continue;
+      }
+      const out=((data?.candidates?.[0]?.content?.parts)||[]).map(part=>part.text||'').join('').trim();
+      if(!out){lastErr='模型没有返回内容';continue;}
+      localStorage.setItem(AI_MODEL,model);
+      return {ok:true,text:out};
+    }catch(error){lastErr=String(error.message||error);}
+  }
+  return {ok:false,error:lastErr};
+}
 const aiReady=()=>{const c=aiCfg();return !!(c.url&&c.key)};
 // 短文关：按用户已学词现场生成，客户端复核通过才上屏；失败一次重写，再失败就报错。
 let passage={state:'idle'};
@@ -36,18 +97,20 @@ function passageErrors(obj,word){
   const errs=[];
   const sents=Array.isArray(obj&&obj.sentences)?obj.sentences:[];
   if(sents.length<3||sents.length>5)errs.push('句数');
-  let hasTarget=false;
+  let hasTarget=false,total=0;
   for(const raw of sents){
     const line=String(raw||'');
     if(!line.trim()){errs.push('空句');continue;}
-    if(/[[\]()（）]/.test(line)||/candidate/i.test(line))errs.push('残留标注');
+    if(/[\[\]()（）]/.test(line)||/candidate/i.test(line))errs.push('残留标注');
     const toks=(line.match(/[A-Za-z']+/g)||[]);
     if(toks.length<4||toks.length>14)errs.push('长度');
-    if(toks.some(t=>pNorm(t)===pNorm(word)||pNorm(t).startsWith(pNorm(word))))hasTarget=true;
+    if(toks.some(t=>pNorm(t)===pNorm(word)))hasTarget=true;
+    const fresh=toks.filter(t=>pNorm(t)!==pNorm(word)&&!baseKnown(t));
+    if(fresh.length>3)errs.push('单句生词'+fresh.length);
+    total+=fresh.length;
   }
   if(!hasTarget)errs.push('没用到目标词');
-  const fresh=Array.isArray(obj&&obj.newWords)?obj.newWords:[];
-  if(fresh.length>6)errs.push('生词过多');
+  if(total>6)errs.push('整段生词'+total);
   const q=obj&&obj.question||{};
   if(!String(q.stem||'').trim())errs.push('题干');
   if(!Array.isArray(q.options)||q.options.length!==3)errs.push('选项');
@@ -72,26 +135,18 @@ async function passageMake(word,meaning){
   if(!aiReady()){passage={state:'unconfigured',word,meaning};return;}
   const pool=knownPool();
   let lastErr='生成失败';
-  for(let attempt=0;attempt<2;attempt++){
-    try{
-      const cfg=aiCfg(),base=cfg.url.replace(/\/+$/,'');
-      const res=await fetch(`${base}/gemini/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`,{
-        method:'POST',headers:{'Content-Type':'application/json','X-Proxy-Key':cfg.key},
-        body:JSON.stringify({contents:[{parts:[{text:passagePrompt(word,meaning,pool,attempt>0,lastErr)}]}],generationConfig:{temperature:0.7,maxOutputTokens:1200}})
-      });
-      const data=await res.json().catch(()=>null);
-      if(!res.ok)throw Error(data?.error?.message||`HTTP ${res.status}`);
-      const text=((data?.candidates?.[0]?.content?.parts)||[]).map(x=>x.text||'').join('').trim();
-      const obj=JSON.parse((text.match(/\{[\s\S]*\}/)||[''])[0]||'null');
-      const errs=passageErrors(obj,word);
-      if(!errs.length){
-        passage={state:'done',word,meaning,sentences:obj.sentences,newWords:Array.isArray(obj.newWords)?obj.newWords:[],question:obj.question,answered:false,correct:false};
-        return;
-      }
-      lastErr=errs.slice(0,2).join(' / ');
-    }catch(error){lastErr=String(error.message||error);}
+  for(let attempt=0;attempt<3;attempt++){
+    const r=await aiGenerate(passagePrompt(word,meaning,pool,attempt>0,lastErr),0.7,1200);
+    if(!r.ok){lastErr=r.error==='busy'?'接口忙':r.error;continue;}
+    const obj=JSON.parse((r.text.match(/\{[\s\S]*\}/)||[''])[0]||'null');
+    const errs=passageErrors(obj,word);
+    if(!errs.length){
+      passage={state:'done',word,meaning,sentences:obj.sentences,newWords:freshWords(obj.sentences,word),question:obj.question,answered:false,correct:false};
+      return;
+    }
+    lastErr=errs.slice(0,2).join(' / ');
   }
-  passage={state:'error',word,meaning,error:lastErr};
+  passage={state:'error',word,meaning,error:lastErr==='接口忙'?'AI 通道忙，点「换一段」再试。':lastErr};
 }
 function passageSnapshot(word,meaning){return passage;}
 function aiSnapshot(){return {...ai,configured:aiReady(),passage}}
@@ -99,21 +154,10 @@ function aiPrompt(word,meaning){
   return `你在带一位中国四级水平的学生背单词。单词：${word}。词书释义：${meaning}。\n只输出三行，不要 markdown、不要序号：\n第一行：一句不超过 28 字的中文讲解，点出最容易混的地方或记忆抓手；\n第二行：一个英文例句，只用高频词，不超过 10 个词；\n第三行：该例句的中文翻译。`;
 }
 async function aiExplain({word,meaning}){
-  const cfg=aiCfg();
   if(!aiReady()){ai={state:'unconfigured',text:'尚未填写中转地址与密钥',word};return;}
   ai={state:'loading',text:'',word};
-  try{
-    const base=cfg.url.replace(/\/+$/,'');
-    const res=await fetch(`${base}/gemini/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`,{
-      method:'POST',headers:{'Content-Type':'application/json','X-Proxy-Key':cfg.key},
-      body:JSON.stringify({contents:[{parts:[{text:aiPrompt(word,meaning)}]}],generationConfig:{temperature:0.4,maxOutputTokens:400}})
-    });
-    const data=await res.json().catch(()=>null);
-    if(!res.ok)throw Error(data?.error?.message||`HTTP ${res.status}`);
-    const text=((data?.candidates?.[0]?.content?.parts)||[]).map(part=>part.text||'').join('').trim();
-    if(!text)throw Error('模型没有返回内容');
-    ai={state:'done',text,word};
-  }catch(error){ai={state:'error',text:String(error.message||error),word}}
+  const r=await aiGenerate(aiPrompt(word,meaning),0.4,400);
+  ai=r.ok?{state:'done',text:r.text,word}:{state:'error',text:r.error==='busy'?'AI 通道忙，稍后再试。':r.error,word};
 }
 const ready=(async()=>{
   selectPlayer(null);
