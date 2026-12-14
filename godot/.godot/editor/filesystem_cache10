@@ -1,5 +1,5 @@
 72322a848ab928aa5c89f0cb78209805
-::res://::1797092930
+::res://::1797182109
 ASSET_SOURCES.md::TextFile::-1::1797092924::0::1::::<><><>0<>0<><>::
 COPYRIGHT.md::TextFile::-1::1797092924::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1797092929::0::1::::<><><>0<>0<><>::
@@ -1538,7 +1538,7 @@ reception.ogg::AudioStreamOggVorbis::7946166332502611763::1797092930::1797092930
 boot.tscn::PackedScene::-1::1797092930::0::1::::<><><>0<>0<><>::res://scripts/boot_loader.gd
 main.tscn::PackedScene::-1::1797092930::0::1::::<><><>0<>0<><>::res://scripts/delta_ui.gd
 ::res://scripts/::1797180239
-action_flow.gd::GDScript::1373191420429856177::1797179895::0::1::::<>RefCounted<><>0<>0<><>::
+action_flow.gd::GDScript::1373191420429856177::1797207569::0::1::::<>RefCounted<><>0<>0<><>::
 battle_audio.gd::GDScript::5881040195093882603::1797092930::0::1::::BattleAudio<>Node<><>0<>0<><>::
 book_library.gd::GDScript::4972936790674738734::1797177951::0::1::::<>RefCounted<><>0<>0<><>::
 boot_loader.gd::GDScript::497134589217282712::1797092930::0::1::::<>Control<><>0<>0<><>::
@@ -1556,7 +1556,7 @@ emoji_tex.gd::GDScript::302874107045384775::1797179898::0::1::::<>RefCounted<><>
 game_bridge.gd::GDScript::4360361936872949735::1797092930::0::1::::GameBridge<>Node<><>0<>0<><>::
 main.gd::GDScript::8758361512991906577::1797092930::0::1::::<>Control<><>0<>0<><>::
 memory_center.gd::GDScript::3906397664001556877::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
-mobile_ui.gd::GDScript::4287648654756414734::1797179941::0::1::::<>RefCounted<><>0<>0<><>::
+mobile_ui.gd::GDScript::4287648654756414734::1797207559::0::1::::<>RefCounted<><>0<>0<><>::
 mode_selector.gd::GDScript::5801880923343701752::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
 music_director.gd::GDScript::3401347160276660650::1797092930::0::1::::<>Node<><>0<>0<><>::
 operator_select.gd::GDScript::1623599280752209148::1797092930::0::1::::<>RefCounted<><>0<>0<><>::

@@ -43,6 +43,11 @@ static func describe(h) -> Dictionary:
 			result.action="empty"
 			result.label="当前范围没有可练单词"
 			result.context="切换学习范围或词性"
+	elif h.page=="result" and str(d.get("study",{}).get("settings",{}).get("planMode","daily"))=="daily" and int(d.get("study",{}).get("today",{}).get("count",0))<int(d.get("study",{}).get("today",{}).get("goal",0)):
+		var t:Dictionary=d.study.today
+		result.action="daily_start"
+		result.label="继续下一轮 · 今日 %d/%d" % [int(t.count),int(t.goal)]
+		result.context=name+" · 目标没满就不停"
 	elif weak:
 		result.action="retry"
 		result.label="复测薄弱词 · %d" % mission.needsReview

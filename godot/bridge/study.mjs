@@ -114,7 +114,10 @@ export class StudyPlanner {
   }
   record(word,correct,assisted,context={}){
     const now=this.now(),key=localDay(now),d=this.day(now);
-    d.attempts++;if(correct){d.correct++;if(!d.words.includes(word.id))d.words.push(word.id);}
+    d.attempts++;
+    // 今日已学 = 今天接触过的不同单词数，答错也算：目标量是学习量，不是正确率。
+    if(!d.words.includes(word.id))d.words.push(word.id);
+    if(correct)d.correct++;
     this.data.days[key]=d;
     const previous=this.data.cards[word.id];
     const evidence=this.data.evidence[word.id]??{independent:0,spaced:0,recallDays:[],history:[],unresolved:false};
@@ -171,8 +174,10 @@ export class StudyPlanner {
     const anchors = s.source === 'new' ? new Set(allBookWords(book).filter(seen).map(stem)) : null;
     const anchorRank = w => (anchors && anchors.has(stem(w)) ? 0 : 1);
     const rows=base.filter(rules[s.source]).sort((a,b)=>s.source==='due'?(new Date(cards[a.id]?.due??profile.words[a.id]?.due??0)-new Date(cards[b.id]?.due??profile.words[b.id]?.due??0))||a.frequency-b.frequency:anchorRank(a)-anchorRank(b)||a.frequency-b.frequency||a.word.localeCompare(b.word));
-    const chapters=Math.max(1,Math.ceil(rows.length/100)),chapter=Math.min(s.chapter,chapters-1);
-    const range=rows.slice(chapter*100,chapter*100+100);
+    // 一章按 100 词切页，但一轮词数可以更大：每轮 150 时不能只给 100。
+    const span=Math.max(100,Number(s.batch)||10);
+    const chapters=Math.max(1,Math.ceil(rows.length/span)),chapter=Math.min(s.chapter,chapters-1);
+    const range=rows.slice(chapter*span,chapter*span+span);
     const pool=s.source==='new'?batchWords(range,s.batch):range.slice(0,s.batch);
     const recallRequired=['due','wrong'].includes(s.source);
     const value={settings:{...s,chapter,recall:recallRequired||s.recall},recallRequired,counts,chapters,available:rows.length,rangeCount:range.length,pool,preview:pool.map(w=>({id:w.id,word:w.word,meaning:w.meaning,phonetic:w.phonetic??''})),sourceLabel:SOURCES[s.source]};

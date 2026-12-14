@@ -308,6 +308,15 @@ func draw(h) -> void:
 			label(h,"本轮辨认 %d 词 / 待巩固 %d" % [mission.get("recognized",0),mission.get("needsReview",0)] if h.data.get("choice") is Dictionary else "本轮学习已记录",Rect2(x,116,area,48),17)
 			label(h,"+%d XP   +%d 哈弗币" % [h.data.learningRewards.xp,h.data.learningRewards.coins],Rect2(x,165,area,42),23,T.GREEN)
 			label(h,"辨认与拼写分开记录，按排期继续复习。",Rect2(x,211,area,38),13,T.MUTED)
+			# 每日目标大于每轮词数时，不必退回计划页：这里直接推下一轮，直到今日目标满。
+			var today:Dictionary=h.data.get("study",{}).get("today",{})
+			var left=int(today.get("goal",20))-int(today.get("count",0))
+			if left>0:
+				var bw=w-32 if portrait else w*0.45-32
+				button(h,"继续下一轮 · 今日还差 %d 词" % left,Rect2(x,250,bw,48),func():h.bridge.request("daily_start"),true,false,"MobileNextRound")
+			elif not bool(today.get("checked",false)):
+				var bw2=w-32 if portrait else w*0.45-32
+				button(h,"完成今日打卡",Rect2(x,250,bw2,48),func():h.bridge.request("check_in"),true,false,"MobileCheckIn")
 		"progression","arsenal","supplies":
 			var p=h.data.progression
 			h.draw_rect(Rect2(24,70,w*0.40-36,292),Color(T.DEEP,0.94))
