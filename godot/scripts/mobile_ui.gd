@@ -92,6 +92,9 @@ func build(h) -> void:
 		"result":
 			button(h,"返回学习计划",Rect2(24,ht-62,(w-60)/2,44),func():h.go("books"),false,false,"MobileResultBack")
 			button(h,"再练本轮薄弱词" if h.data.get("learningMission") is Dictionary and h.data.learningMission.needsReview>0 else "继续今日计划",Rect2(36+(w-60)/2,ht-62,(w-60)/2,44),func():h.bridge.request("retry_study") if h.data.get("learningMission") is Dictionary and h.data.learningMission.needsReview>0 else h.go("books"),true,false,"MobileResultNext")
+		"passage":
+			label(h,"短文关用已学词现场生成三段式短文，建议在桌面横屏使用。",Rect2(16,110,w-32,80),15,T.MUTED)
+			button(h,"返回学习",Rect2(16,206,140,44),func():h.go("books"),true,false,"MobilePassageBack")
 		"spirits":build_operators(h)
 		"progression","arsenal","supplies":build_growth(h)
 		"sound","voices":
@@ -301,6 +304,10 @@ func draw(h) -> void:
 		var mission=h.data.get("learningMission")
 		if mission is Dictionary:h.text_at("本轮 %d / %d" % [h.data.lesson.completed,h.data.lesson.total],w-230,31,13,T.MUTED)
 	match h.page:
+		"passage":
+			h.text_at("短文关",16,97,26,T.TEXT)
+			h.text_at("桌面版功能",16,130,14,T.MUTED)
+			return
 		"battle":draw_battle(h)
 		"result":
 			var x=16;var area=w-32 if portrait else w*0.45-16

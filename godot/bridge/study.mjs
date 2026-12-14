@@ -143,7 +143,8 @@ export class StudyPlanner {
     if(independent){d.practiceRecalled??=[];if(!d.practiceRecalled.includes(word.id))d.practiceRecalled.push(word.id);}
     const rating=!correct||(assisted&&context.recall)?Rating.Again:choice||assisted?Rating.Hard:Rating.Good;
     // Copying cannot postpone a mature card; rapid corrections/retries are one review.
-    const accepted=!sameAttempt&&(!previous||(rating===Rating.Again&&(previous.lastRating!==Rating.Again||elapsed>=60000))||((independent||recognized)&&due&&elapsed>=60000));
+    // 阅读理解这类「不打断排期」的场合传 schedule:false：只记证据，不动 FSRS 间隔。
+    const accepted=context.schedule===false?false:!sameAttempt&&(!previous||(rating===Rating.Again&&(previous.lastRating!==Rating.Again||elapsed>=60000))||((independent||recognized)&&due&&elapsed>=60000));
     const intervalBefore=Math.max(0,Number(previous?.scheduled_days)||0);
     const retentionBefore=previous?retention(previous,now):null;
     let intervalAfter=intervalBefore;
@@ -171,7 +172,8 @@ export class StudyPlanner {
     return {wordId:word.id,word:word.word,meaning:word.meaning,phonetic:word.phonetic??'',correct,independent,recognized,accepted,
       strength:this.strengthOf(word.id),retention:retentionBefore===null?null:Math.round(retentionBefore*100),
       intervalBefore,intervalAfter,gainDays:Math.max(0,intervalAfter-intervalBefore),
-      kind:!correct?'wrong':recognized?'recognition':context.corrected?'corrected':independent?'recall':context.recall?'hinted':'copy',due:card.due,reviewIn:reviewDelay(card.due,now),
+      kind:!correct?'wrong':recognized?'recognition':context.corrected?'corrected':independent?'recall':context.recall?'hinted':'copy',
+      due:card?.due??null,reviewIn:card?reviewDelay(card.due,now):'未排期',
       message:choice?(correct?'辨认正确；还可用拼写检验记忆。':'看清正确答案，稍后再练这个词。'):!correct?'校对拼写后再试；稍后还会安排回忆。':!independent?'拼写正确；还需遮住答案独立回忆。':accepted?'独立回忆成功，复习时间已更新。':'本次拼写正确；原复习时间保留。'};
   }
   selection(book,profile,overrides={}){

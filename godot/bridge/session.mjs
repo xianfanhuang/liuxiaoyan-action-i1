@@ -31,7 +31,7 @@ export class Session {
     this.deployedSupplies=[];
     this.state = null; this.stage = null; this.pool = []; this.index = 0;
     this.attempts = []; this.result = null; this.peak = 0; this.lesson=null;
-    this.lastAnswer=null;this.memoryWord='';this.memoryPage=0;this.mission=null;
+    this.lastAnswer=null;this.memoryWord='';this.memoryPage=0;this.mission=null;this.passage=null;
     this.choiceQuestion=null;
     this.hinted = false; this.wrong = false; this.chanting = false;
     this.heard = false; this.playing = false; this.paused = false; this.cooldown = 0;
@@ -127,6 +127,33 @@ export class Session {
     this.state=createDirector(this.state);
     this.id='director:'+id+':'+randomUUID();
     this.lesson={total:100,completed:0,wave:1,source:'director',recall:!!recall,words:pool.map(w=>w.id)};
+  }
+  // 短文关：不进战斗，按「到期优先」取 10 个词，每段一题，按辨认档记奖励。
+  passageStart(){
+    if(this.state&&!this.state.outcome)throw Error('请先完成当前行动，再进短文关。');
+    const book=this.bookSettings.selected;
+    let sel=this.study.selection(book,this.profile,{source:'due',recall:true});
+    if(!sel.pool.length)sel=this.study.selection(book,this.profile,{source:'new',recall:false});
+    if(!sel.pool.length)throw Error('这本书暂无可练的词，先学一组再来。');
+    this.passage={id:randomUUID(),book,index:0,correct:0,done:0,
+      pool:sel.pool.slice(0,10).map(w=>({id:w.id,word:w.word,meaning:w.meaning,phonetic:w.phonetic??''}))};
+    this.memoryWord=this.passage.pool[0].id;
+    return this.snapshot();
+  }
+  passageRecord(ok){
+    if(!this.passage)throw Error('短文关还没开始。');
+    const word=this.passage.pool[this.passage.index];
+    if(!word)return this.snapshot();
+    // 阅读理解算「辨认」不是「回忆」：计入今日进度，但不更新 FSRS 排期，奖励走辨认档。
+    const answer=this.study.record(word,!!ok,true,{answerMode:'passage',schedule:false,attempt:'passage:'+this.passage.id+':'+this.passage.index});
+    if(ok)answer.recognized=true;
+    const credited=awardRecognition(this.profile,word,answer,this.study.now(),this.profile.avatar??'mage');
+    if(credited.profile!==this.profile)this.save(credited.profile,'短文关 · '+word.word);
+    answer.reward=credited.reward;
+    this.lastAnswer=answer;
+    this.passage.done++;if(ok)this.passage.correct++;
+    this.passage.index++;
+    return this.snapshot();
   }
   settle() {
     const s = this.state;
@@ -304,7 +331,7 @@ export class Session {
       learningRewards:this.learningRewards,bookSettings:this.bookSettings,deployedSupplies:this.deployedSupplies,
       study:this.study.summary(this.bookSettings.selected,this.profile),lesson:this.lesson,learningMission:this.mission?.summary(this.index)??null,
       memory:this.study.memorySummary(this.bookSettings.selected,this.profile,this.memoryWord,this.memoryPage),lastAnswer:this.lastAnswer,
-      boss:this.stage?.bossMode?directorSnapshot(s,this.attempts):null,
+      boss:this.stage?.bossMode?directorSnapshot(s,this.attempts):null,passage:this.passage,
       answerFeedback:!!((this.stage?.studyMode||this.stage?.bossMode)&&this.cooldownKind==='word'&&this.cooldown>0&&this.lastAnswer?.correct&&!this.chanting),
       choice:publicChoice(this.choice()),
       prompt:this.chanting||this.hinted||(this.stage?.lesson!=='listening'&&!this.recalling)?this.expected??'':this.stage?.lesson==='sentence'?this.word?.translation:this.stage?.lesson==='listening'?'听音后拼写':this.word?.meaning,

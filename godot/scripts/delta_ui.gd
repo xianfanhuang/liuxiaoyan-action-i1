@@ -1,5 +1,6 @@
 extends "res://scripts/main.gd"
 const MemoryCenter=preload("res://scripts/memory_center.gd")
+const PassageUI=preload("res://scripts/passage_ui.gd")
 const ActionFlow=preload("res://scripts/action_flow.gd")
 const SkillPresentation=preload("res://scripts/skill_presentation.gd")
 const Communications=preload("res://scripts/communications.gd")
@@ -561,7 +562,7 @@ func rebuild() -> void:
 		if is_instance_valid(field):battle_draft=field.text
 		mobile_ui.build(self)
 		return
-	if page in ["home","spirits","books","voices","memory","boss","modes","supplies","progression"]:
+	if page in ["home","spirits","books","voices","memory","boss","modes","supplies","progression","passage"]:
 		clear_ui()
 		if bridge.ready_to_play:
 			if page=="modes":ModeSelector.build(self)
@@ -572,6 +573,8 @@ func rebuild() -> void:
 				button("更换干员",Rect2(984,463,240,42),func(): go("spirits"))
 				button("英语总监 · 百词挑战",Rect2(984,515,240,42),func(): go("boss"),true).add_theme_font_size_override("font_size",16)
 				button("记忆曲线 · %d 词到期" % data.get("memory",{}).get("due",0),Rect2(984,568,240,30),func(): go("memory"),data.get("memory",{}).get("due",0)>0).add_theme_font_size_override("font_size",14)
+				var pass_btn=button("短文关 · 现场出题",Rect2(984,602,240,30),func(): go("passage");bridge.request("passage_start"),false,not bool(data.get("ai",{}).get("configured",false)))
+				pass_btn.add_theme_font_size_override("font_size",14);pass_btn.name="PassageEntry"
 			elif page=="spirits":
 				operator_select.build(self)
 			elif page=="voices":
@@ -586,6 +589,8 @@ func rebuild() -> void:
 				DirectorBoss.build(self)
 			elif page=="memory":
 				MemoryCenter.build(self)
+			elif page=="passage":
+				PassageUI.build(self)
 	else:
 		super.rebuild()
 		# Replace the old header, preserving each original command and field.
@@ -880,6 +885,7 @@ func _draw() -> void:
 		"voices": draw_voice_library()
 	draw_communications()
 	if page=="battle" and ChoiceUI.active(self):ChoiceUI.draw(self)
+	if page=="passage":PassageUI.draw(self)
 	text_at("刘晓艳行动  /  四级 · 六级 · 考研",32,711,11,T.MUTED)
 	text_at("ESC 暂停 / 返回       F11 全屏",1006,711,11,T.MUTED)
 
