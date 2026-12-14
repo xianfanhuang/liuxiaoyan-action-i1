@@ -2,7 +2,7 @@ extends RefCounted
 const T=preload("res://scripts/design_tokens.gd")
 const MODES=["spelling","choose_meaning","choose_word","listen_meaning","listen_picture"]
 const NAMES=["拼写单词","看单词选意思","看意思选单词","听发音选意思","听发音选图片"]
-const LISTEN_MODES=["listen_meaning","listen_picture"]
+const LISTEN_MODES=["listen_meaning","listen_picture","listen_gloss"]
 const E=preload("res://scripts/emoji_tex.gd")
 static func active(h) -> bool:return h.data.get("choice") is Dictionary and not h.data.get("chanting",false)
 static func option(h,item:Dictionary,index:int,rect:Rect2,size_px:int=16) -> Button:
@@ -59,7 +59,7 @@ static func draw(h) -> void:
 	h.draw_rect(Rect2(32,420,1216,184),T.INK)
 	h.panel(Rect2(32,420,584,184),T.SURFACE)
 	h.panel(Rect2(632,420,616,184),T.SURFACE)
-	h.text_at("看单词，选择对应意思" if q.mode=="choose_meaning" else "看意思，选择对应单词" if q.mode=="choose_word" else "听发音，选择对应图片" if q.mode=="listen_picture" else "听发音，选择对应意思",48,447,15,T.GREEN)
+	h.text_at("看单词，选择对应意思" if q.mode=="choose_meaning" else "看意思，选择对应单词" if q.mode=="choose_word" else "听发音，选择对应图片" if q.mode=="listen_picture" else "听发音，选择英文释义" if q.mode=="listen_gloss" else "听发音，选择对应意思",48,447,15,T.GREEN)
 	h.text_at("选择一个答案" if not q.answered else "辨认正确" if q.correct else "正确答案已标绿",648,442,13,T.GREEN if not q.answered or q.correct else T.RED)
 	if q.answered:
 		h.text_at(h.data.lastAnswer.word,48,483,29,T.TEXT,548,true)
@@ -85,6 +85,6 @@ static func draw(h) -> void:
 		if h.listen_audio_token!=q.token:
 			h.listen_audio_token=q.token
 			h.battle_audio.enqueue_word({"id":q.token,"word":str(q.get("speak",""))})
-		h.text_at("先听发音，再选图片" if q.mode=="listen_picture" else "先听发音，再选意思",48,584,13,T.MUTED)
+		h.text_at("先听发音，再选图片" if q.mode=="listen_picture" else "先听发音，再选一条英文释义" if q.mode=="listen_gloss" else "先听发音，再选意思",48,584,13,T.MUTED)
 	else:
 		h.wrapped(q.prompt,Rect2(48,490,548,48),24 if q.mode=="choose_meaning" else 19,T.TEXT)

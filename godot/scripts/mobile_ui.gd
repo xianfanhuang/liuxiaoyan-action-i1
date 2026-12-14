@@ -405,14 +405,14 @@ func draw_battle(h) -> void:
 	var q=h.data.get("choice")
 	h.panel(r.question,T.SURFACE)
 	if q is Dictionary:
-		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词" if q.mode=="choose_word" else "听发音，选择图片" if q.mode=="listen_picture" else "听发音，选择意思"
+		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词" if q.mode=="choose_word" else "听发音，选择图片" if q.mode=="listen_picture" else "听发音，选英文释义" if q.mode=="listen_gloss" else "听发音，选择意思"
 		h.text_at("答对了" if q.answered and q.correct else "看清正确答案" if q.answered else title,r.question.position.x+12,r.question.position.y+23,13,T.GREEN if not q.answered or q.correct else T.RED)
-		if q.mode in ["listen_meaning","listen_picture"] and not q.answered:
+		if q.mode in ["listen_meaning","listen_picture","listen_gloss"] and not q.answered:
 			# 拼写不上屏：题目只有声音，进入题目自动播一次，可点重听。
 			if h.listen_audio_token!=q.token:
 				h.listen_audio_token=q.token
 				h.battle_audio.enqueue_word({"id":q.token,"word":str(q.get("speak",""))})
-			label(h,"先听发音，再选图片" if q.mode=="listen_picture" else "先听发音，再选意思",Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),15,T.MUTED)
+			label(h,"先听发音，再选图片" if q.mode=="listen_picture" else "先听发音，再选一条英文释义" if q.mode=="listen_gloss" else "先听发音，再选意思",Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),15,T.MUTED)
 		else:
 			label(h,(h.data.lastAnswer.word+" · "+str(h.data.lastAnswer.meaning).split(";")[0].split("；")[0]) if q.answered else q.prompt,Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),14 if q.answered else 19 if q.mode=="choose_word" else 27,T.TEXT)
 			if q.answered:
