@@ -59,7 +59,10 @@ export function awardRecall(profile,word,answer,date=new Date(),avatar=profile.a
   const g=profile.growth,r=g.recruitment,key=keyOf(word.word),old=r.words[key],day=dayOf(date);
   if(old?.lastDay&&day<=old.lastDay)return no('这个词今日已领过奖励');
   if(old?.first&&!answer.accepted)return no('按到期排期复习再领取');
-  const kind=old?.first?'review':'new',base=LEARNING_REWARDS[kind],paid=r.choiceWords?.[key];
+  // 复利：间隔越长，单次奖励越高——鼓励把词熬到长间隔，而不是每天刷同一个词。
+  const days=Math.max(0,Number(answer.intervalAfter)||0);
+  const tier=days>=30?{xp:22,coins:11}:days>=14?{xp:18,coins:9}:days>=7?{xp:14,coins:7}:days>=3?{xp:11,coins:5}:{xp:8,coins:4};
+  const kind=old?.first?'review':'new',base=kind==='new'?LEARNING_REWARDS.new:tier,paid=r.choiceWords?.[key];
   const amount=paid?.lastDay===day?{xp:Math.max(0,base.xp-paid.xp),coins:Math.max(0,base.coins-paid.coins)}:base;
   const bond=g.heroes[avatar]??{rank:1,xp:0};
   const next={...profile,xp:profile.xp+amount.xp,growth:{...g,coins:g.coins+amount.coins,earned:g.earned+amount.coins,
@@ -84,7 +87,8 @@ export function awardRecognition(profile,word,answer,date=new Date(),avatar=prof
   if(recall?.first)return no('已获独立回忆奖励，选择练习不重复发放');
   if(old?.lastDay&&day<=old.lastDay)return no('这个词今日已领过辨认奖励');
   if(old&&!answer.accepted)return no('到期复习再领取辨认奖励');
-  const amount=old?{xp:4,coins:2}:{xp:6,coins:3};
+  // 认辨只记「见过」，奖励压到拼写复利的一半以下，避免四选一刷币。
+  const amount=old?{xp:3,coins:1}:{xp:4,coins:2};
   const bond=g.heroes[avatar]??{rank:1,xp:0};
   return {profile:{...profile,xp:profile.xp+amount.xp,growth:{...g,coins:g.coins+amount.coins,earned:g.earned+amount.coins,
     heroes:{...g.heroes,[avatar]:{...bond,xp:bond.xp+1}},recruitment:{...r,choiceWords:{...r.choiceWords,[key]:{first:true,lastDay:day,...amount}}}}},

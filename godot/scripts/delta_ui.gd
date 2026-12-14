@@ -923,7 +923,7 @@ func draw_home() -> void:
 		if book.id==data.get("bookSettings",{}).get("selected",""): selected_book=str(book.name)
 	text_at(ActionFlow.describe(self).label,984,385,16,T.GREEN,240)
 	var daily:Dictionary=data.get("study",{}).get("today",{})
-	text_at("今日 %d / %d 词 · 连续 %d 天" % [daily.get("count",0),daily.get("goal",20),daily.get("streak",0)],984,416,14,T.MUTED)
+	text_at("今日 %d / %d 词 · 到期 %d / %d · 连续 %d 天" % [daily.get("count",0),daily.get("goal",20),daily.get("reviewCount",0),daily.get("reviewTarget",0),daily.get("streak",0)],912,416,13,T.MUTED)
 	bar(Rect2(984,435,240,3),daily.get("count",0),daily.get("goal",20),T.GREEN)
 	draw_rect(Rect2(342,544,278,54),T.SURFACE)
 	draw_rect(Rect2(342,544,3,54),T.GREEN)

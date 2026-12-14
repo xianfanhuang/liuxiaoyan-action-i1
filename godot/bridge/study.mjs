@@ -93,10 +93,13 @@ export class StudyPlanner {
   }
   day(date=this.now()){
     const key=localDay(date);
-    return this.data.days[key]??{words:[],attempts:0,correct:0,checked:false,goal:this.data.settings.goal};
+    const d=this.data.days[key]??{words:[],attempts:0,correct:0,checked:false,goal:this.data.settings.goal};
+    return {...d,reviewed:d.reviewed??[],dueTarget:d.dueTarget??null};
   }
   dayStatus(){
     const now=this.now(),today=localDay(now),d=this.day(now),goal=d.checked?d.goal:this.data.settings.goal;
+    // 打卡拆两栏：新词达标 + 当日到期的复习清账（上限取每日目标，避免旧账无限堆叠）。
+    const reviewCount=d.reviewed?.length??0,dueTarget=Math.min(d.dueTarget??0,goal),reviewLeft=Math.max(0,dueTarget-reviewCount);
     let streak=0,cursor=new Date(now);
     if(!d.checked)cursor.setDate(cursor.getDate()-1);
     for(let i=0;i<5000;i++){
@@ -105,7 +108,7 @@ export class StudyPlanner {
     }
     const week=[];
     for(let i=6;i>=0;i--){const date=new Date(now);date.setDate(date.getDate()-i);const key=localDay(date);week.push({date:key,count:this.data.days[key]?.words.length??0,checked:!!this.data.days[key]?.checked});}
-    return {date:today,count:d.words.length,practiceRecallCount:d.practiceRecalled?.length??0,recallCount:d.recalled?.length??0,reviewCount:d.reviewed?.length??0,goal,checked:d.checked,ready:d.words.length>=goal,streak,totalDays:Object.values(this.data.days).filter(x=>x.checked).length,accuracy:d.attempts?Math.round(d.correct/d.attempts*100):0,week};
+    return {date:today,count:d.words.length,practiceRecallCount:d.practiceRecalled?.length??0,recallCount:d.recalled?.length??0,reviewCount,reviewTarget:dueTarget,reviewLeft,newLeft:Math.max(0,goal-d.words.length),goal,checked:d.checked,ready:d.words.length>=goal&&reviewCount>=dueTarget,streak,totalDays:Object.values(this.data.days).filter(x=>x.checked).length,accuracy:d.attempts?Math.round(d.correct/d.attempts*100):0,week};
   }
   // 记忆强度 0–1：间隔越长、独立回忆次数越多越稳。战斗伤害与答错惩罚都按它缩放。
   strengthOf(id){
@@ -116,7 +119,7 @@ export class StudyPlanner {
   }
   checkIn(){
     const status=this.dayStatus();if(status.checked)return status;
-    if(!status.ready)throw Error(`今天还需完成 ${status.goal-status.count} 个不同单词。`);
+    if(!status.ready)throw Error(status.newLeft>0?`今天还需完成 ${status.newLeft} 个不同单词。`:`到期复习还差 ${status.reviewLeft} 个词，先清账再打卡。`);
     const key=localDay(this.now());this.data.days[key]={...this.day(),checked:true,goal:status.goal};this.save();return this.dayStatus();
   }
   record(word,correct,assisted,context={}){
@@ -125,6 +128,10 @@ export class StudyPlanner {
     // 打卡口径：答对就计入。新词第一次就答对算，复习时答对算，选择题辨认答对也算；
     // 只有答错、跳过不推进。是否独立回忆不影响今日进度，那部分交给掌握度证据链。
     if(correct&&!d.words.includes(word.id))d.words.push(word.id);
+    // 到期复习单独记账：只在「本来到期、这次答对」时推进清账进度。
+    const wasDue=!!this.data.cards[word.id]&&new Date(this.data.cards[word.id].due)<=now;
+    if(correct&&wasDue){d.reviewed??=[];if(!d.reviewed.includes(word.id))d.reviewed.push(word.id);}
+    if(d.dueTarget==null)d.dueTarget=Object.values(this.data.cards).filter(c=>new Date(c.due)<=now).length;
     this.data.days[key]=d;
     const previous=this.data.cards[word.id];
     const evidence=this.data.evidence[word.id]??{independent:0,spaced:0,recallDays:[],history:[],unresolved:false};

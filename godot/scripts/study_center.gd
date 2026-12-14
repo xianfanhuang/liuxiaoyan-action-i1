@@ -43,7 +43,7 @@ static func build(h) -> void:
 	option(h,"整备干员",Rect2(328,554,172,36),func():h.go("spirits"),false,false,15)
 	option(h,"调整计划",Rect2(1108,394,116,36),func():h.BookLibrary.open(h),false,false,14)
 	option(h,"低压模式（%s）" % ("开" if s.get("calm",false) else "关"),Rect2(512,554,176,36),func():h.bridge.request("study_settings",{"calm":not s.get("calm",false)}),bool(s.get("calm",false)),false,14).name="CalmMode"
-	var label="今日已打卡 ✓" if today.checked else "完成本轮后打卡" if active(h) and today.ready else "完成今日打卡" if today.ready else "距目标还差 %d 词" % maxi(0,int(today.goal-today.count))
+	var label="今日已打卡 ✓" if today.checked else "完成本轮后打卡" if active(h) and today.ready else "完成今日打卡" if today.ready else "还差 %d 词" % int(today.get("newLeft",0)) if int(today.get("newLeft",0))>0 else "到期欠账还差 %d 词" % int(today.get("reviewLeft",0))
 	option(h,label,Rect2(888,450,336,48),func():h.bridge.request("check_in"),true,today.checked or not today.ready or active(h),17).name="StudyCheckIn"
 
 static func preview_text(h,value:String,width:float,size_px:int,english:bool=false) -> String:
@@ -136,7 +136,7 @@ static func draw(h) -> void:
 		h.text_at(str(day.date).substr(5).replace("-","/"),x+3,358,11,T.MUTED)
 	h.text_at("每日目标 / 已打卡后修改从明天起生效" if today.checked else "每日目标 / 新词与复习都计入",888,383,12,T.MUTED)
 	h.text_at("每天 %d 词" % s.goal,888,418,18,T.GREEN)
-	h.text_at("今日回忆 %d 词 · 到期复习 %d 词" % [today.get("practiceRecallCount",0),today.get("reviewCount",0)],888,523,12,T.MUTED)
+	h.text_at("今日新词 %d 词 · 到期清账 %d / %d 词" % [today.get("count",0),today.get("reviewCount",0),today.get("reviewTarget",0)],888,523,12,T.MUTED)
 	h.draw_line(Vector2(888,534),Vector2(1224,534),T.EDGE)
 	for i in 2:
 		var y=554+i*22

@@ -200,6 +200,7 @@ func build_battle(h) -> void:
 		button(h,"提交单词",r.next,func():h.submit(),true,h.data.paused or h.data.cooldown>0,"Submit").focus_mode=Control.FOCUS_NONE
 	for i in 4:
 		var action=["surge","ward","tactic","chant"][i]
+		if bool(h.data.get("stage",{}).get("studyMode",false)) and not h.DirectorBoss.active(h):continue
 		var disabled=h.data.paused or h.data.cooldown>0 or (h.data.get("chanting",false) and i<3) or (Q.active(h) and h.data.choice.answered) or (s.energy<30 if i==0 else s.energy<20 or s.shield>=40 if i==1 else s.tacticUsed or s.normalHits<3 or (s.avatar=="mage" and s.energy>=100) if i==2 else s.energy<100)
 		var b=button(h,"",Rect2(r.skills.position+Vector2(i*(r.skills.size.x+8)/4,0),Vector2((r.skills.size.x-24)/4,46)),func():use_skill(h,action),false,disabled,["Surge","Ward","Tactic","Chant"][i])
 		b.focus_mode=Control.FOCUS_NONE

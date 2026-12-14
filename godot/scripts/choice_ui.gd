@@ -1,5 +1,6 @@
 extends RefCounted
 const T=preload("res://scripts/design_tokens.gd")
+const DirectorBoss=preload("res://scripts/director_boss.gd")
 const MODES=["spelling","choose_meaning","choose_word","listen_meaning","listen_picture"]
 const NAMES=["拼写单词","看单词选意思","看意思选单词","听发音选意思","听发音选图片"]
 const LISTEN_MODES=["listen_meaning","listen_picture","listen_gloss"]
@@ -43,7 +44,9 @@ static func build(h) -> void:
 			h.ui.remove_child(child);child.queue_free()
 	h.field=null
 	for i in 4:option(h,h.data.choice.options[i],i,Rect2(648+(i%2)*300,450+(i/2)*74,284,66),14)
-	for i in 4:
+	# 学习关去战斗化：只留血条、连击与进度，战技与大招留给挑战关。
+	var study_only=bool(h.data.get("stage",{}).get("studyMode",false)) and not DirectorBoss.active(h)
+	for i in (0 if study_only else 4):
 		var action=["surge","ward","tactic","chant"][i]
 		var label=["Q 强化射击","E 装甲掩护","Z "+h.shown_operator().skill,"C 短语大招"][i]
 		var s=h.state()
