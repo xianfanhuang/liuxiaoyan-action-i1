@@ -115,9 +115,9 @@ export class StudyPlanner {
   record(word,correct,assisted,context={}){
     const now=this.now(),key=localDay(now),d=this.day(now);
     d.attempts++;if(correct)d.correct++;
-    // 打卡口径：只有答对（且没有点提示）的单词才计入今日目标。
-    // 看到过不等于学会，答错、跳过、被提示都不推进进度。
-    if(correct&&!assisted&&!d.words.includes(word.id))d.words.push(word.id);
+    // 打卡口径：答对就计入。新词第一次就答对算，复习时答对算，选择题辨认答对也算；
+    // 只有答错、跳过不推进。是否独立回忆不影响今日进度，那部分交给掌握度证据链。
+    if(correct&&!d.words.includes(word.id))d.words.push(word.id);
     this.data.days[key]=d;
     const previous=this.data.cards[word.id];
     const evidence=this.data.evidence[word.id]??{independent:0,spaced:0,recallDays:[],history:[],unresolved:false};
