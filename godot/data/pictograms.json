@@ -15,6 +15,10 @@
 "e": "❓",
 "g": "not in the room"
 },
+"absorb": {
+"e": "🧽",
+"g": "vt. 吸收, 使全神贯注, 同化"
+},
 "abstract": {
 "e": "🎨",
 "g": "art not showing real things"
@@ -63,6 +67,10 @@
 "e": "🏨",
 "g": "a place to sleep"
 },
+"accompany": {
+"e": "🚶",
+"g": "vt. 陪伴, 伴随, 补充"
+},
 "accomplish": {
 "e": "🏆",
 "g": "finish a goal"
@@ -79,6 +87,10 @@
 "e": "🎯",
 "g": "a. 正确的, 精确的"
 },
+"accuse": {
+"e": "⚖",
+"g": "vt. 指责, 控告, 归咎于"
+},
 "ache": {
 "e": "🤕",
 "g": "to feel pain"
@@ -90,6 +102,10 @@
 "achievement": {
 "e": "🥇",
 "g": "a great thing done"
+},
+"acid": {
+"e": "🧪",
+"g": "n. 酸, 酸类物质, 尖刻"
 },
 "acquire": {
 "e": "🛒",
@@ -139,6 +155,10 @@
 "e": "✅",
 "g": "enough for use"
 },
+"adjust": {
+"e": "🔧",
+"g": "vt. 调整, 使适应于, 校准"
+},
 "administration": {
 "e": "🏢",
 "g": "n. 行政, 管理, 政府机关"
@@ -154,6 +174,10 @@
 "adult": {
 "e": "🧑",
 "g": "grown up person"
+},
+"advance": {
+"e": "➡",
+"g": "n. 前进, 进展, 行过的路程"
 },
 "adventure": {
 "e": "🗺️",
@@ -195,6 +219,10 @@
 "e": "⚔️",
 "g": "fighting or pushing back"
 },
+"agency": {
+"e": "🏢",
+"g": "n. 代理机构, 经销商, 中介"
+},
 "agenda": {
 "e": "📅",
 "g": "pl. 议程, 日常工作事项"
@@ -231,6 +259,10 @@
 "e": "⏰",
 "g": "a loud clock sound"
 },
+"album": {
+"e": "💿",
+"g": "n. 粘贴簿, 唱片套"
+},
 "alcohol": {
 "e": "🍺",
 "g": "n. 酒精, 酒"
@@ -254,6 +286,10 @@
 "alloy": {
 "e": "🧪",
 "g": "A mix of metals"
+},
+"ally": {
+"e": "🤝",
+"g": "n. 同盟者, 同盟国, 助手"
 },
 "alone": {
 "e": "🧍",
@@ -319,6 +355,10 @@
 "e": "😡",
 "g": "Feel very mad now."
 },
+"angle": {
+"e": "📐",
+"g": "n. 角, 角度, 角落"
+},
 "announce": {
 "e": "📢",
 "g": ""
@@ -342,6 +382,10 @@
 "anxious": {
 "e": "😰",
 "g": "worried and nervous"
+},
+"anyone": {
+"e": "👤",
+"g": "pron. 任何人"
 },
 "apart": {
 "e": "➗",
@@ -390,6 +434,10 @@
 "application": {
 "e": "📝",
 "g": "a formal request"
+},
+"appointment": {
+"e": "📅",
+"g": "n. 约会, 委任的职位, 委派"
 },
 "approach": {
 "e": "👣",
@@ -443,6 +491,10 @@
 "e": "👮",
 "g": "n. 逮捕, 监禁"
 },
+"arrival": {
+"e": "🛬",
+"g": "n. 到达, 抵达, 到达者"
+},
 "arrow": {
 "e": "🏹",
 "g": "A weapon that flies"
@@ -475,6 +527,10 @@
 "e": "😳",
 "g": "feeling very bad inside"
 },
+"asleep": {
+"e": "😴",
+"g": "a. 睡着的, 长眠的, 麻木的"
+},
 "aspect": {
 "e": "🔍",
 "g": "one part of it"
@@ -494,6 +550,10 @@
 "assign": {
 "e": "📋",
 "g": "Give a task to do"
+},
+"assignment": {
+"e": "📝",
+"g": "n. 分配, 功课, 任务"
 },
 "assist": {
 "e": "🤝",
@@ -707,6 +767,10 @@
 "e": "🛖",
 "g": "A big farm building."
 },
+"barrel": {
+"e": "🛢",
+"g": "n. 桶"
+},
 "barrier": {
 "e": "🚧",
 "g": "Something that blocks you"
@@ -919,6 +983,10 @@
 "e": "🦴",
 "g": "hard part inside body"
 },
+"boom": {
+"e": "📈",
+"g": "n. 繁荣, 隆隆声"
+},
 "boot": {
 "e": "🥾",
 "g": "a heavy shoe"
@@ -1007,9 +1075,17 @@
 "e": "🧱",
 "g": "Red block for building"
 },
+"brief": {
+"e": "📄",
+"g": "n. 摘要, 简报"
+},
 "brighten": {
 "e": "💡",
 "g": "make more light"
+},
+"brilliant": {
+"e": "✨",
+"g": "a. 光辉的, 灿烂的, 有才气的"
 },
 "brittle": {
 "e": "🦴",
@@ -1143,6 +1219,10 @@
 "e": "🎂",
 "g": "sweet baked food"
 },
+"calculate": {
+"e": "🧮",
+"g": "v. 计算, 预测, 计划"
+},
 "calculation": {
 "e": "🔢",
 "g": "doing math"
@@ -1219,6 +1299,10 @@
 "e": "🏆",
 "g": "Able to do well."
 },
+"capacity": {
+"e": "🔋",
+"g": "n. 容量, 能力, 才能"
+},
 "capital": {
 "e": "🏛️",
 "g": ""
@@ -1250,6 +1334,10 @@
 "carriage": {
 "e": "🛞",
 "g": "pulled by horses"
+},
+"carrier": {
+"e": "📦",
+"g": "n. 运送者, 邮递员, 带菌者"
 },
 "carrot": {
 "e": "🥕",
@@ -1479,6 +1567,10 @@
 "e": "🏠",
 "g": "smoke comes out here"
 },
+"chip": {
+"e": "🥔",
+"g": "n. 屑片, 薄片, 碎片"
+},
 "chocolate": {
 "e": "🍫",
 "g": "sweet brown food"
@@ -1611,6 +1703,10 @@
 "e": "🖐️",
 "g": "dropping things often"
 },
+"cluster": {
+"e": "🍇",
+"g": "n. 串, 丛, 群"
+},
 "coach": {
 "e": "🚌",
 "g": "a big bus"
@@ -1651,6 +1747,10 @@
 "e": "🥶",
 "g": "having a low temperature"
 },
+"collapse": {
+"e": "🏚",
+"g": "n. 崩溃, 倒塌, 虚脱"
+},
 "collar": {
 "e": "👔",
 "g": "neck part of shirt"
@@ -1683,6 +1783,10 @@
 "e": "➕",
 "g": "put things together"
 },
+"comedy": {
+"e": "🎭",
+"g": "n. 喜剧, 有趣的事情"
+},
 "comfort": {
 "e": "🛏️",
 "g": "feeling nice and safe"
@@ -1694,6 +1798,10 @@
 "command": {
 "e": "🗣️",
 "g": "Tell someone what to do."
+},
+"commander": {
+"e": "🎖",
+"g": "n. 司令官, 指挥官"
 },
 "comment": {
 "e": "💬",
@@ -1751,9 +1859,17 @@
 "e": "🏆",
 "g": "trying to win"
 },
+"competitor": {
+"e": "🏃",
+"g": "n. 竞争者"
+},
 "complain": {
 "e": "🗣️",
 "g": "Say you are not happy."
+},
+"complaint": {
+"e": "📢",
+"g": "n. 诉苦, 抱怨, 控诉"
 },
 "complete": {
 "e": "✅",
@@ -1779,6 +1895,10 @@
 "e": "🙈",
 "g": "Hide from other people"
 },
+"concentrate": {
+"e": "🎯",
+"g": "n. 浓缩, 精选"
+},
 "concept": {
 "e": "💡",
 "g": ""
@@ -1790,6 +1910,10 @@
 "concert": {
 "e": "🎸",
 "g": "music show"
+},
+"concrete": {
+"e": "🧱",
+"g": "n. 凝结物, 混凝土"
 },
 "condition": {
 "e": "📋",
@@ -1823,6 +1947,10 @@
 "e": "⚔️",
 "g": ""
 },
+"confront": {
+"e": "⚔",
+"g": "vt. 使面对, 对抗, 遭遇"
+},
 "confusion": {
 "e": "❓",
 "g": "not understand things"
@@ -1830,6 +1958,10 @@
 "congratulation": {
 "e": "🎉",
 "g": "Happy for your success"
+},
+"congress": {
+"e": "🏛",
+"g": "n. 国会, 会议, 讨论会"
 },
 "connect": {
 "e": "🔗",
@@ -1939,6 +2071,10 @@
 "e": "⚡",
 "g": "easy to use"
 },
+"convention": {
+"e": "🏛",
+"g": "n. 大会, 协定, 惯例"
+},
 "convey": {
 "e": "📦",
 "g": "Take things to a place"
@@ -2002,6 +2138,14 @@
 "cousin": {
 "e": "🧒",
 "g": "child of your aunt"
+},
+"cow": {
+"e": "🐄",
+"g": "n. 母牛, 母兽"
+},
+"crack": {
+"e": "💥",
+"g": "n. 裂缝, 爆裂声"
 },
 "craft": {
 "e": "🎨",
@@ -2211,6 +2355,10 @@
 "e": "💳",
 "g": "n. 债务, 罪过"
 },
+"decade": {
+"e": "📅",
+"g": "n. 十年, 十"
+},
 "decay": {
 "e": "🦷",
 "g": "get old and rot"
@@ -2222,6 +2370,10 @@
 "deck": {
 "e": "🃏",
 "g": "cards for a game"
+},
+"declare": {
+"e": "📢",
+"g": "v. 宣布, 声明, 申报"
 },
 "decline": {
 "e": "📉",
@@ -2246,6 +2398,10 @@
 "defend": {
 "e": "🛡️",
 "g": "To protect from harm"
+},
+"deficit": {
+"e": "📉",
+"g": "n. 赤字, 不足额"
 },
 "definite": {
 "e": "✅",
@@ -2415,6 +2571,10 @@
 "e": "🔅",
 "g": "not very bright"
 },
+"dimension": {
+"e": "📐",
+"g": "n. 尺寸, 次元, 面积"
+},
 "direct": {
 "e": "🧭",
 "g": "a. 直接的, 坦白的"
@@ -2487,6 +2647,10 @@
 "e": "👎",
 "g": "Do not like"
 },
+"disorder": {
+"e": "🌪",
+"g": "n. 杂乱, 混乱"
+},
 "display": {
 "e": "📺",
 "g": "Show something"
@@ -2499,6 +2663,10 @@
 "e": "🗣️",
 "g": "argue with someone"
 },
+"distance": {
+"e": "📏",
+"g": "n. 距离, 远方, 遥远"
+},
 "distant": {
 "e": "🔭",
 "g": "Far away in space."
@@ -2506,6 +2674,14 @@
 "distress": {
 "e": "🆘",
 "g": "Feeling very bad or sad."
+},
+"distribution": {
+"e": "📦",
+"g": "n. 分配"
+},
+"district": {
+"e": "🏘",
+"g": "n. 区域, 地方"
 },
 "disturb": {
 "e": "⚠️",
@@ -2570,6 +2746,10 @@
 "downstairs": {
 "e": "⬇️",
 "g": "go down the steps"
+},
+"downtown": {
+"e": "🏙",
+"g": "n. 市中心区"
 },
 "downward": {
 "e": "⬇️",
@@ -2683,6 +2863,10 @@
 "e": "💰",
 "g": "vt. 赚得, 获得, 博得"
 },
+"earnings": {
+"e": "💰",
+"g": "n. 所赚的钱, 工资, 收入"
+},
 "ease": {
 "e": "😌",
 "g": "relax and feel good"
@@ -2711,6 +2895,10 @@
 "e": "🔪",
 "g": "sharp side of blade"
 },
+"edition": {
+"e": "📚",
+"g": "n. 版本, 版, 翻版"
+},
 "editor": {
 "e": "📝",
 "g": "person who checks text"
@@ -2722,6 +2910,10 @@
 "effect": {
 "e": "💥",
 "g": "what happens after"
+},
+"effort": {
+"e": "💪",
+"g": "n. 努力, 成就"
 },
 "eighty": {
 "e": "🔢",
@@ -2866,6 +3058,10 @@
 "enter": {
 "e": "🚪",
 "g": "go inside a room"
+},
+"enterprise": {
+"e": "🏢",
+"g": "n. 企业, 事业心, 进取心"
 },
 "entertain": {
 "e": "🎪",
@@ -3087,6 +3283,10 @@
 "e": "🧭",
 "g": "look around new places"
 },
+"explosion": {
+"e": "💥",
+"g": "n. 爆发, 激增, 爆炸(声)"
+},
 "explosive": {
 "e": "🧨",
 "g": "bangs very loudly"
@@ -3222,6 +3422,10 @@
 "faulty": {
 "e": "⚠️",
 "g": "broken or not working"
+},
+"favor": {
+"e": "👍",
+"g": "n. 好意, 喜爱"
 },
 "favorite": {
 "e": "⭐",
@@ -3387,6 +3591,10 @@
 "e": "🚢",
 "g": "group of ships"
 },
+"flesh": {
+"e": "🥩",
+"g": "n. 肉, 肉体, 肉欲"
+},
 "float": {
 "e": "🪵",
 "g": "stay on water"
@@ -3499,6 +3707,10 @@
 "e": "💰",
 "g": "a lot of money"
 },
+"foundation": {
+"e": "🏗",
+"g": "n. 基础, 根据, 建立"
+},
 "fountain": {
 "e": "⛲",
 "g": "water jumping up"
@@ -3591,6 +3803,18 @@
 "e": "🛋️",
 "g": "chairs and tables"
 },
+"gain": {
+"e": "📈",
+"g": "n. 增益, 获得, 利润"
+},
+"galaxy": {
+"e": "🌌",
+"g": "n. 银河, 星系, 一群(显赫的人物)"
+},
+"gang": {
+"e": "👥",
+"g": "n. 队, 群, 帮"
+},
 "gap": {
 "e": "🕳️",
 "g": "space between two things"
@@ -3602,6 +3826,10 @@
 "garbage": {
 "e": "🗑️",
 "g": "things to throw away"
+},
+"garlic": {
+"e": "🧄",
+"g": "n. 大蒜"
 },
 "gas": {
 "e": "⛽",
@@ -3638,6 +3866,10 @@
 "gene": {
 "e": "🧬",
 "g": "n. 基因"
+},
+"generate": {
+"e": "⚡",
+"g": "vt. 产生, 发生, 导致"
 },
 "genetic": {
 "e": "🧬",
@@ -3727,6 +3959,10 @@
 "e": "🌟",
 "g": "very bright and great"
 },
+"glove": {
+"e": "🧤",
+"g": "n. 手套"
+},
 "glow": {
 "e": "✨",
 "g": "Give off bright light."
@@ -3795,9 +4031,17 @@
 "e": "🎓",
 "g": "finish school"
 },
+"grain": {
+"e": "🌾",
+"g": "n. 谷粒, 颗粒, 谷类"
+},
 "gramme": {
 "e": "⚖️",
 "g": "A unit of weight"
+},
+"grand": {
+"e": "🏰",
+"g": "a. 庄重的, 壮观的, 显赫的"
 },
 "granddaughter": {
 "e": "👧",
@@ -4095,6 +4339,10 @@
 "e": "🐄",
 "g": "Group of cows"
 },
+"heritage": {
+"e": "🏛",
+"g": "n. 遗产, 祖先遗留物, 继承物"
+},
 "hero": {
 "e": "🦸",
 "g": "very brave person"
@@ -4130,6 +4378,14 @@
 "hire": {
 "e": "🤝",
 "g": "Give someone a job"
+},
+"historian": {
+"e": "📜",
+"g": "n. 历史学家, 记事者"
+},
+"historic": {
+"e": "📜",
+"g": "a. 历史上著名的, 有历史性的"
 },
 "historical": {
 "e": "🏛️",
@@ -4235,6 +4491,10 @@
 "e": "🤡",
 "g": "funny and makes you laugh"
 },
+"humour": {
+"e": "😄",
+"g": "n. 幽默, 诙谐, 情绪"
+},
 "hunger": {
 "e": "🍽️",
 "g": "Need to eat food"
@@ -4254,6 +4514,10 @@
 "identical": {
 "e": "👯",
 "g": "exactly the same"
+},
+"identification": {
+"e": "🪪",
+"g": "n. 识别, 身份证明, 认同"
 },
 "identify": {
 "e": "🔍",
@@ -4379,6 +4643,10 @@
 "e": "✅",
 "g": "truly or really"
 },
+"independence": {
+"e": "🗽",
+"g": "n. 独立, 自立, 自主"
+},
 "index": {
 "e": "📊",
 "g": "A list of topics and pages."
@@ -4411,6 +4679,10 @@
 "e": "🦹",
 "g": "known for bad things"
 },
+"infant": {
+"e": "👶",
+"g": "n. 婴儿, 儿童, 初学者"
+},
 "infect": {
 "e": "🦠",
 "g": "Make someone sick."
@@ -4422,6 +4694,10 @@
 "inferior": {
 "e": "📉",
 "g": "lower in quality"
+},
+"inflation": {
+"e": "🎈",
+"g": "n. 胀大, 夸张, 通货膨胀"
 },
 "ingredient": {
 "e": "🥕",
@@ -4482,6 +4758,10 @@
 "inspect": {
 "e": "🔍",
 "g": "Look very closely"
+},
+"inspire": {
+"e": "💡",
+"g": "vt. 使感动, 激发, 启示"
 },
 "install": {
 "e": "📥",
@@ -4602,6 +4882,10 @@
 "iron": {
 "e": "👕",
 "g": "hard heavy metal"
+},
+"islam": {
+"e": "☪",
+"g": "n. 伊斯兰教"
 },
 "island": {
 "e": "🏝️",
@@ -4887,6 +5171,10 @@
 "e": "👑",
 "g": "a person in charge"
 },
+"leading": {
+"e": "👑",
+"g": "n. 领导, 指挥, 神示"
+},
 "leaf": {
 "e": "🍃",
 "g": "green part of tree"
@@ -4926,6 +5214,10 @@
 "leisure": {
 "e": "☕",
 "g": "free time to rest"
+},
+"lemon": {
+"e": "🍋",
+"g": "n. 柠檬, 柠檬树, 柠檬色"
 },
 "length": {
 "e": "📏",
@@ -5098,6 +5390,10 @@
 "loss": {
 "e": "📉",
 "g": ""
+},
+"loud": {
+"e": "🔊",
+"g": "a. 大声的, 不断的, 喧吵的"
 },
 "loudspeaker": {
 "e": "📢",
@@ -5291,6 +5587,10 @@
 "e": "📏",
 "g": "Check size or length."
 },
+"measurement": {
+"e": "📏",
+"g": "n. 尺寸, 度量, 度量单位"
+},
 "mechanical": {
 "e": "⚙️",
 "g": "made of machines"
@@ -5390,6 +5690,10 @@
 "midnight": {
 "e": "🌙",
 "g": "twelve at night"
+},
+"mile": {
+"e": "🛣",
+"g": "n. 英里, 很大距离"
 },
 "military": {
 "e": "🪖",
@@ -5659,6 +5963,10 @@
 "e": "❌",
 "g": "Less than zero."
 },
+"negotiation": {
+"e": "🤝",
+"g": "n. 谈判, 磋商, 交涉"
+},
 "neighbor": {
 "e": "🏘",
 "g": "n. 邻居"
@@ -5666,6 +5974,10 @@
 "neighborhood": {
 "e": "🏘️",
 "g": "Area where people live"
+},
+"neighbour": {
+"e": "🏠",
+"g": "n. 邻居, 邻接的东西, 邻国"
 },
 "neighbourhood": {
 "e": "🏘️",
@@ -5751,6 +6063,10 @@
 "e": "📦",
 "g": ""
 },
+"objective": {
+"e": "🎯",
+"g": "n. 目的, 目标, 宗旨"
+},
 "observation": {
 "e": "🔭",
 "g": "n. 观察, 注意, 观测"
@@ -5834,6 +6150,10 @@
 "opinion": {
 "e": "💬",
 "g": ""
+},
+"opponent": {
+"e": "⚔",
+"g": "n. 对手, 敌手, 反对者"
 },
 "oppose": {
 "e": "🛑",
@@ -5963,6 +6283,10 @@
 "e": "🦉",
 "g": "bird awake at night"
 },
+"owner": {
+"e": "🔑",
+"g": "n. 拥有者, 物主, 所有人"
+},
 "ox": {
 "e": "🐂",
 "g": "A strong farm animal"
@@ -6010,6 +6334,10 @@
 "pale": {
 "e": "⚪",
 "g": "light in color"
+},
+"palm": {
+"e": "🌴",
+"g": "n. 手掌, 棕榈, 胜利"
 },
 "pan": {
 "e": "🍳",
@@ -6070,6 +6398,10 @@
 "pat": {
 "e": "👋",
 "g": "touch gently with hand"
+},
+"patch": {
+"e": "🩹",
+"g": "n. 片, 补缀, 碎片"
 },
 "path": {
 "e": "🛤",
@@ -6139,6 +6471,10 @@
 "e": "🙈",
 "g": "look quickly or secretly"
 },
+"peer": {
+"e": "👥",
+"g": "n. 同等的人, 匹敌, 贵族"
+},
 "penalty": {
 "e": "🟨",
 "g": "n. 处罚, 刑罚, 罚款"
@@ -6158,6 +6494,10 @@
 "pepper": {
 "e": "🌶️",
 "g": "a hot red vegetable"
+},
+"percentage": {
+"e": "📊",
+"g": "n. 百分比, 比率, 部分"
 },
 "perform": {
 "e": "🎭",
@@ -6259,6 +6599,10 @@
 "e": "🐦",
 "g": "a common city bird"
 },
+"pile": {
+"e": "📚",
+"g": "n. 堆, 大堆, 大厦"
+},
 "pill": {
 "e": "💊",
 "g": "small medicine round shape"
@@ -6283,9 +6627,17 @@
 "e": "🤏",
 "g": "squeeze with fingers"
 },
+"pine": {
+"e": "🌲",
+"g": "n. 松树, 松木"
+},
 "pink": {
 "e": "🩷",
 "g": "n. 粉红色, 石竹花, 化身"
+},
+"pipe": {
+"e": "🚰",
+"g": "n. 管, 导管, 输送管"
 },
 "pipeline": {
 "e": "🏭",
@@ -6451,9 +6803,17 @@
 "e": "🚢",
 "g": "ships stop here"
 },
+"portion": {
+"e": "🍕",
+"g": "n. 部分, 一份, 命运"
+},
 "portrait": {
 "e": "🖼️",
 "g": "a picture of a person"
+},
+"portray": {
+"e": "🖼",
+"g": "vt. 描绘, 描写, 描绘...的肖像"
 },
 "pose": {
 "e": "🧘",
@@ -6551,6 +6911,10 @@
 "e": "👍",
 "g": "better than the other"
 },
+"pregnancy": {
+"e": "🤰",
+"g": "n. 怀孕"
+},
 "pregnant": {
 "e": "🤰",
 "g": "a. 怀孕的, 充满的, 思想丰富的"
@@ -6562,6 +6926,10 @@
 "prescribe": {
 "e": "💊",
 "g": "doctor orders medicine"
+},
+"prescription": {
+"e": "💊",
+"g": "n. 处方, 命令, 指定"
 },
 "preserve": {
 "e": "🥫",
@@ -7015,9 +7383,21 @@
 "e": "🩹",
 "g": "get better again"
 },
+"recovery": {
+"e": "🔋",
+"g": "n. 恢复, 复原, 痊愈"
+},
+"recruit": {
+"e": "🪖",
+"g": "n. 新兵, 新手, 新会员"
+},
 "reduce": {
 "e": "📉",
 "g": "make it smaller"
+},
+"reduction": {
+"e": "📉",
+"g": "n. 减少, 缩影, 变化"
 },
 "reel": {
 "e": "🧵",
@@ -7063,6 +7443,10 @@
 "e": "🗺️",
 "g": "A big area."
 },
+"register": {
+"e": "📋",
+"g": "n. 寄存器, 记录, 登记簿"
+},
 "regret": {
 "e": "😔",
 "g": "feel sorry about"
@@ -7070,6 +7454,10 @@
 "regularly": {
 "e": "📅",
 "g": "adv. 有规则地, 一丝不苟地, 正式地"
+},
+"regulation": {
+"e": "📜",
+"g": "n. 规则, 管理, 调整"
 },
 "reign": {
 "e": "👑",
@@ -7171,6 +7559,10 @@
 "e": "🎤",
 "g": "person who tells news"
 },
+"republican": {
+"e": "🐘",
+"g": "n. 共和主义者, 共和党员"
+},
 "request": {
 "e": "🙋",
 "g": "ask for something"
@@ -7235,6 +7627,10 @@
 "e": "🔄",
 "g": "Unable to stay still."
 },
+"restriction": {
+"e": "🚫",
+"g": "n. 限制, 限定, 约束"
+},
 "result": {
 "e": "🏁",
 "g": "the final outcome"
@@ -7246,6 +7642,14 @@
 "retail": {
 "e": "🛍️",
 "g": "selling goods to people"
+},
+"retire": {
+"e": "🏖",
+"g": "n. 隐居"
+},
+"retirement": {
+"e": "🏖",
+"g": "n. 退休, 隐居, 撤退"
 },
 "reveal": {
 "e": "🎁",
@@ -7346,6 +7750,10 @@
 "roller": {
 "e": "🛼",
 "g": "A rolling cylinder tool"
+},
+"romantic": {
+"e": "🌹",
+"g": "a. 浪漫的, 风流的, 传奇性的"
 },
 "roof": {
 "e": "🏠",
@@ -7479,6 +7887,10 @@
 "e": "🫡",
 "g": "raise hand to head"
 },
+"sample": {
+"e": "🧪",
+"g": "n. 样品, 范例, 样本"
+},
 "sand": {
 "e": "⏳",
 "g": "tiny beach rocks"
@@ -7610,6 +8022,10 @@
 "screw": {
 "e": "🔩",
 "g": "metal thing to fix things"
+},
+"script": {
+"e": "📜",
+"g": "n. 手迹, 手稿, 正本"
 },
 "seal": {
 "e": "🦭",
@@ -7935,6 +8351,10 @@
 "e": "✏️",
 "g": "Draw a picture"
 },
+"ski": {
+"e": "🎿",
+"g": "n. 滑雪橇"
+},
 "skill": {
 "e": "🛠️",
 "g": "ability to do well"
@@ -8091,6 +8511,10 @@
 "e": "🧱",
 "g": "hard and firm"
 },
+"solution": {
+"e": "🧩",
+"g": "n. 解决, 解答, 溶液"
+},
 "solve": {
 "e": "🧩",
 "g": "find the answer"
@@ -8106,6 +8530,10 @@
 "sort": {
 "e": "📦",
 "g": "put in order"
+},
+"soup": {
+"e": "🍲",
+"g": "n. 汤, 马力"
 },
 "sour": {
 "e": "🍋",
@@ -8319,6 +8747,10 @@
 "e": "🍽️",
 "g": "suffer from no food"
 },
+"state": {
+"e": "🏛",
+"g": "n. 州, 状态, 情形"
+},
 "statement": {
 "e": "📝",
 "g": "something you say or write"
@@ -8479,6 +8911,10 @@
 "e": "🏗️",
 "g": "build a tall thing"
 },
+"struggle": {
+"e": "🧗",
+"g": "n. 斗争, 努力, 奋斗"
+},
 "studio": {
 "e": "🎨",
 "g": "n. 工作室, 画室, 演播室"
@@ -8534,6 +8970,10 @@
 "suddenly": {
 "e": "⚡",
 "g": "happen very fast now"
+},
+"sue": {
+"e": "⚖",
+"g": "vt. 控告, 起诉, 请求"
 },
 "suffer": {
 "e": "🤒",
@@ -8599,6 +9039,10 @@
 "e": "⭕",
 "g": "around something on all sides"
 },
+"survey": {
+"e": "🗺",
+"g": "n. 纵览, 视察, 测量"
+},
 "suspect": {
 "e": "🕵",
 "g": "n. 被怀疑者, 嫌疑犯"
@@ -8663,6 +9107,10 @@
 "e": "🫂",
 "g": "Care how others feel."
 },
+"symptom": {
+"e": "🤒",
+"g": "n. 症状, 征候, 征兆"
+},
 "system": {
 "e": "⚙️",
 "g": "how things work together"
@@ -8678,6 +9126,10 @@
 "tailor": {
 "e": "✂️",
 "g": "makes clothes"
+},
+"tale": {
+"e": "📖",
+"g": "n. 故事, 谎言, 谣言"
 },
 "talent": {
 "e": "⭐",
@@ -8763,6 +9215,10 @@
 "e": "⛩️",
 "g": "a holy building"
 },
+"tent": {
+"e": "⛺",
+"g": "n. 帐篷, 帷幕, 住处"
+},
 "term": {
 "e": "🏷️",
 "g": ""
@@ -8782,6 +9238,10 @@
 "terror": {
 "e": "😱",
 "g": "n. 恐怖, 可怕的人"
+},
+"terrorist": {
+"e": "💣",
+"g": "n. 恐怖分子"
 },
 "test": {
 "e": "📝",
@@ -8927,6 +9387,10 @@
 "e": "🍞",
 "g": "Hot brown bread slice"
 },
+"tobacco": {
+"e": "🚬",
+"g": "n. 烟草, 香烟"
+},
 "toilet": {
 "e": "🚽",
 "g": "Bathroom bowl"
@@ -9019,6 +9483,10 @@
 "e": "🧸",
 "g": "Things for kids to play."
 },
+"trace": {
+"e": "🐾",
+"g": "n. 痕迹, 踪迹, 微量"
+},
 "track": {
 "e": "🛤️",
 "g": ""
@@ -9074,6 +9542,10 @@
 "transformer": {
 "e": "⚡",
 "g": "changes electrical power"
+},
+"transition": {
+"e": "🔄",
+"g": "n. 转变, 转换, 变迁"
 },
 "translate": {
 "e": "🔤",
@@ -9467,6 +9939,10 @@
 "e": "🚀",
 "g": "speed of motion"
 },
+"versus": {
+"e": "⚔",
+"g": "prep. 对..."
+},
 "vertical": {
 "e": "↕️",
 "g": "straight up line"
@@ -9478,6 +9954,10 @@
 "vest": {
 "e": "🦺",
 "g": "a sleeveless piece of clothing"
+},
+"veteran": {
+"e": "🎖",
+"g": "n. 老手, 退伍军人, 老兵"
 },
 "vibrate": {
 "e": "📳",
@@ -9615,6 +10095,10 @@
 "e": "👛",
 "g": "for money"
 },
+"wander": {
+"e": "🚶",
+"g": "vi. 游荡, 漫步, 徘徊"
+},
 "war": {
 "e": "⚔️",
 "g": "fighting between countries"
@@ -9663,6 +10147,10 @@
 "e": "💰",
 "g": "lots of money"
 },
+"wealthy": {
+"e": "💰",
+"g": "a. 富有的, 丰裕的, 充分的"
+},
 "weapon": {
 "e": "⚔️",
 "g": ""
@@ -9686,6 +10174,10 @@
 "weekday": {
 "e": "📅",
 "g": "Monday to Friday"
+},
+"weekly": {
+"e": "📅",
+"g": "n. 周刊, 周报"
 },
 "weep": {
 "e": "😭",
@@ -9814,6 +10306,10 @@
 "workman": {
 "e": "👷",
 "g": "man who builds"
+},
+"workshop": {
+"e": "🔧",
+"g": "n. 工场, 车间, 研讨会"
 },
 "worldwide": {
 "e": "🌍",

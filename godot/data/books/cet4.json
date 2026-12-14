@@ -3365,11 +3365,12 @@
 "id": "onto",
 "word": "onto",
 "meaning": "prep. 在...之上",
-"example": "",
-"translation": "",
+"example": "The cat jumped onto the bed.",
+"translation": "猫跳上了床。",
 "pack": "cet4",
 "frequency": 926,
-"phonetic": "'ɒntu:"
+"phonetic": "'ɒntu:",
+"exampleSource": "generated"
 },
 {
 "id": "reveal",
@@ -7606,11 +7607,12 @@
 "id": "hate",
 "word": "hate",
 "meaning": "n. 憎恨, 恨, 厌恶；vt. 憎恨, 憎恶；vi. 仇恨",
-"example": "",
-"translation": "",
+"example": "I hate to get up early.",
+"translation": "我讨厌早起。",
 "pack": "cet4",
 "frequency": 1526,
-"phonetic": "heit"
+"phonetic": "heit",
+"exampleSource": "generated"
 },
 {
 "id": "otherwise",
@@ -9024,11 +9026,12 @@
 "id": "link",
 "word": "link",
 "meaning": "n. 环, 连结物, 链接；vt. 连结, 联合；vi. 连接起来",
-"example": "",
-"translation": "",
+"example": "Link a computer to the network.",
+"translation": "将计算机连接到网络。",
 "pack": "cet4",
 "frequency": 1730,
-"phonetic": "liŋk"
+"phonetic": "liŋk",
+"exampleSource": "generated"
 },
 {
 "id": "stress",
@@ -9198,11 +9201,12 @@
 "id": "sheet",
 "word": "sheet",
 "meaning": "n. 床单, 张, 纸张；vt. 盖上被单, 遍布；vi. 大片落下",
-"example": "",
-"translation": "",
+"example": "I need a sheet of paper.",
+"translation": "我需要一张纸。",
 "pack": "cet4",
 "frequency": 1753,
-"phonetic": "ʃi:t"
+"phonetic": "ʃi:t",
+"exampleSource": "generated"
 },
 {
 "id": "ensure",
@@ -9218,51 +9222,56 @@
 "id": "ought",
 "word": "ought",
 "meaning": "aux. 应该, 大概；n. 责任",
-"example": "",
-"translation": "",
+"example": "You ought to help your mom.",
+"translation": "你应该帮帮你的妈妈。",
 "pack": "cet4",
 "frequency": 1755,
-"phonetic": "ɒ:t"
+"phonetic": "ɒ:t",
+"exampleSource": "generated"
 },
 {
 "id": "extremely",
 "word": "extremely",
 "meaning": "adv. 极端地, 非常地",
-"example": "",
-"translation": "",
+"example": "The water is extremely cold.",
+"translation": "水冷极了。",
 "pack": "cet4",
 "frequency": 1756,
-"phonetic": "ik'stri:mli"
+"phonetic": "ik'stri:mli",
+"exampleSource": "generated"
 },
 {
 "id": "extent",
 "word": "extent",
 "meaning": "n. 范围, 程度, 区域",
-"example": "",
-"translation": "",
+"example": "To some extent, you are right.",
+"translation": "在某种程度上，你是对的。",
 "pack": "cet4",
 "frequency": 1758,
-"phonetic": "ik'stent"
+"phonetic": "ik'stent",
+"exampleSource": "generated"
 },
 {
 "id": "mix",
 "word": "mix",
 "meaning": "n. 混合物, 混乱, 糊涂；vt. 使混合, 弄混；vi. 相混合, 交往",
-"example": "",
-"translation": "",
+"example": "Mix acid and alcohol.",
+"translation": "混合酸和酒精。",
 "pack": "cet4",
 "frequency": 1759,
-"phonetic": "miks"
+"phonetic": "miks",
+"exampleSource": "generated"
 },
 {
 "id": "component",
 "word": "component",
 "meaning": "n. 元件, 组件, 成分；a. 组成的, 构成的",
-"example": "",
-"translation": "",
+"example": "Water is a key component here.",
+"translation": "水是这里的一个关键成分。",
 "pack": "cet4",
 "frequency": 1760,
-"phonetic": "kәm'pәunәnt"
+"phonetic": "kәm'pәunәnt",
+"exampleSource": "generated"
 },
 {
 "id": "contrast",
@@ -9290,11 +9299,12 @@
 "id": "pilot",
 "word": "pilot",
 "meaning": "n. 飞行员, 领航员, 航船者；vt. 领航, 驾驶；a. 引导的, 控制的",
-"example": "",
-"translation": "",
+"example": "A pilot can control an aircraft.",
+"translation": "飞行员可以控制飞机。",
 "pack": "cet4",
 "frequency": 1772,
-"phonetic": "'pailәt"
+"phonetic": "'pailәt",
+"exampleSource": "generated"
 },
 {
 "id": "warn",
@@ -9409,11 +9419,12 @@
 "id": "slip",
 "word": "slip",
 "meaning": "n. 滑, 滑行, 事故；vi. 滑动, 滑倒；vt. 使滑动, 滑过",
-"example": "",
-"translation": "",
+"example": "Be careful not to slip.",
+"translation": "小心别滑倒了。",
 "pack": "cet4",
 "frequency": 1786,
-"phonetic": "slip"
+"phonetic": "slip",
+"exampleSource": "generated"
 },
 {
 "id": "percentage",
@@ -9571,11 +9582,12 @@
 "id": "combination",
 "word": "combination",
 "meaning": "n. 组合, 合并, 联合",
-"example": "",
-"translation": "",
+"example": "This is a good combination of skills.",
+"translation": "这是技能的良好结合。",
 "pack": "cet4",
 "frequency": 1808,
-"phonetic": ".kɒmbi'neiʃәn"
+"phonetic": ".kɒmbi'neiʃәn",
+"exampleSource": "generated"
 },
 {
 "id": "frequently",
@@ -9702,11 +9714,12 @@
 "id": "solve",
 "word": "solve",
 "meaning": "vt. 解决, 付给, 溶解；vt. 求解；vi. 求解",
-"example": "",
-"translation": "",
+"example": "We can solve this problem.",
+"translation": "我们可以解决这个问题。",
 "pack": "cet4",
 "frequency": 1825,
-"phonetic": "sɒlv"
+"phonetic": "sɒlv",
+"exampleSource": "generated"
 },
 {
 "id": "fee",
@@ -10679,11 +10692,12 @@
 "id": "apart",
 "word": "apart",
 "meaning": "adv. 成零碎, 成距离, 分别地；a. 分离的",
-"example": "",
-"translation": "",
+"example": "The two old houses stand far apart.",
+"translation": "这两座老房子相距很远。",
 "pack": "cet4",
 "frequency": 1971,
-"phonetic": "ә'pɑ:t"
+"phonetic": "ә'pɑ:t",
+"exampleSource": "generated"
 },
 {
 "id": "barely",
@@ -12008,11 +12022,12 @@
 "id": "brief",
 "word": "brief",
 "meaning": "n. 摘要, 简报；a. 简短的, 短暂的；vt. 对...作简报, 摘要",
-"example": "",
-"translation": "",
+"example": "He gave us a brief talk.",
+"translation": "他给我们做了一个简短的讲话。",
 "pack": "cet4",
 "frequency": 2146,
-"phonetic": "bri:f"
+"phonetic": "bri:f",
+"exampleSource": "generated"
 },
 {
 "id": "purchase",
@@ -12029,11 +12044,12 @@
 "id": "steel",
 "word": "steel",
 "meaning": "n. 钢, 钢制品, 钢铁；a. 钢的, 钢制的；vt. 使坚强, 钢化",
-"example": "",
-"translation": "",
+"example": "They use strong steel to build.",
+"translation": "他们使用坚固的钢材来建造。",
 "pack": "cet4",
 "frequency": 2152,
-"phonetic": "sti:l"
+"phonetic": "sti:l",
+"exampleSource": "generated"
 },
 {
 "id": "regarding",
@@ -12445,11 +12461,12 @@
 "id": "arrange",
 "word": "arrange",
 "meaning": "v. 安排, 排列, 达成协议",
-"example": "",
-"translation": "",
+"example": "Please arrange the books on the desk.",
+"translation": "请把书本整理在桌子上。",
 "pack": "cet4",
 "frequency": 2216,
-"phonetic": "ә'reindʒ"
+"phonetic": "ә'reindʒ",
+"exampleSource": "generated"
 },
 {
 "id": "atmosphere",
@@ -12499,11 +12516,12 @@
 "id": "lock",
 "word": "lock",
 "meaning": "n. 锁, 刹车, 水闸；vt. 锁, 锁上；vi. 锁住, (齿轮等)啮合",
-"example": "",
-"translation": "",
+"example": "Please lock the door when you leave.",
+"translation": "你离开时请把门锁上。",
 "pack": "cet4",
 "frequency": 2221,
-"phonetic": "lɒk"
+"phonetic": "lɒk",
+"exampleSource": "generated"
 },
 {
 "id": "opposite",
@@ -12553,11 +12571,12 @@
 "id": "discovery",
 "word": "discovery",
 "meaning": "n. 发现, 被发现的事物",
-"example": "",
-"translation": "",
+"example": "Scientific discovery brings benefit.",
+"translation": "科学发现带来益处。",
 "pack": "cet4",
 "frequency": 2227,
-"phonetic": "dis'kʌvәri"
+"phonetic": "dis'kʌvәri",
+"exampleSource": "generated"
 },
 {
 "id": "exposure",
@@ -12651,11 +12670,12 @@
 "id": "racial",
 "word": "racial",
 "meaning": "a. 人种的, 种族的",
-"example": "",
-"translation": "",
+"example": "We want to stop racial hate.",
+"translation": "我们想要停止种族仇恨。",
 "pack": "cet4",
 "frequency": 2243,
-"phonetic": "'reiʃәl"
+"phonetic": "'reiʃәl",
+"exampleSource": "generated"
 },
 {
 "id": "phase",
@@ -12694,11 +12714,12 @@
 "id": "manufacturer",
 "word": "manufacturer",
 "meaning": "n. 制造业者, 厂商",
-"example": "",
-"translation": "",
+"example": "The manufacturer produces a large quantity daily.",
+"translation": "这家制造商每天生产大量产品。",
 "pack": "cet4",
 "frequency": 2251,
-"phonetic": ".mænju'fæktʃәrә"
+"phonetic": ".mænju'fæktʃәrә",
+"exampleSource": "generated"
 },
 {
 "id": "philosophy",
@@ -12812,11 +12833,12 @@
 "id": "reduction",
 "word": "reduction",
 "meaning": "n. 减少, 缩影, 变化",
-"example": "",
-"translation": "",
+"example": "We need a big price reduction.",
+"translation": "我们需要大降价。",
 "pack": "cet4",
 "frequency": 2270,
-"phonetic": "ri'dʌkʃәn"
+"phonetic": "ri'dʌkʃәn",
+"exampleSource": "generated"
 },
 {
 "id": "rarely",
@@ -12954,11 +12976,12 @@
 "id": "gene",
 "word": "gene",
 "meaning": "n. 基因",
-"example": "",
-"translation": "",
+"example": "Every person has a unique gene.",
+"translation": "每个人都有独特的基因。",
 "pack": "cet4",
 "frequency": 2287,
-"phonetic": "dʒi:n"
+"phonetic": "dʒi:n",
+"exampleSource": "generated"
 },
 {
 "id": "sauce",
@@ -13008,11 +13031,12 @@
 "id": "advance",
 "word": "advance",
 "meaning": "n. 前进, 进展, 行过的路程；vi. 前进, 进展；vt. 使前进, 促进",
-"example": "",
-"translation": "",
+"example": "Our army will advance against the enemy.",
+"translation": "我们的军队将向敌人发起进攻。",
 "pack": "cet4",
 "frequency": 2296,
-"phonetic": "әd'vɑ:ns"
+"phonetic": "әd'vɑ:ns",
+"exampleSource": "generated"
 },
 {
 "id": "employer",
@@ -13062,11 +13086,12 @@
 "id": "retire",
 "word": "retire",
 "meaning": "n. 隐居；vi. 引退, 退役；vt. 使...撤退, 辞退",
-"example": "",
-"translation": "",
+"example": "My old father wants to retire.",
+"translation": "我老父亲想要退休。",
 "pack": "cet4",
 "frequency": 2301,
-"phonetic": "ri'taiә"
+"phonetic": "ri'taiә",
+"exampleSource": "generated"
 },
 {
 "id": "kiss",
@@ -13512,21 +13537,23 @@
 "id": "anger",
 "word": "anger",
 "meaning": "n. 忿怒；vt. 激怒, 使发怒；vi. 发怒",
-"example": "",
-"translation": "",
+"example": "His bad words made me anger.",
+"translation": "他的坏话让我生气。",
 "pack": "cet4",
 "frequency": 2362,
-"phonetic": "'æŋgә"
+"phonetic": "'æŋgә",
+"exampleSource": "generated"
 },
 {
 "id": "heavily",
 "word": "heavily",
 "meaning": "adv. 很重地, 严重地, 难以忍受地",
-"example": "",
-"translation": "",
+"example": "It is starting to rain heavily.",
+"translation": "雨开始下得很大了。",
 "pack": "cet4",
 "frequency": 2363,
-"phonetic": "'hevili"
+"phonetic": "'hevili",
+"exampleSource": "generated"
 },
 {
 "id": "peak",
@@ -16138,8 +16165,8 @@
 "id": "terror",
 "word": "terror",
 "meaning": "n. 恐怖, 可怕的人",
-"example": "The big storm brought a lot of terror.",
-"translation": "这场大风暴带来了许多恐惧。",
+"example": "Fear can cause terror in man.",
+"translation": "恐惧能使人产生惊恐。",
 "pack": "cet4",
 "frequency": 2732,
 "phonetic": "'terә",
@@ -16258,11 +16285,12 @@
 "id": "gently",
 "word": "gently",
 "meaning": "adv. 温和地, 温柔地, 轻轻地",
-"example": "",
-"translation": "",
+"example": "She touched the baby very gently.",
+"translation": "她非常温柔地碰了碰婴儿。",
 "pack": "cet4",
 "frequency": 2751,
-"phonetic": "'dʒentli"
+"phonetic": "'dʒentli",
+"exampleSource": "generated"
 },
 {
 "id": "concentration",
@@ -16279,11 +16307,12 @@
 "id": "revolution",
 "word": "revolution",
 "meaning": "n. 革命, 大变革, 旋转",
-"example": "",
-"translation": "",
+"example": "A revolution began against an empire.",
+"translation": "一场反对帝国的革命开始了。",
 "pack": "cet4",
 "frequency": 2753,
-"phonetic": ".revә'lu:ʃәn"
+"phonetic": ".revә'lu:ʃәn",
+"exampleSource": "generated"
 },
 {
 "id": "strip",
@@ -16355,11 +16384,12 @@
 "id": "detect",
 "word": "detect",
 "meaning": "vt. 发现, 察觉, 探测",
-"example": "",
-"translation": "",
+"example": "Can you detect any change in her?",
+"translation": "你能察觉到她有什么变化吗？",
 "pack": "cet4",
 "frequency": 2763,
-"phonetic": "di'tekt"
+"phonetic": "di'tekt",
+"exampleSource": "generated"
 },
 {
 "id": "recommendation",
@@ -16442,11 +16472,12 @@
 "id": "pause",
 "word": "pause",
 "meaning": "n. 暂停, 中止, 停顿；vi. 暂停, 中止",
-"example": "",
-"translation": "",
+"example": "Pause after active action.",
+"translation": "在积极的行动后暂停。",
 "pack": "cet4",
 "frequency": 2777,
-"phonetic": "pɒ:z"
+"phonetic": "pɒ:z",
+"exampleSource": "generated"
 },
 {
 "id": "remote",
@@ -16484,11 +16515,12 @@
 "id": "lover",
 "word": "lover",
 "meaning": "n. 爱人, 爱好者",
-"example": "",
-"translation": "",
+"example": "A true lover can always wait patiently.",
+"translation": "真正的爱人总是能耐心地等待。",
 "pack": "cet4",
 "frequency": 2781,
-"phonetic": "'lʌvә"
+"phonetic": "'lʌvә",
+"exampleSource": "generated"
 },
 {
 "id": "bench",
@@ -16769,11 +16801,12 @@
 "id": "bake",
 "word": "bake",
 "meaning": "vt. 烘焙, 烤；vi. 烤面包；n. 烘焙, 烤",
-"example": "",
-"translation": "",
+"example": "She can bake a sweet cake.",
+"translation": "她会烤一个甜蛋糕。",
 "pack": "cet4",
 "frequency": 2810,
-"phonetic": "beik"
+"phonetic": "beik",
+"exampleSource": "generated"
 },
 {
 "id": "attractive",
@@ -16856,11 +16889,12 @@
 "id": "evolve",
 "word": "evolve",
 "meaning": "vi. 进展, 进化, 展开；vt. 使发展, 使推断出",
-"example": "",
-"translation": "",
+"example": "Some animals evolve to survive.",
+"translation": "一些动物为了生存而进化。",
 "pack": "cet4",
 "frequency": 2821,
-"phonetic": "i'vɒlv"
+"phonetic": "i'vɒlv",
+"exampleSource": "generated"
 },
 {
 "id": "singer",
@@ -16877,11 +16911,12 @@
 "id": "partly",
 "word": "partly",
 "meaning": "adv. 部分地, 在一定程度上",
-"example": "",
-"translation": "",
+"example": "It is partly cloudy.",
+"translation": "天多云。",
 "pack": "cet4",
 "frequency": 2824,
-"phonetic": "'pɑ:tli"
+"phonetic": "'pɑ:tli",
+"exampleSource": "generated"
 },
 {
 "id": "unknown",
@@ -16931,21 +16966,23 @@
 "id": "treaty",
 "word": "treaty",
 "meaning": "n. 条约, 谈判",
-"example": "",
-"translation": "",
+"example": "Both countries signed a peace treaty.",
+"translation": "两国签署了一份和平条约。",
 "pack": "cet4",
 "frequency": 2836,
-"phonetic": "'tri:ti"
+"phonetic": "'tri:ti",
+"exampleSource": "generated"
 },
 {
 "id": "crash",
 "word": "crash",
 "meaning": "n. 哗啦声, 猛撞, 崩溃；v. 撞碎, 破碎；a. 速成的",
-"example": "",
-"translation": "",
+"example": "The loud crash scared the cat.",
+"translation": "巨大的撞击声吓到了猫。",
 "pack": "cet4",
 "frequency": 2837,
-"phonetic": "kræʃ"
+"phonetic": "kræʃ",
+"exampleSource": "generated"
 },
 {
 "id": "craft",
@@ -16984,11 +17021,12 @@
 "id": "tap",
 "word": "tap",
 "meaning": "n. 轻打, 水龙头；vt. 轻打, 轻敲；vi. 轻叩, 轻拍",
-"example": "",
-"translation": "",
+"example": "He turned on the water tap.",
+"translation": "他打开了水龙头。",
 "pack": "cet4",
 "frequency": 2843,
-"phonetic": "'tæp"
+"phonetic": "'tæp",
+"exampleSource": "generated"
 },
 {
 "id": "extensive",
@@ -17037,11 +17075,12 @@
 "id": "loose",
 "word": "loose",
 "meaning": "n. 发射, 放任, 放纵；a. 宽松的, 松的；vt. 释放, 放枪",
-"example": "",
-"translation": "",
+"example": "This shirt is too loose for me.",
+"translation": "这件衬衫对我来说太宽松了。",
 "pack": "cet4",
 "frequency": 2851,
-"phonetic": "lu:s"
+"phonetic": "lu:s",
+"exampleSource": "generated"
 },
 {
 "id": "shortly",
@@ -17332,11 +17371,12 @@
 "id": "squeeze",
 "word": "squeeze",
 "meaning": "n. 紧握, 挤, 榨；vt. 紧握, 挤；vi. 压榨, 榨",
-"example": "",
-"translation": "",
+"example": "Squeeze the juice from it.",
+"translation": "把里面的汁液挤出来。",
 "pack": "cet4",
 "frequency": 2891,
-"phonetic": "skwi:z"
+"phonetic": "skwi:z",
+"exampleSource": "generated"
 },
 {
 "id": "imagination",
@@ -18794,11 +18834,12 @@
 "id": "stroke",
 "word": "stroke",
 "meaning": "n. 笔划, 打, 中风；vt. 划尾桨, 抚",
-"example": "",
-"translation": "",
+"example": "A gentle stroke calm the cat.",
+"translation": "轻轻的一抚使猫平静下来。",
 "pack": "cet4",
 "frequency": 3108,
-"phonetic": "strәuk"
+"phonetic": "strәuk",
+"exampleSource": "generated"
 },
 {
 "id": "handful",
@@ -18958,11 +18999,12 @@
 "id": "auto",
 "word": "auto",
 "meaning": "n. 汽车；pref. 表示\"自己\"、\"本身\", 表示\"自己的\"",
-"example": "",
-"translation": "",
+"example": "He wants to buy a new auto.",
+"translation": "他想买一辆新汽车。",
 "pack": "cet4",
 "frequency": 3134,
-"phonetic": "'ɒ:tәu"
+"phonetic": "'ɒ:tәu",
+"exampleSource": "generated"
 },
 {
 "id": "romantic",
@@ -21058,21 +21100,23 @@
 "id": "experimental",
 "word": "experimental",
 "meaning": "a. 实验的, 根据实验的",
-"example": "",
-"translation": "",
+"example": "That was an experimental aircraft flight.",
+"translation": "那是一次实验性的飞机飞行。",
 "pack": "cet4",
 "frequency": 3457,
-"phonetic": "ik.speri'mentәl"
+"phonetic": "ik.speri'mentәl",
+"exampleSource": "generated"
 },
 {
 "id": "slam",
 "word": "slam",
 "meaning": "n. 砰然声, 猛然, 猛烈的抨击；vt. 猛然关上, 砰地关上；vi. 砰地关上, 猛攻",
-"example": "",
-"translation": "",
+"example": "Do not slam the door.",
+"translation": "不要砰地关上门。",
 "pack": "cet4",
 "frequency": 3458,
-"phonetic": "slæm"
+"phonetic": "slæm",
+"exampleSource": "generated"
 },
 {
 "id": "civilization",
@@ -21199,11 +21243,12 @@
 "id": "interior",
 "word": "interior",
 "meaning": "n. 内部, 内政；a. 内部的, 心灵的",
-"example": "",
-"translation": "",
+"example": "The interior of the house is warm.",
+"translation": "房子的内部很温暖。",
 "pack": "cet4",
 "frequency": 3476,
-"phonetic": "in'tiәriә"
+"phonetic": "in'tiәriә",
+"exampleSource": "generated"
 },
 {
 "id": "retail",
@@ -21297,21 +21342,23 @@
 "id": "missing",
 "word": "missing",
 "meaning": "a. 不见的, 缺少的",
-"example": "",
-"translation": "",
+"example": "The active child is missing.",
+"translation": "那个活泼的孩子失踪了。",
 "pack": "cet4",
 "frequency": 3499,
-"phonetic": "'misiŋ"
+"phonetic": "'misiŋ",
+"exampleSource": "generated"
 },
 {
 "id": "flash",
 "word": "flash",
 "meaning": "n. 闪光, 闪现, 一瞬间；vi. 闪光, 闪现；vt. 使闪光, 反射",
-"example": "",
-"translation": "",
+"example": "I saw a bright flash.",
+"translation": "我看到了一道闪光。",
 "pack": "cet4",
 "frequency": 3500,
-"phonetic": "flæʃ"
+"phonetic": "flæʃ",
+"exampleSource": "generated"
 },
 {
 "id": "reliable",
@@ -21480,11 +21527,12 @@
 "id": "trunk",
 "word": "trunk",
 "meaning": "n. 树干, 干线, 躯干；vt. 把...放入旅行箱内；a. 树干的, 躯干的",
-"example": "",
-"translation": "",
+"example": "The elephant has a very long trunk.",
+"translation": "大象有一根很长的鼻子。",
 "pack": "cet4",
 "frequency": 3533,
-"phonetic": "trʌŋk"
+"phonetic": "trʌŋk",
+"exampleSource": "generated"
 },
 {
 "id": "motivate",
@@ -21633,11 +21681,12 @@
 "id": "rat",
 "word": "rat",
 "meaning": "n. 鼠, 卑鄙的人, 破坏者；vi. 捕鼠, 变节；vt. 弄蓬松",
-"example": "",
-"translation": "",
+"example": "The big rat runs away fast.",
+"translation": "大老鼠跑得很快。",
 "pack": "cet4",
 "frequency": 3558,
-"phonetic": "ræt"
+"phonetic": "ræt",
+"exampleSource": "generated"
 },
 {
 "id": "burst",
@@ -21687,21 +21736,23 @@
 "id": "unexpected",
 "word": "unexpected",
 "meaning": "a. 料想不到的, 突然的, 意外的",
-"example": "",
-"translation": "",
+"example": "That unexpected accident was a shock.",
+"translation": "那场意外的事故令人震惊。",
 "pack": "cet4",
 "frequency": 3567,
-"phonetic": ".ʌnik'spektid"
+"phonetic": ".ʌnik'spektid",
+"exampleSource": "generated"
 },
 {
 "id": "obstacle",
 "word": "obstacle",
 "meaning": "n. 障碍, 妨害物, 阻碍",
-"example": "",
-"translation": "",
+"example": "He jumped over the big obstacle.",
+"translation": "他跳过了那个大障碍物。",
 "pack": "cet4",
 "frequency": 3569,
-"phonetic": "'ɒbstәkl"
+"phonetic": "'ɒbstәkl",
+"exampleSource": "generated"
 },
 {
 "id": "crystal",
@@ -23862,11 +23913,12 @@
 "id": "prohibit",
 "word": "prohibit",
 "meaning": "vt. 禁止, 阻止",
-"example": "",
-"translation": "",
+"example": "The law will prohibit such action.",
+"translation": "法律将禁止这种行为。",
 "pack": "cet4",
 "frequency": 3990,
-"phonetic": "prә'hibit"
+"phonetic": "prә'hibit",
+"exampleSource": "generated"
 },
 {
 "id": "enroll",
@@ -24048,11 +24100,12 @@
 "id": "seal",
 "word": "seal",
 "meaning": "n. 印章, 封条, 海豹；vt. 封闭, 盖印；vi. 猎海豹",
-"example": "",
-"translation": "",
+"example": "Press down hard to seal the box.",
+"translation": "用力按下去把盒子封好。",
 "pack": "cet4",
 "frequency": 4021,
-"phonetic": "si:l"
+"phonetic": "si:l",
+"exampleSource": "generated"
 },
 {
 "id": "continent",
@@ -24124,11 +24177,12 @@
 "id": "rear",
 "word": "rear",
 "meaning": "n. 后面, 背后, 后方；a. 后面的, 背面的；vt. 养育, 培养",
-"example": "",
-"translation": "",
+"example": "Look at the rear of the car.",
+"translation": "看这辆车的后面。",
 "pack": "cet4",
 "frequency": 4033,
-"phonetic": "riә"
+"phonetic": "riә",
+"exampleSource": "generated"
 },
 {
 "id": "undertake",
@@ -24332,11 +24386,12 @@
 "id": "gasoline",
 "word": "gasoline",
 "meaning": "n. 汽油",
-"example": "",
-"translation": "",
+"example": "We need to buy some gasoline.",
+"translation": "我们需要买点汽油。",
 "pack": "cet4",
 "frequency": 4082,
-"phonetic": "'gæsәli:n"
+"phonetic": "'gæsәli:n",
+"exampleSource": "generated"
 },
 {
 "id": "stiff",
@@ -24441,11 +24496,12 @@
 "id": "specialize",
 "word": "specialize",
 "meaning": "vt. 使特殊化, 列举, 特别指明；vi. 成为专家, 专攻",
-"example": "",
-"translation": "",
+"example": "They specialize in selling fish.",
+"translation": "他们专门卖鱼。",
 "pack": "cet4",
 "frequency": 4111,
-"phonetic": "'speʃәlaiz"
+"phonetic": "'speʃәlaiz",
+"exampleSource": "generated"
 },
 {
 "id": "carpet",
@@ -24506,11 +24562,12 @@
 "id": "faint",
 "word": "faint",
 "meaning": "n. 昏厥, 昏倒；a. 模糊的, 微弱的；vi. 昏倒, 变得微弱",
-"example": "",
-"translation": "",
+"example": "I heard a faint sound.",
+"translation": "我听到了一声微弱的声音。",
 "pack": "cet4",
 "frequency": 4117,
-"phonetic": "feint"
+"phonetic": "feint",
+"exampleSource": "generated"
 },
 {
 "id": "input",
@@ -24549,21 +24606,23 @@
 "id": "sail",
 "word": "sail",
 "meaning": "n. 帆, 篷, 帆船；vi. 航行, 启航；vt. 航行于, 驾船",
-"example": "",
-"translation": "",
+"example": "They put up the sail on the boat.",
+"translation": "他们在船上张起了帆。",
 "pack": "cet4",
 "frequency": 4124,
-"phonetic": "seil"
+"phonetic": "seil",
+"exampleSource": "generated"
 },
 {
 "id": "merchant",
 "word": "merchant",
 "meaning": "n. 商人, 店主；a. 商业的, 商人的",
-"example": "",
-"translation": "",
+"example": "The smart merchant sold abundant goods.",
+"translation": "聪明的商人卖出了大量的货物。",
 "pack": "cet4",
 "frequency": 4126,
-"phonetic": "'mә:tʃәnt"
+"phonetic": "'mә:tʃәnt",
+"exampleSource": "generated"
 },
 {
 "id": "stadium",
@@ -24580,11 +24639,12 @@
 "id": "nest",
 "word": "nest",
 "meaning": "n. 巢, 窝, 休息所；vi. 筑巢, 找鸟巢；vt. 为...设窝, 使套叠",
-"example": "",
-"translation": "",
+"example": "A bird is in nest.",
+"translation": "有一只鸟在巢里。",
 "pack": "cet4",
 "frequency": 4131,
-"phonetic": "nest"
+"phonetic": "nest",
+"exampleSource": "generated"
 },
 {
 "id": "refrigerator",
@@ -24645,11 +24705,12 @@
 "id": "accent",
 "word": "accent",
 "meaning": "n. 重音, 口音, 特点；vt. 重读, 加重音号于",
-"example": "",
-"translation": "",
+"example": "She speaks English with a sweet accent.",
+"translation": "她讲英语带着甜美的口音。",
 "pack": "cet4",
 "frequency": 4140,
-"phonetic": "'æksәnt"
+"phonetic": "'æksәnt",
+"exampleSource": "generated"
 },
 {
 "id": "optimistic",
@@ -24677,11 +24738,12 @@
 "id": "equip",
 "word": "equip",
 "meaning": "vt. 装备, 配备",
-"example": "",
-"translation": "",
+"example": "We need to equip the new office.",
+"translation": "我们需要给新办公室配备设备。",
 "pack": "cet4",
 "frequency": 4145,
-"phonetic": "i'kwip"
+"phonetic": "i'kwip",
+"exampleSource": "generated"
 },
 {
 "id": "unite",
@@ -24786,11 +24848,12 @@
 "id": "orbit",
 "word": "orbit",
 "meaning": "n. 轨道, 常轨, 眼眶；vt. 绕...轨道而行；vi. 进入轨道, 盘旋",
-"example": "",
-"translation": "",
+"example": "The moon is in orbit.",
+"translation": "月亮在轨道上运行。",
 "pack": "cet4",
 "frequency": 4178,
-"phonetic": "'ɒ:bit"
+"phonetic": "'ɒ:bit",
+"exampleSource": "generated"
 },
 {
 "id": "spite",
@@ -24807,8 +24870,8 @@
 "id": "grasp",
 "word": "grasp",
 "meaning": "n. 把握, 抓紧, 理解；vt. 抓住, 紧握；vi. 抓",
-"example": "I cannot grasp this hard word.",
-"translation": "我无法理解这个难懂的单词。",
+"example": "Try to grasp the main concept.",
+"translation": "试着理解这个核心概念。",
 "pack": "cet4",
 "frequency": 4181,
 "phonetic": "græsp",
@@ -24950,11 +25013,12 @@
 "id": "neutral",
 "word": "neutral",
 "meaning": "n. 中立者, 中立国, 非彩色；a. 中立的, 中性的",
-"example": "",
-"translation": "",
+"example": "Water has a neutral taste.",
+"translation": "水的味道是中性的。",
 "pack": "cet4",
 "frequency": 4223,
-"phonetic": "'nju:trәl"
+"phonetic": "'nju:trәl",
+"exampleSource": "generated"
 },
 {
 "id": "tender",
@@ -25180,11 +25244,12 @@
 "id": "earthquake",
 "word": "earthquake",
 "meaning": "n. 地震",
-"example": "",
-"translation": "",
+"example": "Sudden earthquake causes damage.",
+"translation": "突然的地震造成破坏。",
 "pack": "cet4",
 "frequency": 4261,
-"phonetic": "'ә:θkweik"
+"phonetic": "'ә:θkweik",
+"exampleSource": "generated"
 },
 {
 "id": "jar",
@@ -25443,11 +25508,12 @@
 "id": "crush",
 "word": "crush",
 "meaning": "n. 压碎, 粉碎, 群众；vt. 压破, 征服；vi. 被压碎, 起皱",
-"example": "",
-"translation": "",
+"example": "He used a stone to crush the nut.",
+"translation": "他用一块石头砸碎了坚果。",
 "pack": "cet4",
 "frequency": 4311,
-"phonetic": "krʌʃ"
+"phonetic": "krʌʃ",
+"exampleSource": "generated"
 },
 {
 "id": "cliff",
@@ -25519,11 +25585,12 @@
 "id": "equivalent",
 "word": "equivalent",
 "meaning": "n. 同等物, 等价物, 相等物；a. 相等的, 相当的",
-"example": "",
-"translation": "",
+"example": "This amount is equivalent to that.",
+"translation": "这个数量等同于那个。",
 "pack": "cet4",
 "frequency": 4330,
-"phonetic": "i'kwivәlәnt"
+"phonetic": "i'kwivәlәnt",
+"exampleSource": "generated"
 },
 {
 "id": "pulse",
@@ -26936,11 +27003,12 @@
 "id": "comparable",
 "word": "comparable",
 "meaning": "a. 可比较的, 比得上的",
-"example": "",
-"translation": "",
+"example": "Both results are comparable in quality.",
+"translation": "两个结果在质量上具可比性。",
 "pack": "cet4",
 "frequency": 4639,
-"phonetic": "'kɒmpәrәbl"
+"phonetic": "'kɒmpәrәbl",
+"exampleSource": "generated"
 },
 {
 "id": "transport",
@@ -29165,21 +29233,23 @@
 "id": "ink",
 "word": "ink",
 "meaning": "n. 墨水, 墨汁；vt. 涂墨水于, 签署",
-"example": "",
-"translation": "",
+"example": "The pen is out of ink.",
+"translation": "这支钢笔没有墨水了。",
 "pack": "cet4",
 "frequency": 5193,
-"phonetic": "iŋk"
+"phonetic": "iŋk",
+"exampleSource": "generated"
 },
 {
 "id": "distress",
 "word": "distress",
 "meaning": "n. 苦恼, 贫困, 痛苦；vt. 使苦恼；a. 亏本出售的",
-"example": "",
-"translation": "",
+"example": "Danger causes deep distress.",
+"translation": "危险引起深深的痛苦。",
 "pack": "cet4",
 "frequency": 5194,
-"phonetic": "di'stres"
+"phonetic": "di'stres",
+"exampleSource": "generated"
 },
 {
 "id": "infect",
@@ -29240,11 +29310,12 @@
 "id": "bleed",
 "word": "bleed",
 "meaning": "vi. 流血, 悲痛, 渗出；vt. 使出血, 榨取",
-"example": "",
-"translation": "",
+"example": "The fresh wound began to bleed heavily.",
+"translation": "新鲜的伤口开始大量流血。",
 "pack": "cet4",
 "frequency": 5218,
-"phonetic": "bli:d"
+"phonetic": "bli:d",
+"exampleSource": "generated"
 },
 {
 "id": "choke",
@@ -29261,11 +29332,12 @@
 "id": "pea",
 "word": "pea",
 "meaning": "n. 豌豆, 似豌豆的东西",
-"example": "",
-"translation": "",
+"example": "I like to eat green pea.",
+"translation": "我喜欢吃青豆。",
 "pack": "cet4",
 "frequency": 5226,
-"phonetic": "pi:"
+"phonetic": "pi:",
+"exampleSource": "generated"
 },
 {
 "id": "delegate",
@@ -29282,11 +29354,12 @@
 "id": "rotation",
 "word": "rotation",
 "meaning": "n. 旋转, 循环, 轮流",
-"example": "",
-"translation": "",
+"example": "Earth makes a rotation every day.",
+"translation": "地球每天自转一周。",
 "pack": "cet4",
 "frequency": 5230,
-"phonetic": "rәu'teiʃәn"
+"phonetic": "rәu'teiʃәn",
+"exampleSource": "generated"
 },
 {
 "id": "cautious",
@@ -29358,21 +29431,23 @@
 "id": "classmate",
 "word": "classmate",
 "meaning": "n. 同班同学",
-"example": "",
-"translation": "",
+"example": "He is my best friend and classmate.",
+"translation": "他是我最好的朋友兼同班同学。",
 "pack": "cet4",
 "frequency": 5247,
-"phonetic": "'klɑ:smeit"
+"phonetic": "'klɑ:smeit",
+"exampleSource": "generated"
 },
 {
 "id": "motel",
 "word": "motel",
 "meaning": "n. 汽车旅馆",
-"example": "",
-"translation": "",
+"example": "We stay at a cheap motel.",
+"translation": "我们住在一个便宜的汽车旅馆。",
 "pack": "cet4",
 "frequency": 5251,
-"phonetic": "mәu'tel"
+"phonetic": "mәu'tel",
+"exampleSource": "generated"
 },
 {
 "id": "hatred",
@@ -29475,21 +29550,23 @@
 "id": "sour",
 "word": "sour",
 "meaning": "a. 酸的, 酸臭的, 发酵的；vi. 变酸, 发酵；vt. 使变酸, 使失望",
-"example": "",
-"translation": "",
+"example": "This lemon is very sour.",
+"translation": "这个柠檬非常酸。",
 "pack": "cet4",
 "frequency": 5281,
-"phonetic": "'sauә"
+"phonetic": "'sauә",
+"exampleSource": "generated"
 },
 {
 "id": "originate",
 "word": "originate",
 "meaning": "vt. 创始, 发明, 发起；vi. 发源, 发生",
-"example": "",
-"translation": "",
+"example": "Ideas originate in brain.",
+"translation": "想法起源于大脑。",
 "pack": "cet4",
 "frequency": 5287,
-"phonetic": "ә'ridʒineit"
+"phonetic": "ә'ridʒineit",
+"exampleSource": "generated"
 },
 {
 "id": "compile",
@@ -29517,21 +29594,23 @@
 "id": "desirable",
 "word": "desirable",
 "meaning": "a. 令人想望的, 可取的",
-"example": "",
-"translation": "",
+"example": "A good job is very desirable.z",
+"translation": "一份好工作是非常令人向往的。",
 "pack": "cet4",
 "frequency": 5313,
-"phonetic": "di'zairәbl"
+"phonetic": "di'zairәbl",
+"exampleSource": "generated"
 },
 {
 "id": "remains",
 "word": "remains",
 "meaning": "n. 剩余物, 废墟, 残余",
-"example": "",
-"translation": "",
+"example": "Water remains in the old cup.",
+"translation": "旧杯子里还剩有水。",
 "pack": "cet4",
 "frequency": 5315,
-"phonetic": "ri'meins"
+"phonetic": "ri'meins",
+"exampleSource": "generated"
 },
 {
 "id": "alert",
@@ -29548,11 +29627,12 @@
 "id": "avenue",
 "word": "avenue",
 "meaning": "n. 大街, 途径, 林荫路",
-"example": "",
-"translation": "",
+"example": "Walk down this wide avenue.",
+"translation": "沿着这条宽阔的大街走。",
 "pack": "cet4",
 "frequency": 5320,
-"phonetic": "'ævәnju:"
+"phonetic": "'ævәnju:",
+"exampleSource": "generated"
 },
 {
 "id": "hut",
@@ -29613,11 +29693,12 @@
 "id": "banner",
 "word": "banner",
 "meaning": "n. 旗帜；a. 显著的, 特别好的",
-"example": "",
-"translation": "",
+"example": "They put up a red banner.",
+"translation": "他们挂起了一条红横幅。",
 "pack": "cet4",
 "frequency": 5333,
-"phonetic": "'bænә"
+"phonetic": "'bænә",
+"exampleSource": "generated"
 },
 {
 "id": "confine",
@@ -29656,11 +29737,12 @@
 "id": "drought",
 "word": "drought",
 "meaning": "n. 干旱, 缺乏",
-"example": "",
-"translation": "",
+"example": "Long drought destroys crops.",
+"translation": "漫长的干旱摧毁庄稼。",
 "pack": "cet4",
 "frequency": 5353,
-"phonetic": "draut"
+"phonetic": "draut",
+"exampleSource": "generated"
 },
 {
 "id": "wireless",
@@ -29963,8 +30045,8 @@
 "id": "contradiction",
 "word": "contradiction",
 "meaning": "n. 反驳, 矛盾",
-"example": "this word is a clear contradiction",
-"translation": "这个词是一个明显的矛盾",
+"example": "His words were a big contradiction.",
+"translation": "他的话是一个很大的矛盾。",
 "pack": "cet4",
 "frequency": 5451,
 "phonetic": ".kɒntrә'dikʃәn",
@@ -30040,11 +30122,12 @@
 "id": "downstairs",
 "word": "downstairs",
 "meaning": "n. 楼下；a. 楼下的；adv. 在楼下",
-"example": "",
-"translation": "",
+"example": "Children run downstairs fast.",
+"translation": "孩子们快速跑下楼。",
 "pack": "cet4",
 "frequency": 5467,
-"phonetic": "'daun'stєәz"
+"phonetic": "'daun'stєәz",
+"exampleSource": "generated"
 },
 {
 "id": "rigid",
@@ -30215,11 +30298,12 @@
 "id": "namely",
 "word": "namely",
 "meaning": "adv. 即, 就是, 换句话说",
-"example": "",
-"translation": "",
+"example": "One agent, namely him.",
+"translation": "有一个特工，也就是他。",
 "pack": "cet4",
 "frequency": 5524,
-"phonetic": "'neimli"
+"phonetic": "'neimli",
+"exampleSource": "generated"
 },
 {
 "id": "renew",
@@ -31556,8 +31640,8 @@
 "id": "nitrogen",
 "word": "nitrogen",
 "meaning": "n. 氮",
-"example": "Air has a lot of nitrogen.",
-"translation": "空气中有很多氮气。",
+"example": "Absorb carbon and nitrogen.",
+"translation": "吸收碳和氮。",
 "pack": "cet4",
 "frequency": 5881,
 "phonetic": "'naitrәdʒәn",
@@ -32985,8 +33069,8 @@
 "id": "usage",
 "word": "usage",
 "meaning": "n. 用法, 使用, 习惯",
-"example": "Check the word usage in the book.",
-"translation": "查一下书里的单词用法。",
+"example": "This word has a very common usage.",
+"translation": "这个词有一个很常见的用法。",
 "pack": "cet4",
 "frequency": 6347,
 "phonetic": "'ju:sidʒ",
@@ -33887,11 +33971,12 @@
 "id": "hillside",
 "word": "hillside",
 "meaning": "n. 山坡, 山腹",
-"example": "",
-"translation": "",
+"example": "Sheep are eating on the hillside.",
+"translation": "羊群在山坡上吃草。",
 "pack": "cet4",
 "frequency": 6756,
-"phonetic": "'hilsaid"
+"phonetic": "'hilsaid",
+"exampleSource": "generated"
 },
 {
 "id": "weary",
@@ -36889,11 +36974,12 @@
 "id": "irregular",
 "word": "irregular",
 "meaning": "n. 不规则物, 不合规格之物；a. 不规则的, 不整齐的",
-"example": "",
-"translation": "",
+"example": "These stones have irregular shapes.",
+"translation": "这些石头形状不规则。",
 "pack": "cet4",
 "frequency": 8410,
-"phonetic": "i'regjulә"
+"phonetic": "i'regjulә",
+"exampleSource": "generated"
 },
 {
 "id": "butcher",
@@ -37064,11 +37150,12 @@
 "id": "radiate",
 "word": "radiate",
 "meaning": "vt. 放射, 散发, 辐射；vi. 发光, 辐射；a. 有射线的, 辐射状的",
-"example": "",
-"translation": "",
+"example": "Hot metals radiate heat and light.",
+"translation": "热金属辐射热量和光。",
 "pack": "cet4",
 "frequency": 8496,
-"phonetic": "'reidieit"
+"phonetic": "'reidieit",
+"exampleSource": "generated"
 },
 {
 "id": "bitterly",
@@ -37414,11 +37501,12 @@
 "id": "overtake",
 "word": "overtake",
 "meaning": "vt. 赶上, 突然降临于, 压倒",
-"example": "",
-"translation": "",
+"example": "He will overtake the fast car.",
+"translation": "他将赶超那辆快车。",
 "pack": "cet4",
 "frequency": 8889,
-"phonetic": ".әuvә'teik"
+"phonetic": ".әuvә'teik",
+"exampleSource": "generated"
 },
 {
 "id": "centimetre",
@@ -37775,8 +37863,8 @@
 "id": "singular",
 "word": "singular",
 "meaning": "n. 单数；a. 异常的, 单一的",
-"example": "This word has a singular form.",
-"translation": "这个词有一个单数形式。",
+"example": "This word is in the singular.",
+"translation": "这个词是单数的。",
 "pack": "cet4",
 "frequency": 9212,
 "phonetic": "'siŋgjulә",
@@ -38093,11 +38181,12 @@
 "id": "starvation",
 "word": "starvation",
 "meaning": "n. 饥饿, 饿死",
-"example": "",
-"translation": "",
+"example": "Many people suffered terrible starvation then.",
+"translation": "当时许多人遭受了可怕的饥荒。",
 "pack": "cet4",
 "frequency": 9590,
-"phonetic": "stɑ:'veiʃәn"
+"phonetic": "stɑ:'veiʃәn",
+"exampleSource": "generated"
 },
 {
 "id": "shear",
@@ -38224,8 +38313,8 @@
 "id": "underline",
 "word": "underline",
 "meaning": "vt. 在...下面划线, 作...的衬里, 强调；n. 下划线, 图下说明文字",
-"example": "you can underline one word",
-"translation": "你可以给一个单词画底线。",
+"example": "Please underline the important new words.",
+"translation": "请在重要的生词下面画线。",
 "pack": "cet4",
 "frequency": 9691,
 "phonetic": "'ʌndәlain",
@@ -38367,11 +38456,12 @@
 "id": "millimetre",
 "word": "millimetre",
 "meaning": "n. 毫米",
-"example": "",
-"translation": "",
+"example": "Measure the board with a millimetre accuracy.",
+"translation": "以毫米的精度测量这块木板。",
 "pack": "cet4",
 "frequency": 9848,
-"phonetic": "'milimi:tә"
+"phonetic": "'milimi:tә",
+"exampleSource": "generated"
 },
 {
 "id": "tidy",
@@ -38597,11 +38687,12 @@
 "id": "cent",
 "word": "cent",
 "meaning": "n. 分",
-"example": "",
-"translation": "",
+"example": "I do not have a single cent.",
+"translation": "我连一分钱都没有。",
 "pack": "cet4",
 "frequency": 10111,
-"phonetic": "sent"
+"phonetic": "sent",
+"exampleSource": "generated"
 },
 {
 "id": "stern",
@@ -38662,11 +38753,12 @@
 "id": "subtract",
 "word": "subtract",
 "meaning": "vt. 减去, 扣掉, 减少；vi. 做减法",
-"example": "",
-"translation": "",
+"example": "You can subtract amount from total.",
+"translation": "你可以从总数中减去金额。",
 "pack": "cet4",
 "frequency": 10238,
-"phonetic": "sәb'trækt"
+"phonetic": "sәb'trækt",
+"exampleSource": "generated"
 },
 {
 "id": "scold",
@@ -39277,11 +39369,12 @@
 "id": "slit",
 "word": "slit",
 "meaning": "n. 裂缝, 投币口, 狭长裂口；vt. 切开, 扯裂；vi. 纵切, 纵裂",
-"example": "",
-"translation": "",
+"example": "Cut a small slit here.",
+"translation": "在这里剪一个小缝。",
 "pack": "cet4",
 "frequency": 11326,
-"phonetic": "slit"
+"phonetic": "slit",
+"exampleSource": "generated"
 },
 {
 "id": "grace",
@@ -41353,11 +41446,12 @@
 "id": "mould",
 "word": "mould",
 "meaning": "n. 模子, 模制品, 松软沃土；vt. 形成, 浇铸；vi. 发霉",
-"example": "",
-"translation": "",
+"example": "Mould a concrete brick.",
+"translation": "塑造一块混凝土砖。",
 "pack": "cet4",
 "frequency": 24169,
-"phonetic": "mәuld"
+"phonetic": "mәuld",
+"exampleSource": "generated"
 },
 {
 "id": "gramme",
@@ -41374,21 +41468,23 @@
 "id": "fibre",
 "word": "fibre",
 "meaning": "n. 纤维, 构造, 纤维制品",
-"example": "",
-"translation": "",
+"example": "Eat more food with fibre.",
+"translation": "多吃含纤维的食物。",
 "pack": "cet4",
 "frequency": 24899,
-"phonetic": "'faibә"
+"phonetic": "'faibә",
+"exampleSource": "generated"
 },
 {
 "id": "lorry",
 "word": "lorry",
 "meaning": "n. 卡车, 货车",
-"example": "",
-"translation": "",
+"example": "A big lorry is on the road.",
+"translation": "路上有一辆大卡车。",
 "pack": "cet4",
 "frequency": 24926,
-"phonetic": "'lɒri"
+"phonetic": "'lɒri",
+"exampleSource": "generated"
 },
 {
 "id": "neighbourhood",
@@ -41657,11 +41753,12 @@
 "id": "honourable",
 "word": "honourable",
 "meaning": "a. 值得尊敬的, 荣耀的, 高贵的",
-"example": "",
-"translation": "",
+"example": "He is an honourable old man.",
+"translation": "他是一位受人尊敬的老人。",
 "pack": "cet4",
 "frequency": 33544,
-"phonetic": "'ɒnәrәbl"
+"phonetic": "'ɒnәrәbl",
+"exampleSource": "generated"
 },
 {
 "id": "bush",
@@ -41755,21 +41852,23 @@
 "id": "kilometer",
 "word": "kilometer",
 "meaning": "n. 千米, 公里",
-"example": "",
-"translation": "",
+"example": "The school is one kilometer away.",
+"translation": "学校距离这里有一公里。",
 "pack": "cet4",
 "frequency": 44199,
-"phonetic": "'kilәmi:tә"
+"phonetic": "'kilәmi:tә",
+"exampleSource": "generated"
 },
 {
 "id": "pearl",
 "word": "pearl",
 "meaning": "n. 珍珠, 珠灰色, 杰出者；vt. 用珍珠镶, 使成珠状；vi. 成珠子状, 采珍珠",
-"example": "",
-"translation": "",
+"example": "The pearl is inside an oyster.",
+"translation": "珍珠在牡蛎里面。",
 "pack": "cet4",
 "frequency": 45772,
-"phonetic": "pә:l"
+"phonetic": "pә:l",
+"exampleSource": "generated"
 },
 {
 "id": "eagle",
@@ -41797,11 +41896,12 @@
 "id": "mechanics",
 "word": "mechanics",
 "meaning": "n. 机械学, 结构, 力学",
-"example": "",
-"translation": "",
+"example": "He studies advanced mechanics at the academy.",
+"translation": "他在学院学习高等力学。",
 "pack": "cet4",
 "frequency": 999999,
-"phonetic": "mi'kæniks"
+"phonetic": "mi'kæniks",
+"exampleSource": "generated"
 },
 {
 "id": "outskirt",
