@@ -114,10 +114,10 @@ export class StudyPlanner {
   }
   record(word,correct,assisted,context={}){
     const now=this.now(),key=localDay(now),d=this.day(now);
-    d.attempts++;
-    // 今日已学 = 今天接触过的不同单词数，答错也算：目标量是学习量，不是正确率。
-    if(!d.words.includes(word.id))d.words.push(word.id);
-    if(correct)d.correct++;
+    d.attempts++;if(correct)d.correct++;
+    // 打卡口径：只有答对（且没有点提示）的单词才计入今日目标。
+    // 看到过不等于学会，答错、跳过、被提示都不推进进度。
+    if(correct&&!assisted&&!d.words.includes(word.id))d.words.push(word.id);
     this.data.days[key]=d;
     const previous=this.data.cards[word.id];
     const evidence=this.data.evidence[word.id]??{independent:0,spaced:0,recallDays:[],history:[],unresolved:false};

@@ -357,7 +357,7 @@ func draw_plan(h) -> void:
 	var size=minf(270,x+4)
 	h.draw_character(op.id,"idle",h.ui_time,Rect2(x*0.5-size/2,68,size,size))
 	h.draw_rect(Rect2(16,326,x-34,52),Color(0.03,0.06,0.04,0.9))
-	h.text_at("今日已学",30,347,12,T.MUTED)
+	h.text_at("今日答对",30,347,12,T.MUTED)
 	h.text_at("%d / %d 词" % [h.data.study.today.count,draft_goal],x-116,347,14,T.TEXT)
 	h.bar(Rect2(30,361,x-62,4),h.data.study.today.count,draft_goal,T.GREEN)
 	h.draw_rect(Rect2(x-12,58,area+24,328),Color(0.045,0.075,0.056,0.9))

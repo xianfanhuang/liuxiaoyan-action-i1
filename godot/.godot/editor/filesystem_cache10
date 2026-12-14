@@ -1556,7 +1556,7 @@ emoji_tex.gd::GDScript::302874107045384775::1797179898::0::1::::<>RefCounted<><>
 game_bridge.gd::GDScript::4360361936872949735::1797092930::0::1::::GameBridge<>Node<><>0<>0<><>::
 main.gd::GDScript::8758361512991906577::1797092930::0::1::::<>Control<><>0<>0<><>::
 memory_center.gd::GDScript::3906397664001556877::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
-mobile_ui.gd::GDScript::4287648654756414734::1797207559::0::1::::<>RefCounted<><>0<>0<><>::
+mobile_ui.gd::GDScript::4287648654756414734::1797209907::0::1::::<>RefCounted<><>0<>0<><>::
 mode_selector.gd::GDScript::5801880923343701752::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
 music_director.gd::GDScript::3401347160276660650::1797092930::0::1::::<>Node<><>0<>0<><>::
 operator_select.gd::GDScript::1623599280752209148::1797092930::0::1::::<>RefCounted<><>0<>0<><>::
