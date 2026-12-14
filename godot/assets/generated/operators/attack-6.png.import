@@ -16,8 +16,8 @@ dest_files=["res://.godot/imported/attack-6.png-adb4f7678a86eca4e439cd63f4e8fc91
 [params]
 
 compress/mode=1
-compress/high_quality=false
-compress/lossy_quality=0.84
+compress/high_quality=true
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

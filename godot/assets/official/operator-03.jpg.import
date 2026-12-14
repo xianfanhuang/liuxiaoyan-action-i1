@@ -16,8 +16,8 @@ dest_files=["res://.godot/imported/operator-03.jpg-903e286c01d4e00db96beef400d34
 [params]
 
 compress/mode=1
-compress/high_quality=false
-compress/lossy_quality=0.84
+compress/high_quality=true
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

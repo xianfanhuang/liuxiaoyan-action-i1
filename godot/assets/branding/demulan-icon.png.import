@@ -16,8 +16,8 @@ dest_files=["res://.godot/imported/demulan-icon.png-c25678c95e5d5a8b21c7ed07ec58
 [params]
 
 compress/mode=1
-compress/high_quality=false
-compress/lossy_quality=0.84
+compress/high_quality=true
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

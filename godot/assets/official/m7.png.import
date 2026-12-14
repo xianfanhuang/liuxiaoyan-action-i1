@@ -16,8 +16,8 @@ dest_files=["res://.godot/imported/m7.png-1f7f0f60b799b94bd68f780719be1dbd.ctex"
 [params]
 
 compress/mode=1
-compress/high_quality=false
-compress/lossy_quality=0.84
+compress/high_quality=true
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

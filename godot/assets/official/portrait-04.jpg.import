@@ -16,8 +16,8 @@ dest_files=["res://.godot/imported/portrait-04.jpg-dcd868ff52f1070fabf6298f7647b
 [params]
 
 compress/mode=1
-compress/high_quality=false
-compress/lossy_quality=0.84
+compress/high_quality=true
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

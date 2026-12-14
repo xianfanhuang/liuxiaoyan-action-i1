@@ -16,8 +16,8 @@ dest_files=["res://.godot/imported/enemies.png-786c59bf0a769377e875dc3e2375070e.
 [params]
 
 compress/mode=1
-compress/high_quality=false
-compress/lossy_quality=0.84
+compress/high_quality=true
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

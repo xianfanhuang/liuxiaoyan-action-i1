@@ -11,27 +11,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/mage/idle/runtime-00.png",
+              "file": "res://assets/characters/mage/idle/runtime-00.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/mage/idle/runtime-01.png",
+              "file": "res://assets/characters/mage/idle/runtime-01.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/mage/idle/runtime-02.png",
+              "file": "res://assets/characters/mage/idle/runtime-02.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/mage/idle/runtime-03.png",
+              "file": "res://assets/characters/mage/idle/runtime-03.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/mage/idle/runtime-04.png",
+              "file": "res://assets/characters/mage/idle/runtime-04.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/mage/idle/runtime-05.png",
+              "file": "res://assets/characters/mage/idle/runtime-05.webp",
               "ms": 160
             }
           ]
@@ -41,19 +41,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/mage/shoot/runtime-00.png",
+              "file": "res://assets/characters/mage/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/mage/shoot/runtime-01.png",
+              "file": "res://assets/characters/mage/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/mage/shoot/runtime-02.png",
+              "file": "res://assets/characters/mage/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/mage/shoot/runtime-03.png",
+              "file": "res://assets/characters/mage/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -81,19 +81,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/mage/hurt/runtime-00.png",
+              "file": "res://assets/characters/mage/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/mage/hurt/runtime-01.png",
+              "file": "res://assets/characters/mage/hurt/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/mage/hurt/runtime-02.png",
+              "file": "res://assets/characters/mage/hurt/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/mage/hurt/runtime-03.png",
+              "file": "res://assets/characters/mage/hurt/runtime-03.webp",
               "ms": 150
             }
           ]
@@ -103,19 +103,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/mage/tactic/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/mage/tactic/runtime-00.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/mage/tactic/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/mage/tactic/runtime-01.webp",
               "ms": 280
             },
             {
-              "file": "res://assets/characters/skills-v23/mage/tactic/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/mage/tactic/runtime-02.webp",
               "ms": 400
             },
             {
-              "file": "res://assets/characters/skills-v23/mage/tactic/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/mage/tactic/runtime-03.webp",
               "ms": 490
             }
           ]
@@ -125,19 +125,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/mage/ultimate/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/mage/ultimate/runtime-00.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/skills-v23/mage/ultimate/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/mage/ultimate/runtime-01.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/mage/ultimate/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/mage/ultimate/runtime-02.webp",
               "ms": 300
             },
             {
-              "file": "res://assets/characters/skills-v23/mage/ultimate/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/mage/ultimate/runtime-03.webp",
               "ms": 410
             }
           ],
@@ -171,27 +171,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/knight/idle/runtime-00.png",
+              "file": "res://assets/characters/knight/idle/runtime-00.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/knight/idle/runtime-01.png",
+              "file": "res://assets/characters/knight/idle/runtime-01.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/knight/idle/runtime-02.png",
+              "file": "res://assets/characters/knight/idle/runtime-02.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/knight/idle/runtime-03.png",
+              "file": "res://assets/characters/knight/idle/runtime-03.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/knight/idle/runtime-04.png",
+              "file": "res://assets/characters/knight/idle/runtime-04.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/knight/idle/runtime-05.png",
+              "file": "res://assets/characters/knight/idle/runtime-05.webp",
               "ms": 160
             }
           ]
@@ -201,19 +201,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/knight/shoot/runtime-00.png",
+              "file": "res://assets/characters/knight/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/knight/shoot/runtime-01.png",
+              "file": "res://assets/characters/knight/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/knight/shoot/runtime-02.png",
+              "file": "res://assets/characters/knight/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/knight/shoot/runtime-03.png",
+              "file": "res://assets/characters/knight/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -241,19 +241,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/knight/hurt/runtime-00.png",
+              "file": "res://assets/characters/knight/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/knight/hurt/runtime-01.png",
+              "file": "res://assets/characters/knight/hurt/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/knight/hurt/runtime-02.png",
+              "file": "res://assets/characters/knight/hurt/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/knight/hurt/runtime-03.png",
+              "file": "res://assets/characters/knight/hurt/runtime-03.webp",
               "ms": 150
             }
           ]
@@ -263,19 +263,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/knight/tactic/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/knight/tactic/runtime-00.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/knight/tactic/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/knight/tactic/runtime-01.webp",
               "ms": 280
             },
             {
-              "file": "res://assets/characters/skills-v23/knight/tactic/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/knight/tactic/runtime-02.webp",
               "ms": 400
             },
             {
-              "file": "res://assets/characters/skills-v23/knight/tactic/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/knight/tactic/runtime-03.webp",
               "ms": 490
             }
           ]
@@ -285,19 +285,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/knight/ultimate/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/knight/ultimate/runtime-00.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/skills-v23/knight/ultimate/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/knight/ultimate/runtime-01.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/knight/ultimate/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/knight/ultimate/runtime-02.webp",
               "ms": 300
             },
             {
-              "file": "res://assets/characters/skills-v23/knight/ultimate/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/knight/ultimate/runtime-03.webp",
               "ms": 410
             }
           ],
@@ -331,27 +331,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/ranger/idle/runtime-00.png",
+              "file": "res://assets/characters/ranger/idle/runtime-00.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/ranger/idle/runtime-01.png",
+              "file": "res://assets/characters/ranger/idle/runtime-01.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/ranger/idle/runtime-02.png",
+              "file": "res://assets/characters/ranger/idle/runtime-02.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/ranger/idle/runtime-03.png",
+              "file": "res://assets/characters/ranger/idle/runtime-03.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/ranger/idle/runtime-04.png",
+              "file": "res://assets/characters/ranger/idle/runtime-04.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/ranger/idle/runtime-05.png",
+              "file": "res://assets/characters/ranger/idle/runtime-05.webp",
               "ms": 160
             }
           ]
@@ -361,19 +361,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/ranger/shoot/runtime-00.png",
+              "file": "res://assets/characters/ranger/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/ranger/shoot/runtime-01.png",
+              "file": "res://assets/characters/ranger/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/ranger/shoot/runtime-02.png",
+              "file": "res://assets/characters/ranger/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/ranger/shoot/runtime-03.png",
+              "file": "res://assets/characters/ranger/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -401,19 +401,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/ranger/hurt/runtime-00.png",
+              "file": "res://assets/characters/ranger/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/ranger/hurt/runtime-01.png",
+              "file": "res://assets/characters/ranger/hurt/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/ranger/hurt/runtime-02.png",
+              "file": "res://assets/characters/ranger/hurt/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/ranger/hurt/runtime-03.png",
+              "file": "res://assets/characters/ranger/hurt/runtime-03.webp",
               "ms": 150
             }
           ]
@@ -423,19 +423,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/ranger/tactic/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/ranger/tactic/runtime-00.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/ranger/tactic/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/ranger/tactic/runtime-01.webp",
               "ms": 280
             },
             {
-              "file": "res://assets/characters/skills-v23/ranger/tactic/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/ranger/tactic/runtime-02.webp",
               "ms": 400
             },
             {
-              "file": "res://assets/characters/skills-v23/ranger/tactic/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/ranger/tactic/runtime-03.webp",
               "ms": 490
             }
           ]
@@ -445,19 +445,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/ranger/ultimate/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/ranger/ultimate/runtime-00.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/skills-v23/ranger/ultimate/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/ranger/ultimate/runtime-01.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/ranger/ultimate/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/ranger/ultimate/runtime-02.webp",
               "ms": 300
             },
             {
-              "file": "res://assets/characters/skills-v23/ranger/ultimate/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/ranger/ultimate/runtime-03.webp",
               "ms": 410
             }
           ],
@@ -491,27 +491,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/scholar/idle/runtime-00.png",
+              "file": "res://assets/characters/scholar/idle/runtime-00.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/scholar/idle/runtime-01.png",
+              "file": "res://assets/characters/scholar/idle/runtime-01.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/scholar/idle/runtime-02.png",
+              "file": "res://assets/characters/scholar/idle/runtime-02.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/scholar/idle/runtime-03.png",
+              "file": "res://assets/characters/scholar/idle/runtime-03.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/scholar/idle/runtime-04.png",
+              "file": "res://assets/characters/scholar/idle/runtime-04.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/scholar/idle/runtime-05.png",
+              "file": "res://assets/characters/scholar/idle/runtime-05.webp",
               "ms": 160
             }
           ]
@@ -521,19 +521,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/scholar/shoot/runtime-00.png",
+              "file": "res://assets/characters/scholar/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/scholar/shoot/runtime-01.png",
+              "file": "res://assets/characters/scholar/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/scholar/shoot/runtime-02.png",
+              "file": "res://assets/characters/scholar/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/scholar/shoot/runtime-03.png",
+              "file": "res://assets/characters/scholar/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -561,19 +561,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/scholar/hurt/runtime-00.png",
+              "file": "res://assets/characters/scholar/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/scholar/hurt/runtime-01.png",
+              "file": "res://assets/characters/scholar/hurt/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/scholar/hurt/runtime-02.png",
+              "file": "res://assets/characters/scholar/hurt/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/scholar/hurt/runtime-03.png",
+              "file": "res://assets/characters/scholar/hurt/runtime-03.webp",
               "ms": 150
             }
           ]
@@ -583,19 +583,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/scholar/tactic/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/scholar/tactic/runtime-00.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/scholar/tactic/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/scholar/tactic/runtime-01.webp",
               "ms": 280
             },
             {
-              "file": "res://assets/characters/skills-v23/scholar/tactic/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/scholar/tactic/runtime-02.webp",
               "ms": 400
             },
             {
-              "file": "res://assets/characters/skills-v23/scholar/tactic/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/scholar/tactic/runtime-03.webp",
               "ms": 490
             }
           ]
@@ -605,19 +605,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/scholar/ultimate/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/scholar/ultimate/runtime-00.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/skills-v23/scholar/ultimate/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/scholar/ultimate/runtime-01.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/scholar/ultimate/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/scholar/ultimate/runtime-02.webp",
               "ms": 300
             },
             {
-              "file": "res://assets/characters/skills-v23/scholar/ultimate/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/scholar/ultimate/runtime-03.webp",
               "ms": 410
             }
           ],
@@ -651,27 +651,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/bard/idle/runtime-00.png",
+              "file": "res://assets/characters/bard/idle/runtime-00.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/bard/idle/runtime-01.png",
+              "file": "res://assets/characters/bard/idle/runtime-01.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/bard/idle/runtime-02.png",
+              "file": "res://assets/characters/bard/idle/runtime-02.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/bard/idle/runtime-03.png",
+              "file": "res://assets/characters/bard/idle/runtime-03.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/bard/idle/runtime-04.png",
+              "file": "res://assets/characters/bard/idle/runtime-04.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/bard/idle/runtime-05.png",
+              "file": "res://assets/characters/bard/idle/runtime-05.webp",
               "ms": 160
             }
           ]
@@ -681,19 +681,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/bard/shoot/runtime-00.png",
+              "file": "res://assets/characters/bard/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/bard/shoot/runtime-01.png",
+              "file": "res://assets/characters/bard/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/bard/shoot/runtime-02.png",
+              "file": "res://assets/characters/bard/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/bard/shoot/runtime-03.png",
+              "file": "res://assets/characters/bard/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -721,19 +721,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/bard/hurt/runtime-00.png",
+              "file": "res://assets/characters/bard/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/bard/hurt/runtime-01.png",
+              "file": "res://assets/characters/bard/hurt/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/bard/hurt/runtime-02.png",
+              "file": "res://assets/characters/bard/hurt/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/bard/hurt/runtime-03.png",
+              "file": "res://assets/characters/bard/hurt/runtime-03.webp",
               "ms": 150
             }
           ]
@@ -743,19 +743,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/bard/tactic/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/bard/tactic/runtime-00.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/bard/tactic/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/bard/tactic/runtime-01.webp",
               "ms": 280
             },
             {
-              "file": "res://assets/characters/skills-v23/bard/tactic/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/bard/tactic/runtime-02.webp",
               "ms": 400
             },
             {
-              "file": "res://assets/characters/skills-v23/bard/tactic/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/bard/tactic/runtime-03.webp",
               "ms": 490
             }
           ]
@@ -765,19 +765,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/bard/ultimate/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/bard/ultimate/runtime-00.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/skills-v23/bard/ultimate/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/bard/ultimate/runtime-01.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/bard/ultimate/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/bard/ultimate/runtime-02.webp",
               "ms": 300
             },
             {
-              "file": "res://assets/characters/skills-v23/bard/ultimate/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/bard/ultimate/runtime-03.webp",
               "ms": 410
             }
           ],
@@ -811,27 +811,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/alchemist/idle/runtime-00.png",
+              "file": "res://assets/characters/alchemist/idle/runtime-00.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/alchemist/idle/runtime-01.png",
+              "file": "res://assets/characters/alchemist/idle/runtime-01.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/alchemist/idle/runtime-02.png",
+              "file": "res://assets/characters/alchemist/idle/runtime-02.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/alchemist/idle/runtime-03.png",
+              "file": "res://assets/characters/alchemist/idle/runtime-03.webp",
               "ms": 320
             },
             {
-              "file": "res://assets/characters/alchemist/idle/runtime-04.png",
+              "file": "res://assets/characters/alchemist/idle/runtime-04.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/alchemist/idle/runtime-05.png",
+              "file": "res://assets/characters/alchemist/idle/runtime-05.webp",
               "ms": 160
             }
           ]
@@ -841,19 +841,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/alchemist/shoot/runtime-00.png",
+              "file": "res://assets/characters/alchemist/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/alchemist/shoot/runtime-01.png",
+              "file": "res://assets/characters/alchemist/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/alchemist/shoot/runtime-02.png",
+              "file": "res://assets/characters/alchemist/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/alchemist/shoot/runtime-03.png",
+              "file": "res://assets/characters/alchemist/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -881,19 +881,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/alchemist/hurt/runtime-00.png",
+              "file": "res://assets/characters/alchemist/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/alchemist/hurt/runtime-01.png",
+              "file": "res://assets/characters/alchemist/hurt/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/alchemist/hurt/runtime-02.png",
+              "file": "res://assets/characters/alchemist/hurt/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/alchemist/hurt/runtime-03.png",
+              "file": "res://assets/characters/alchemist/hurt/runtime-03.webp",
               "ms": 150
             }
           ]
@@ -903,19 +903,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/alchemist/tactic/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/alchemist/tactic/runtime-00.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/alchemist/tactic/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/alchemist/tactic/runtime-01.webp",
               "ms": 280
             },
             {
-              "file": "res://assets/characters/skills-v23/alchemist/tactic/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/alchemist/tactic/runtime-02.webp",
               "ms": 400
             },
             {
-              "file": "res://assets/characters/skills-v23/alchemist/tactic/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/alchemist/tactic/runtime-03.webp",
               "ms": 490
             }
           ]
@@ -925,19 +925,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/skills-v23/alchemist/ultimate/runtime-00.png",
+              "file": "res://assets/characters/skills-v23/alchemist/ultimate/runtime-00.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/skills-v23/alchemist/ultimate/runtime-01.png",
+              "file": "res://assets/characters/skills-v23/alchemist/ultimate/runtime-01.webp",
               "ms": 180
             },
             {
-              "file": "res://assets/characters/skills-v23/alchemist/ultimate/runtime-02.png",
+              "file": "res://assets/characters/skills-v23/alchemist/ultimate/runtime-02.webp",
               "ms": 300
             },
             {
-              "file": "res://assets/characters/skills-v23/alchemist/ultimate/runtime-03.png",
+              "file": "res://assets/characters/skills-v23/alchemist/ultimate/runtime-03.webp",
               "ms": 410
             }
           ],
@@ -971,27 +971,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-00.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-01.webp",
               "ms": 220
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-02.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-03.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-04.png",
+              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-04.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-05.png",
+              "file": "res://assets/characters/refined-v22/crystal/idle/runtime-05.webp",
               "ms": 220
             }
           ]
@@ -1001,19 +1001,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/crystal/shoot/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/crystal/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/shoot/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/crystal/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/shoot/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/crystal/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/shoot/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/crystal/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -1041,19 +1041,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/crystal/hurt/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/crystal/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/hurt/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/crystal/hurt/runtime-01.webp",
               "ms": 130
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/hurt/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/crystal/hurt/runtime-02.webp",
               "ms": 200
             },
             {
-              "file": "res://assets/characters/refined-v22/crystal/hurt/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/crystal/hurt/runtime-03.webp",
               "ms": 250
             }
           ]
@@ -1069,27 +1069,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-00.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-01.webp",
               "ms": 220
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-02.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-03.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-04.png",
+              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-04.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-05.png",
+              "file": "res://assets/characters/refined-v22/thorn/idle/runtime-05.webp",
               "ms": 220
             }
           ]
@@ -1099,19 +1099,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/thorn/shoot/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/thorn/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/shoot/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/thorn/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/shoot/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/thorn/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/shoot/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/thorn/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -1139,19 +1139,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/thorn/hurt/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/thorn/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/hurt/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/thorn/hurt/runtime-01.webp",
               "ms": 130
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/hurt/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/thorn/hurt/runtime-02.webp",
               "ms": 200
             },
             {
-              "file": "res://assets/characters/refined-v22/thorn/hurt/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/thorn/hurt/runtime-03.webp",
               "ms": 250
             }
           ]
@@ -1167,27 +1167,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/tide/idle/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/tide/idle/runtime-00.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/idle/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/tide/idle/runtime-01.webp",
               "ms": 220
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/idle/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/tide/idle/runtime-02.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/idle/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/tide/idle/runtime-03.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/idle/runtime-04.png",
+              "file": "res://assets/characters/refined-v22/tide/idle/runtime-04.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/idle/runtime-05.png",
+              "file": "res://assets/characters/refined-v22/tide/idle/runtime-05.webp",
               "ms": 220
             }
           ]
@@ -1197,19 +1197,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/tide/shoot/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/tide/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/shoot/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/tide/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/shoot/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/tide/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/shoot/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/tide/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -1237,19 +1237,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/tide/hurt/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/tide/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/hurt/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/tide/hurt/runtime-01.webp",
               "ms": 130
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/hurt/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/tide/hurt/runtime-02.webp",
               "ms": 200
             },
             {
-              "file": "res://assets/characters/refined-v22/tide/hurt/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/tide/hurt/runtime-03.webp",
               "ms": 250
             }
           ]
@@ -1265,27 +1265,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-00.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-01.webp",
               "ms": 220
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-02.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-03.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-04.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-04.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-05.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/idle/runtime-05.webp",
               "ms": 220
             }
           ]
@@ -1295,19 +1295,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/shoot/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/shoot/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/shoot/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/shoot/runtime-01.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/shoot/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/shoot/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/shoot/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/shoot/runtime-03.webp",
               "ms": 150
             }
           ],
@@ -1335,19 +1335,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/hurt/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/hurt/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/hurt/runtime-01.webp",
               "ms": 130
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/hurt/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/hurt/runtime-02.webp",
               "ms": 200
             },
             {
-              "file": "res://assets/characters/refined-v22/gargoyle/hurt/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/gargoyle/hurt/runtime-03.webp",
               "ms": 250
             }
           ]
@@ -1363,19 +1363,19 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/mentor/idle/runtime-00.png",
+              "file": "res://assets/characters/mentor/idle/runtime-00.webp",
               "ms": 1600
             },
             {
-              "file": "res://assets/characters/mentor/idle/runtime-01.png",
+              "file": "res://assets/characters/mentor/idle/runtime-01.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/mentor/idle/runtime-02.png",
+              "file": "res://assets/characters/mentor/idle/runtime-02.webp",
               "ms": 130
             },
             {
-              "file": "res://assets/characters/mentor/idle/runtime-03.png",
+              "file": "res://assets/characters/mentor/idle/runtime-03.webp",
               "ms": 1000
             }
           ]
@@ -1385,19 +1385,19 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/mentor/talk/runtime-00.png",
+              "file": "res://assets/characters/mentor/talk/runtime-00.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/mentor/talk/runtime-01.png",
+              "file": "res://assets/characters/mentor/talk/runtime-01.webp",
               "ms": 160
             },
             {
-              "file": "res://assets/characters/mentor/talk/runtime-02.png",
+              "file": "res://assets/characters/mentor/talk/runtime-02.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/mentor/talk/runtime-03.png",
+              "file": "res://assets/characters/mentor/talk/runtime-03.webp",
               "ms": 160
             }
           ]
@@ -1413,27 +1413,27 @@
           "loop": true,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/director/idle/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/director/idle/runtime-00.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/director/idle/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/director/idle/runtime-01.webp",
               "ms": 220
             },
             {
-              "file": "res://assets/characters/refined-v22/director/idle/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/director/idle/runtime-02.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/director/idle/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/director/idle/runtime-03.webp",
               "ms": 360
             },
             {
-              "file": "res://assets/characters/refined-v22/director/idle/runtime-04.png",
+              "file": "res://assets/characters/refined-v22/director/idle/runtime-04.webp",
               "ms": 260
             },
             {
-              "file": "res://assets/characters/refined-v22/director/idle/runtime-05.png",
+              "file": "res://assets/characters/refined-v22/director/idle/runtime-05.webp",
               "ms": 220
             }
           ]
@@ -1443,19 +1443,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/director/charge/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/director/charge/runtime-00.webp",
               "ms": 350
             },
             {
-              "file": "res://assets/characters/refined-v22/director/charge/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/director/charge/runtime-01.webp",
               "ms": 350
             },
             {
-              "file": "res://assets/characters/refined-v22/director/charge/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/director/charge/runtime-02.webp",
               "ms": 400
             },
             {
-              "file": "res://assets/characters/refined-v22/director/charge/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/director/charge/runtime-03.webp",
               "ms": 400
             }
           ]
@@ -1465,27 +1465,27 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/director/shoot/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/director/shoot/runtime-00.webp",
               "ms": 50
             },
             {
-              "file": "res://assets/characters/refined-v22/director/shoot/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/director/shoot/runtime-01.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/director/shoot/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/director/shoot/runtime-02.webp",
               "ms": 60
             },
             {
-              "file": "res://assets/characters/refined-v22/director/shoot/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/director/shoot/runtime-03.webp",
               "ms": 90
             },
             {
-              "file": "res://assets/characters/refined-v22/director/shoot/runtime-04.png",
+              "file": "res://assets/characters/refined-v22/director/shoot/runtime-04.webp",
               "ms": 100
             },
             {
-              "file": "res://assets/characters/refined-v22/director/shoot/runtime-05.png",
+              "file": "res://assets/characters/refined-v22/director/shoot/runtime-05.webp",
               "ms": 130
             }
           ],
@@ -1521,19 +1521,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/director/hurt/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/director/hurt/runtime-00.webp",
               "ms": 70
             },
             {
-              "file": "res://assets/characters/refined-v22/director/hurt/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/director/hurt/runtime-01.webp",
               "ms": 130
             },
             {
-              "file": "res://assets/characters/refined-v22/director/hurt/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/director/hurt/runtime-02.webp",
               "ms": 200
             },
             {
-              "file": "res://assets/characters/refined-v22/director/hurt/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/director/hurt/runtime-03.webp",
               "ms": 250
             }
           ]
@@ -1543,19 +1543,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/director/taunt/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/director/taunt/runtime-00.webp",
               "ms": 240
             },
             {
-              "file": "res://assets/characters/refined-v22/director/taunt/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/director/taunt/runtime-01.webp",
               "ms": 280
             },
             {
-              "file": "res://assets/characters/refined-v22/director/taunt/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/director/taunt/runtime-02.webp",
               "ms": 280
             },
             {
-              "file": "res://assets/characters/refined-v22/director/taunt/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/director/taunt/runtime-03.webp",
               "ms": 500
             }
           ]
@@ -1565,19 +1565,19 @@
           "loop": false,
           "frames": [
             {
-              "file": "res://assets/characters/refined-v22/director/defeat/runtime-00.png",
+              "file": "res://assets/characters/refined-v22/director/defeat/runtime-00.webp",
               "ms": 200
             },
             {
-              "file": "res://assets/characters/refined-v22/director/defeat/runtime-01.png",
+              "file": "res://assets/characters/refined-v22/director/defeat/runtime-01.webp",
               "ms": 300
             },
             {
-              "file": "res://assets/characters/refined-v22/director/defeat/runtime-02.png",
+              "file": "res://assets/characters/refined-v22/director/defeat/runtime-02.webp",
               "ms": 400
             },
             {
-              "file": "res://assets/characters/refined-v22/director/defeat/runtime-03.png",
+              "file": "res://assets/characters/refined-v22/director/defeat/runtime-03.webp",
               "ms": 800
             }
           ]
