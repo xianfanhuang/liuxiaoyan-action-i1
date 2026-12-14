@@ -1,0 +1,87 @@
+{
+ "voice": "Kore",
+ "model": "gemini-2.5-flash-preview-tts",
+ "items": [
+  {
+   "file": "w_abandon.m4a",
+   "label": "Abandon",
+   "note": "v. 放弃",
+   "kind": "word",
+   "speed": 1.0,
+   "seconds": 1.13,
+   "bytes": 5749
+  },
+  {
+   "file": "w_abandon@0.85x.m4a",
+   "label": "Abandon · 0.85 倍速",
+   "note": "慢速档，用于先听清",
+   "kind": "word",
+   "speed": 0.85,
+   "seconds": 1.32,
+   "bytes": 6597
+  },
+  {
+   "file": "w_abandon@1.15x.m4a",
+   "label": "Abandon · 1.15 倍速",
+   "note": "快速档，用于语流适应",
+   "kind": "word",
+   "speed": 1.15,
+   "seconds": 0.99,
+   "bytes": 5192
+  },
+  {
+   "file": "w_efficient.m4a",
+   "label": "Efficient",
+   "note": "adj. 高效的",
+   "kind": "word",
+   "speed": 1.0,
+   "seconds": 0.93,
+   "bytes": 4976
+  },
+  {
+   "file": "w_visible.m4a",
+   "label": "Visible",
+   "note": "adj. 可见的",
+   "kind": "word",
+   "speed": 1.0,
+   "seconds": 1.13,
+   "bytes": 5759
+  },
+  {
+   "file": "w_temporary.m4a",
+   "label": "Temporary",
+   "note": "adj. 临时的",
+   "kind": "word",
+   "speed": 1.0,
+   "seconds": 1.09,
+   "bytes": 5621
+  },
+  {
+   "file": "w_domestic.m4a",
+   "label": "Domestic",
+   "note": "adj. 家养的",
+   "kind": "word",
+   "speed": 1.0,
+   "seconds": 1.25,
+   "bytes": 6288
+  },
+  {
+   "file": "w_harvest.m4a",
+   "label": "Harvest",
+   "note": "v. 收割",
+   "kind": "word",
+   "speed": 1.0,
+   "seconds": 0.97,
+   "bytes": 5174
+  },
+  {
+   "file": "w_tolerate.m4a",
+   "label": "Tolerate",
+   "note": "v. 容忍",
+   "kind": "word",
+   "speed": 1.0,
+   "seconds": 1.05,
+   "bytes": 5484
+  }
+ ]
+}

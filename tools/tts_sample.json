@@ -1,0 +1,22 @@
+[
+ {"id":"w_abandon","kind":"word","text":"Abandon","note":"v. 放弃"},
+ {"id":"w_efficient","kind":"word","text":"Efficient","note":"adj. 高效的"},
+ {"id":"w_reluctant","kind":"word","text":"Reluctant","note":"adj. 不情愿的"},
+ {"id":"w_visible","kind":"word","text":"Visible","note":"adj. 可见的"},
+ {"id":"w_genuine","kind":"word","text":"Genuine","note":"adj. 真正的"},
+ {"id":"w_temporary","kind":"word","text":"Temporary","note":"adj. 临时的"},
+ {"id":"w_domestic","kind":"word","text":"Domestic","note":"adj. 家养的"},
+ {"id":"w_harvest","kind":"word","text":"Harvest","note":"v. 收割"},
+ {"id":"w_tolerate","kind":"word","text":"Tolerate","note":"v. 容忍"},
+ {"id":"w_predict","kind":"word","text":"Predict","note":"v. 预测"},
+ {"id":"p_giveup","kind":"phrase","text":"Give up.","note":"短语动词 · 放弃","speeds":[0.85,1.15]},
+ {"id":"p_lookafter","kind":"phrase","text":"Look after.","note":"短语动词 · 照顾"},
+ {"id":"p_putoff","kind":"phrase","text":"Put off.","note":"短语动词 · 推迟"},
+ {"id":"p_comeacross","kind":"phrase","text":"Come across.","note":"短语动词 · 偶然遇到"},
+ {"id":"p_runoutof","kind":"phrase","text":"Run out of.","note":"短语动词 · 用完"},
+ {"id":"p_takecareof","kind":"phrase","text":"Take care of.","note":"短语动词 · 照看"},
+ {"id":"p_inchargeof","kind":"phrase","text":"In charge of.","note":"固定搭配 · 负责"},
+ {"id":"p_makeadecision","kind":"phrase","text":"Make a decision.","note":"固定搭配 · 做决定"},
+ {"id":"p_blueMoon","kind":"idiom","text":"Once in a blue moon.","note":"惯用语 · 千载难逢"},
+ {"id":"p_asamatteroffact","kind":"idiom","text":"As a matter of fact,","note":"惯用语 · 事实上"}
+]
