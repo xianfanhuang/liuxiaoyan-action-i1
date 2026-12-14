@@ -4,6 +4,7 @@ const MODES=["spelling","choose_meaning","choose_word","listen_meaning","listen_
 const NAMES=["拼写单词","看单词选意思","看意思选单词","听发音选意思","听发音选图片"]
 const LISTEN_MODES=["listen_meaning","listen_picture","listen_gloss"]
 const E=preload("res://scripts/emoji_tex.gd")
+static var shown_zh={}
 static func active(h) -> bool:return h.data.get("choice") is Dictionary and not h.data.get("chanting",false)
 static func option(h,item:Dictionary,index:int,rect:Rect2,size_px:int=16) -> Button:
 	var q:Dictionary=h.data.choice
@@ -63,7 +64,11 @@ static func draw(h) -> void:
 	h.text_at("选择一个答案" if not q.answered else "辨认正确" if q.correct else "正确答案已标绿",648,442,13,T.GREEN if not q.answered or q.correct else T.RED)
 	if q.answered:
 		h.text_at(h.data.lastAnswer.word,48,483,29,T.TEXT,548,true)
-		h.wrapped(h.data.lastAnswer.meaning,Rect2(48,510,548,28),14,T.MUTED)
+		# 中文默认不出现：先让学生自己确认刚才听懂的是什么，想看再看。
+		if shown_zh.get(str(q.token),false):
+			h.wrapped(h.data.lastAnswer.meaning,Rect2(48,510,548,28),14,T.MUTED)
+		else:
+			h.button("看中文释义",Rect2(452,508,144,28),func():shown_zh[str(q.token)]=true;h.rebuild())
 		var answered_word=h.data.get("word",{})
 		var ai=h.data.get("ai",{})
 		var ai_same=str(ai.get("word",""))==str(h.data.lastAnswer.word)

@@ -414,7 +414,14 @@ func draw_battle(h) -> void:
 				h.battle_audio.enqueue_word({"id":q.token,"word":str(q.get("speak",""))})
 			label(h,"先听发音，再选图片" if q.mode=="listen_picture" else "先听发音，再选一条英文释义" if q.mode=="listen_gloss" else "先听发音，再选意思",Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),15,T.MUTED)
 		else:
-			label(h,(h.data.lastAnswer.word+" · "+str(h.data.lastAnswer.meaning).split(";")[0].split("；")[0]) if q.answered else q.prompt,Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),14 if q.answered else 19 if q.mode=="choose_word" else 27,T.TEXT)
+			var revealed=Q.shown_zh.get(str(q.token),false)
+			label(h,str(h.data.lastAnswer.word) if q.answered else q.prompt,Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),14 if q.answered else 19 if q.mode=="choose_word" else 27,T.TEXT)
+			if q.answered:
+				# 中文要自己点开：先确认听懂了，再对答案。
+				if revealed:
+					h.text_at(str(h.data.lastAnswer.meaning).split(";")[0].split("；")[0],r.question.position.x+12,r.question.position.y+58,11,T.MUTED,r.question.size.x-24,true)
+				else:
+					button(h,"看中文",Rect2(r.question.position.x+r.question.size.x-78,r.question.position.y+54,66,26),func():Q.shown_zh[str(q.token)]=true;h.rebuild(),false,false,"MobileShowZh")
 			if q.answered:
 				var answered=h.data.get("word")
 				if answered is Dictionary and not str(answered.get("example","")).is_empty():
