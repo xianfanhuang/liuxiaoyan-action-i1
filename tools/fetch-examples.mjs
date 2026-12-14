@@ -66,12 +66,12 @@ export function pickExample(word, results) {
     const exact = tokens.some(t => norm(t) === target);
     if (!exact && !tokens.some(t => norm(t).startsWith(target) && norm(t).length <= target.length + 3)) continue;
     if (GRIM_RE.test(text)) continue;
-    // Vocabulary load: a sentence should carry at most two unfamiliar words on
-    // top of the target, and at most one proper noun. This is the i+1 gate.
+    // Vocabulary load: exactly one unfamiliar word on top of the target, and at
+    // most one proper noun. This is the i+1 gate — one new thing, not two.
     const local = new Set([target]);
     const unknown = tokens.filter(t => /^[A-Za-z][A-Za-z'-]*$/.test(t) && !isKnown(t, local));
     const names = tokens.filter((t, i) => i > 0 && /^[A-Z][a-z]+$/.test(t));
-    if (unknown.length > 2 || names.length > 1) continue;
+    if (unknown.length > 1 || names.length > 1) continue;
     const zh = (sentence.translations ?? [])
       .flat()
       .filter(t => t.lang === 'cmn')

@@ -11,7 +11,7 @@ $GODOT_HEAD_INCLUDE
 <section id="stage"><canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="游戏画面"></canvas></section></main>
 <dialog id="aibox"><form method="dialog">
 <label>中转地址<input id="aiurl" placeholder="https://proxy.msai.eu.cc" autocomplete="off"></label>
-<label>鉴权密钥 · 只填后四位<input id="aikey" type="text" maxlength="4" autocomplete="off" placeholder="XXXX" spellcheck="false"></label>
+<label>鉴权密钥 · 完整粘贴<input id="aikey" type="password" autocomplete="off" placeholder="粘贴完整密钥" spellcheck="false"></label>
 <label>模型<input id="aimodel" placeholder="gemini-3.5-flash-lite" autocomplete="off"></label>
 <p id="aistate">答错的词可以点“AI 讲解”，用一句话讲清容易混的地方。</p>
 <menu><button value="cancel">关闭</button><button type="button" id="aitest">测试</button><button value="save" id="aisave">保存</button></menu>
@@ -35,29 +35,28 @@ function fail(err){$('#status').textContent=err.message||String(err);start.disab
 new ResizeObserver(resize).observe($('#stage'));resize();
 
 const AIF={url:'liuxiaoyan-action:ai-url',key:'liuxiaoyan-action:ai-key',model:'liuxiaoyan-action:ai-model'};
-// 测试期便利：地址与密钥前段预置，只需补最后四位。
-// 这是省输入，不是保密——静态站点任何人都能反解出前段。正式对外请改回完整密钥只存本机。
+// 地址与模型可以预填，密钥不预置：静态站点的任何内置片段都能被反解，
+// 所以密钥只存在本机浏览器，换设备要重新粘贴。
 const AI_URL_DEFAULT='https://proxy.msai.eu.cc',AI_MODEL_DEFAULT='gemini-3.5-flash-lite';
-const AI_PRE='NThmNDNjNWM4NWY2ZmNmZmRhZGNlYTNkNzhkZS15eG9ycC1pYXNt';
-const aiPrefix=()=>[...atob(AI_PRE)].reverse().join('');
 const aibox=$('#aibox'),aistate=$('#aistate');
 const readAI=()=>({url:localStorage.getItem(AIF.url)||'',key:localStorage.getItem(AIF.key)||'',model:localStorage.getItem(AIF.model)||''});
 function fillAI(){
   const c=readAI();
   $('#aiurl').value=c.url||AI_URL_DEFAULT;
   $('#aimodel').value=c.model||AI_MODEL_DEFAULT;
-  // 已存过完整密钥就只回显后四位，不把整串重新摆到屏幕上。
-  $('#aikey').value=c.key?c.key.slice(-4):'';
+  // 已存过就留空并提示后四位，不把整串重新摆到屏幕上。
+  $('#aikey').value='';
+  $('#aikey').placeholder=c.key?'已保存 · 末四位 '+c.key.slice(-4)+'（重新粘贴可覆盖）':'粘贴完整密钥';
 }
 const fullKey=()=>{
   const v=$('#aikey').value.trim();
-  if(v.length>4)return v;                       // 允许直接粘完整密钥
-  return v.length===4?aiPrefix()+v:'';          // 常态：前段预置 + 后四位
+  if(v)return v;                                // 本轮输入优先
+  return readAI().key||'';                      // 否则用本机已保存的
 };
-$('#aiopen').onclick=()=>{fillAI();aistate.textContent='地址与密钥前段已预置，补后四位即可；配置只存在本机浏览器。';aibox.showModal()};
+$('#aiopen').onclick=()=>{fillAI();aistate.textContent='地址与模型已预填；密钥请完整粘贴，只存在本机浏览器。';aibox.showModal()};
 $('#aisave').onclick=()=>{
   const key=fullKey();
-  if(!key){aistate.textContent='请填密钥后四位';return}
+  if(!key){aistate.textContent='请粘贴完整密钥';return}
   localStorage.setItem(AIF.url,$('#aiurl').value.trim()||AI_URL_DEFAULT);
   localStorage.setItem(AIF.key,key);
   localStorage.setItem(AIF.model,$('#aimodel').value.trim()||AI_MODEL_DEFAULT);
