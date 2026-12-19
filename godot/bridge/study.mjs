@@ -396,6 +396,8 @@ export class StudyPlanner {
     const gateLimit={cold:1,beginner:1,intermediate:2,advanced:3}[p.level]??1;
     return {factor:Math.round(factor*100)/100,batch,newShare:Math.round(newShare*100)/100,reviewBias,level:p.level,gateLimit,reasons};
   }
+  // 出题侧 i+1 闸门阈值：随画像水平档，供 createChoice 注入。
+  gateLimitFor(book, profile){return this.paceAdjustment(book,profile).gateLimit;}
   summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);const pace=this.paceAdjustment(book,profile);const g=corpusGate(allBookWords(book),pace.gateLimit);const corpus={total:g.total,within:g.within,unknown:g.unknown,unknownDist:g.unknownDist,limit:g.limit};return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),focusPillars:this.focusPillars(book),reverify:this.reverifyStats(),profile:this.profileSummary(book,profile),stages:this.stageBreakdown(book,profile),pace,corpus,scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
   wordStatus(w,profile,now=this.now()){
     const card=this.data.cards[w.id],e=this.data.evidence[w.id],due=card?.due??profile.words[w.id]?.due??0;

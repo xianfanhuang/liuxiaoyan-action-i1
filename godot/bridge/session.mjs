@@ -53,7 +53,7 @@ export class Session {
   choice(){
     if(!this.choiceMode||this.chanting||!this.word)return null;
     const token=this.id+':'+this.index;
-    if(this.choiceQuestion?.token!==token)this.choiceQuestion=createChoice(this.word,this.stage.pack,this.stage.answerMode,token);
+    if(this.choiceQuestion?.token!==token)this.choiceQuestion=createChoice(this.word,this.stage.pack,this.stage.answerMode,token,undefined,this.study.gateLimitFor(this.bookSettings.selected,this.profile));
     return this.choiceQuestion;
   }
   start(id) {

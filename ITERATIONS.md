@@ -291,6 +291,19 @@ flow 节点框架词是类别名（doing / done），句子里是分词形态（
 
 验证：本机无 godot 二进制，未跑 `--check-only`，需导出模板环境目检排版与溢出；`cd web && npm run build` 通过。已知边界：移动端 `mobile_ui.gd` 与 legacy web TS 界面尚未接这些字段；概览为静态文本，五桩柱、听力拆分、阶梯分布图未画；pace 建议仅展示，未反控出题。
 
+## v22 · 出题侧 i+1 闸门阈值接水平档（2026-12-20）
+
+**目标**：关闭一期遗留——`choice-questions.mjs` 闸门硬编码 limit=1，随画像水平放宽。
+
+实现：
+- `choice-questions.mjs` 模块级 `gateLimit`，`createChoice` 第六参注入；冷启动 / 入门=1，基础=2，进阶=3，构造同步执行不串档。
+- `study.mjs` 新增 `gateLimitFor(book,profile)`，复用 `paceAdjustment` 的阈值。
+- `session.mjs` 构造选择题时传入当前水平闸门阈值。
+
+改动文件：`godot/bridge/choice-questions.mjs`、`godot/bridge/study.mjs`、`godot/bridge/session.mjs`、`docs/learning.js`。
+
+验证：探针回归各题型覆盖与基线一致（cloze 27 / order 40 / classify 42 / restore 5 / skeleton 5）；放宽到 3 种子句无新增回落；`cd web && npm run build` 通过。已知边界：阈值仅作用于句料闸门，生词差判定仍基于已知基础表；移动端 / legacy web 界面未接画像字段。
+
 ## 待做（闭环顺序）
 
 - 环-11 待补：句料语义过滤与评审、评审句接入跨新句复验、未覆盖节点补召回；环-10 待补：复合句句型拆分、句型归类错因回桩、题型交叉出题；环-9 待补：多成分还原、还原错因细类、跨句指称还原；环-7 待补：常用词表按真实语料频率扩充；环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类

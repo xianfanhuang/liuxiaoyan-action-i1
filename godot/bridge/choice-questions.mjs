@@ -90,7 +90,10 @@ function blankExample(ex,hit){
   const parts=ex.split(/\s+/);
   return parts.slice(0,hit.i).concat(['___']).concat(parts.slice(hit.i+hit.len)).join(' ');
 }
-const inGate=own=>sentenceWithinGate(own.example,[own.word,own.blank],1).within;
+// i+1 闸门阈值随水平档：冷启动 / 入门保守为 1，基础放宽到 2，进阶到 3；
+// createChoice 每次构造题目前注入，构造过程同步执行，不存在并发串档。
+let gateLimit=1;
+const inGate=own=>sentenceWithinGate(own.example,[own.word,own.blank],gateLimit).within;
 function worldviewCloze(word,book,token,rng){
   const pool=allBookWords(book);
   const own=pool.find(w=>w.id===word.id)??word;
@@ -218,7 +221,8 @@ function skeletonChoice(word,book,token,rng){
   return {token,mode:'worldview_skeleton',prompt:own.example,speak:own.word,phonetic:'',options:choices,answered:false,selected:null,correctId:choices.find(o=>o.correct).id};
 }
 
-export function createChoice(word,book,mode,token,rng=Math.random){
+export function createChoice(word,book,mode,token,rng=Math.random,limit=1){
+  gateLimit=Math.max(1,Math.floor(Number(limit)||1));
   if(!isChoice(mode))throw Error('请选择有效的选择题型。');
   if(mode==='worldview_skeleton'){
     const built=skeletonChoice(word,book,token,rng);
