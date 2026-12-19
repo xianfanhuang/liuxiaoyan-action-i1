@@ -198,9 +198,21 @@ flow 节点框架词是类别名（doing / done），句子里是分词形态（
 
 验证：世界观 43 节点 42 条过闸、1 条双从句回落；cloze 27 / order 40 / fix 27 出题与环-6 一致、0 失败；`summary().corpus` 计数正确；`cd web && npm run build` 通过。已知边界：常用词表为内置种子层，未按真实语料频率排序；新句料抽取与跨新句复验待语料层；轻形变（不规则复数 / 过去式）只做了有限后缀归并。
 
+## v14 · 闭环环-8 框架归类题型（2026-12-20）
+
+**目标**：覆盖骨架 / 关系 / 作用力等目前仅回落图像配对的节点，新增桩级归类练习。
+
+实现：
+- 新题型 `worldview_classify`：给例句，选项为五桩标签，正确项对应该词所属模块；模块干扰不足四类回落图像配对；例句过 i+1 闸门。
+- 注册进 `ANSWER_MODES` / `isChoice` / `plan-start` 白名单；`choice_ui`、`mobile_ui`、`action_flow` 补模式标题、短标签与字号；`study_center` 按钮遍历 `MODES` 自动带出。
+
+改动文件：`godot/bridge/choice-questions.mjs`、`godot/bridge/plan-start.mjs`、`godot/scripts/choice_ui.gd`、`godot/scripts/mobile_ui.gd`、`godot/scripts/action_flow.gd`、`docs/loop-engineering.md`、`docs/worldview.md`、`ITERATIONS.md`。
+
+验证：42 节点出归类题、0 失败、四选项结构正确，五桩均覆盖（space 20 / flow 7 / skeleton 5 / explicit 5 / force 5）；既有题型无回归（map 43 / flow 8 / cloze 27 / order 40 / fix 27）；`cd web && npm run build` 通过。已知边界：当前为桩级辨认，句型细类（SV/SVO/SVOO/SVOC/SVP）归类待标注；桌面端模式按钮排距随数量增加可能溢出，待导出模板环境目检；Godot 脚本未本地 `--check-only`。
+
 ## 待做（闭环顺序）
 
-- 环-7 待补：常用词表按真实语料频率扩充、按 i+1 生词差分级抽取新句料；环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：跨新句复现、成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类
+- 环-8 待补：句型细类归类、关系还原题型、归类错因回桩归因；环-7 待补：常用词表按真实语料频率扩充、按 i+1 生词差分级抽取新句料；环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：跨新句复现、成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类
 - 环-2 待补：骨架/关系/作用力节点挖槽（归类、还原题承接）
 - 例句覆盖继续向后推进（四级 350→1000、六级、考研），学术类词句会更长，需要单独放宽词数上限
 - 听句挖空（句级音频，现有 `speech/` 只有单词级）

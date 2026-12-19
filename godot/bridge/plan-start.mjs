@@ -2,7 +2,7 @@
 // Session commands, learning rules and storage format stay unchanged.
 export function startSavedPlan(session, {id, batch, goal, answerMode}) {
   if (session.state && !session.state.outcome) throw Error('请先继续当前行动。');
-  if (!['spelling', 'choose_meaning', 'choose_word', 'listen_meaning', 'listen_picture', 'listen_gloss', 'worldview_map', 'worldview_flow', 'worldview_cloze', 'worldview_order', 'worldview_fix'].includes(answerMode)) throw Error('请选择答题方式。');
+  if (!['spelling', 'choose_meaning', 'choose_word', 'listen_meaning', 'listen_picture', 'listen_gloss', 'worldview_map', 'worldview_flow', 'worldview_classify', 'worldview_cloze', 'worldview_order', 'worldview_fix'].includes(answerMode)) throw Error('请选择答题方式。');
   session.command('book_plan_save', {id, batch, goal});
   session.command('study_settings', {answerMode});
   const plan = session.study.dailySelection(session.bookSettings.selected, session.profile);

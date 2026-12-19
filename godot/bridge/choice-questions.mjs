@@ -3,9 +3,9 @@ import {sentenceWithinGate} from './known-base.mjs';
 import pictograms from '../data/pictograms.json';
 import glosses from '../data/glosses.json';
 
-export const ANSWER_MODES=Object.freeze({spelling:'拼写单词',choose_meaning:'看单词选意思',choose_word:'看意思选单词',listen_meaning:'听发音选意思',listen_picture:'听发音选图片',listen_gloss:'听发音选英文释义',worldview_map:'看框架选画面',worldview_flow:'看句子判流向',worldview_cloze:'看句子填空',worldview_order:'排词成句',worldview_fix:'改错成句'});
+export const ANSWER_MODES=Object.freeze({spelling:'拼写单词',choose_meaning:'看单词选意思',choose_word:'看意思选单词',listen_meaning:'听发音选意思',listen_picture:'听发音选图片',listen_gloss:'听发音选英文释义',worldview_map:'看框架选画面',worldview_flow:'看句子判流向',worldview_classify:'例句归框架',worldview_cloze:'看句子填空',worldview_order:'排词成句',worldview_fix:'改错成句'});
 // Listening is a meaning-side question: the prompt is the audio, the options are meanings.
-export const isChoice=mode=>mode==='choose_meaning'||mode==='choose_word'||mode==='listen_meaning'||mode==='listen_picture'||mode==='listen_gloss'||mode==='worldview_map'||mode==='worldview_flow'||mode==='worldview_cloze'||mode==='worldview_order'||mode==='worldview_fix';
+export const isChoice=mode=>mode==='choose_meaning'||mode==='choose_word'||mode==='listen_meaning'||mode==='listen_picture'||mode==='listen_gloss'||mode==='worldview_map'||mode==='worldview_flow'||mode==='worldview_classify'||mode==='worldview_cloze'||mode==='worldview_order'||mode==='worldview_fix';
 const meaningSide=mode=>mode==='choose_meaning'||mode==='listen_meaning';
 const normal=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const meanings=w=>new Set(normal(w.meaning).replace(/\b(?:n|v|vt|vi|adj|adv|a|prep|pron|conj|int)\./g,'').split(/[;；,，、\/\n]/).map(x=>x.trim()).filter(x=>x.length>=2));
@@ -173,8 +173,27 @@ function worldviewChoice(word,book,mode,token,rng){  const flowOnly=mode==='worl
   return {token,mode,prompt:flowOnly?own.example:own.word,speak:flowOnly?'':own.word,phonetic:'',options:choices,answered:false,selected:null,correctId:choices.find(o=>o.correct).id};
 }
 
+const PILLAR_LABEL={space:'空间图式',flow:'能量流向',skeleton:'句型骨架',explicit:'关系显性化',force:'动词作用力'};
+// 框架归类：给例句，归入五桩之一；覆盖骨架 / 关系 / 作用力等目前仅回落图像配对的节点。
+function classifyChoice(word,book,token,rng){
+  const pool=allBookWords(book);
+  const own=pool.find(w=>w.id===word.id)??word;
+  if(!own.example||!own.translation||!own.module||!inGate(own))return null;
+  const modules=[...new Set(pool.map(w=>w.module).filter(Boolean))];
+  const distract=shuffle(modules.filter(m=>m!==own.module),rng).slice(0,3);
+  if(distract.length<3)return null;
+  const rows=[own.module,...distract];
+  const choices=shuffle(rows,rng).map((m,i)=>({id:token+':'+i,label:PILLAR_LABEL[m]||m,correct:m===own.module}));
+  return {token,mode:'worldview_classify',prompt:own.example,speak:own.word,phonetic:'',options:choices,answered:false,selected:null,correctId:choices.find(o=>o.correct).id};
+}
+
 export function createChoice(word,book,mode,token,rng=Math.random){
   if(!isChoice(mode))throw Error('请选择有效的选择题型。');
+  if(mode==='worldview_classify'){
+    const built=classifyChoice(word,book,token,rng);
+    if(built)return built;
+    mode='worldview_map';
+  }
   if(mode==='worldview_fix'){
     const built=fixChoice(word,book,token,rng);
     if(built)return built;
