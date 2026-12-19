@@ -279,6 +279,18 @@ flow 节点框架词是类别名（doing / done），句子里是分词形态（
 
 验证：探针回归冷启动（factor 0.8、gateLimit 1）与薄弱积压（reviewBias 0.3、newShare 0.7）；`cd web && npm run build` 通过。已知边界：出题侧 `choice-questions.mjs` 闸门仍固定 limit=1，level 阈值尚未接进实时出题；pace 为建议值，未改用户设置；画像与 pace 字段未接 UI。
 
+## v21 · 二期第一批：画像与反馈字段 UI 直出（Godot 桌面端）（2026-12-20）
+
+**目标**：把后端 summary 的画像、阶梯、听力、补回、薄弱桩接到现有界面静态展示。
+
+实现：
+- `study_center.gd` 新增概览条：水平档、四档阶梯计数、四子维度分、薄弱桩、听力辨识率 / 补回 / 未决、pace 建议依据；数据取自 `study.profile / stages / listen / reverify / pillar / pace`。
+- `memory_center.gd` 词条 tooltip 与详情标题补 `stageLabel`（掌握阶梯）。
+
+改动文件：`godot/scripts/study_center.gd`、`godot/scripts/memory_center.gd`。
+
+验证：本机无 godot 二进制，未跑 `--check-only`，需导出模板环境目检排版与溢出；`cd web && npm run build` 通过。已知边界：移动端 `mobile_ui.gd` 与 legacy web TS 界面尚未接这些字段；概览为静态文本，五桩柱、听力拆分、阶梯分布图未画；pace 建议仅展示，未反控出题。
+
 ## 待做（闭环顺序）
 
 - 环-11 待补：句料语义过滤与评审、评审句接入跨新句复验、未覆盖节点补召回；环-10 待补：复合句句型拆分、句型归类错因回桩、题型交叉出题；环-9 待补：多成分还原、还原错因细类、跨句指称还原；环-7 待补：常用词表按真实语料频率扩充；环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类

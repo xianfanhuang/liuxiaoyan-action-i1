@@ -86,6 +86,24 @@ static func draw(h) -> void:
 			h.text_at(book.name,48,168,21,T.GREEN)
 			h.text_at("%d 词 · 已学 %d · 到期 %d" % [book.count,book.seen,book.get("due",0)],265,167,13,T.MUTED,324)
 	h.panel(Rect2(32,264,804,342),T.SURFACE)
+	# 画像与掌握概览：水平档、四档阶梯、四子维度、听力与补回；后端 summary 已备，此处静态展示。
+	var prof:Dictionary=study.get("profile",{})
+	var stg:Dictionary=study.get("stages",{})
+	var lis:Dictionary=study.get("listen",{})
+	var rev:Dictionary=study.get("reverify",{})
+	var pace:Dictionary=study.get("pace",{})
+	var dims:Dictionary=prof.get("dims",{})
+	h.panel(Rect2(32,196,804,58),T.SURFACE)
+	var counts:Dictionary=stg.get("counts",{})
+	h.text_at("水平 · "+str(prof.get("levelLabel","")),48,211,15,T.GREEN)
+	h.text_at("陌生 %d · 辨认 %d · 回忆 %d · 产出 %d" % [counts.get("novice",0),counts.get("recognize",0),counts.get("recall",0),counts.get("produce",0)],220,211,13,T.TEXT)
+	var weakPillars=[]
+	for p in study.get("pillar",[]):
+		if int(p.get("weak",0))>0 or int(p.get("err",0))>0: weakPillars.append(p.get("label",""))
+	h.text_at("薄弱桩："+("、".join(weakPillars) if not weakPillars.is_empty() else "无"),560,211,12,T.MUTED,260)
+	h.text_at("词汇 %d · 听力 %d · 回忆 %d · 结构 %d" % [dims.get("breadth",{}).get("score",0),dims.get("listen",{}).get("score",0),dims.get("recall",{}).get("score",0),dims.get("structure",{}).get("score",0)],48,234,12,T.MUTED)
+	h.text_at("听力辨识 %d%% · 补回 %d · 未决 %d" % [lis.get("accuracy",0),rev.get("reverified",0),rev.get("unresolved",0)],300,234,12,T.MUTED)
+	if not pace.get("reasons",[]).is_empty(): h.text_at("建议："+"；".join(pace.get("reasons",[])),520,234,11,T.DIM,300)
 	h.panel(Rect2(864,134,384,472),T.SURFACE)
 	h.draw_rect(Rect2(864,134,384,3),T.GREEN)
 	if daily(h):

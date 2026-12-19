@@ -11,7 +11,7 @@ static func build(h) -> void:
 		var b=h.button(item.word+"  /  "+item.reviewIn,Rect2(888,188+i*53,336,44),func(): h.bridge.request("memory_select",{"id":item.id}),selected)
 		b.add_theme_font_size_override("font_size",15)
 		b.clip_text=true
-		b.tooltip_text=item.status+" · "+item.meaning
+		b.tooltip_text=item.status+" · "+str(item.get("stageLabel",""))+" · "+item.meaning
 	h.button("‹ 上页",Rect2(888,516,86,26),func(): h.bridge.request("memory_page",{"page":int(m.page)-1}),false,m.get("page",0)==0).add_theme_font_size_override("font_size",13)
 	h.button("下页 ›",Rect2(1138,516,86,26),func(): h.bridge.request("memory_page",{"page":int(m.page)+1}),false,m.get("page",0)>=m.get("pages",1)-1).add_theme_font_size_override("font_size",13)
 	h.button("复习本书到期词  ›" if m.get("due",0)>0 else "当前没有到期词",Rect2(888,556,336,38),func(): h.bridge.request("review_start"),true,m.get("due",0)==0).add_theme_font_size_override("font_size",18)
@@ -28,7 +28,7 @@ static func draw(h) -> void:
 	if detail is Dictionary:
 		h.text_at(detail.word,64,184,36,T.TEXT,480,true)
 		h.text_at("/"+detail.phonetic+"/" if not detail.phonetic.is_empty() else detail.status,64,211,14,T.MUTED)
-		h.text_at(detail.status,660,171,16,T.GREEN)
+		h.text_at(detail.status+" · "+str(detail.get("stageLabel","")),660,171,16,T.GREEN)
 		h.text_at("下次 "+detail.get("dueAt",detail.reviewIn),612,206,14,T.GREEN)
 		h.text_at(detail.meaning.replace("\n"," / "),64,236,14,T.MUTED,736)
 		if not detail.curve.is_empty():
