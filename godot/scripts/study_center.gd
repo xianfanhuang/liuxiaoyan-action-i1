@@ -24,7 +24,7 @@ static func build(h) -> void:
 	# 五种训练方式：最后一种是「听音选图」，题面只有声音，选项只有图。
 	for i in h.ChoiceUI.MODES.size():
 		var mode=h.ChoiceUI.MODES[i]
-		var mode_label=["拼写单词","看词选义","看义选词","听音选义","听音选图"][i]
+		var mode_label=h.ChoiceUI.NAMES[i]
 		option(h,mode_label,Rect2(460+i*116,206,108,42),func():h.bridge.request("study_settings",{"answerMode":mode}),s.get("answerMode","spelling")==mode,false,13 if mode_label.length()>4 else 15).name="AnswerMode_"+mode
 	if not daily(h):
 		for i in SOURCES.size():

@@ -254,7 +254,7 @@ export class Session {
       if (!this.chanting) {
         this.attempts.push({id:this.word.id, correct:success, hinted:!!choiceAnswer||assisted||this.wrong});
         const meta=this.answerMeta??{};this.answerMeta=null;
-        this.lastAnswer=this.study.record(this.word,success,assisted||this.wrong,{attempt:`${this.id}:${this.index}`,recall:!choiceAnswer&&(this.recalling||this.stage.lesson==='listening'),corrected:this.wrong,answerMode:choiceAnswer?this.stage.answerMode:'spelling',latency:Number.isFinite(meta.latency)?meta.latency:undefined,errorKind:meta.errorKind});
+        this.lastAnswer=this.study.record(this.word,success,assisted||this.wrong,{attempt:`${this.id}:${this.index}`,module:this.word?.module,recall:!choiceAnswer&&(this.recalling||this.stage.lesson==='listening'),corrected:this.wrong,answerMode:choiceAnswer?this.stage.answerMode:'spelling',latency:Number.isFinite(meta.latency)?meta.latency:undefined,errorKind:meta.errorKind});
         if(this.stage.bookMode){
           const credited=(choiceAnswer?awardRecognition:awardRecall)(this.profile,this.word,this.lastAnswer,this.study.now(),this.state.avatar);
           this.lastAnswer.reward=credited.reward;

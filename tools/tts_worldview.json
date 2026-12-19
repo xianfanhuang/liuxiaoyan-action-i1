@@ -1,0 +1,260 @@
+[
+ {
+  "id": "wv_at",
+  "kind": "worldview",
+  "text": "at",
+  "note": "点：一个精确位置或时刻，不画出范围"
+ },
+ {
+  "id": "wv_on",
+  "kind": "worldview",
+  "text": "on",
+  "note": "接触面：附着在一个平面上"
+ },
+ {
+  "id": "wv_in",
+  "kind": "worldview",
+  "text": "in",
+  "note": "包容空间：被围在里面"
+ },
+ {
+  "id": "wv_under",
+  "kind": "worldview",
+  "text": "under",
+  "note": "在下：某物正下方"
+ },
+ {
+  "id": "wv_over",
+  "kind": "worldview",
+  "text": "over",
+  "note": "上方越过或盖住：高于并跨过，或覆盖"
+ },
+ {
+  "id": "wv_above",
+  "kind": "worldview",
+  "text": "above",
+  "note": "高于：位置高于，不接触、不跨过"
+ },
+ {
+  "id": "wv_below",
+  "kind": "worldview",
+  "text": "below",
+  "note": "低于：位置低于"
+ },
+ {
+  "id": "wv_through",
+  "kind": "worldview",
+  "text": "through",
+  "note": "穿过内部：从空间一头进到另一头"
+ },
+ {
+  "id": "wv_across",
+  "kind": "worldview",
+  "text": "across",
+  "note": "横穿表面：从平面一边到另一边"
+ },
+ {
+  "id": "wv_along",
+  "kind": "worldview",
+  "text": "along",
+  "note": "沿着：顺着一条线走"
+ },
+ {
+  "id": "wv_between",
+  "kind": "worldview",
+  "text": "between",
+  "note": "两者之间：夹在两个对象中间"
+ },
+ {
+  "id": "wv_among",
+  "kind": "worldview",
+  "text": "among",
+  "note": "多者之间：处在一群之中"
+ },
+ {
+  "id": "wv_into",
+  "kind": "worldview",
+  "text": "into",
+  "note": "进入内部：由外往里移动"
+ },
+ {
+  "id": "wv_onto",
+  "kind": "worldview",
+  "text": "onto",
+  "note": "到面上：移到一个表面之上"
+ },
+ {
+  "id": "wv_out_of",
+  "kind": "worldview",
+  "text": "out of",
+  "note": "从内部出来：由里往外移动"
+ },
+ {
+  "id": "wv_off",
+  "kind": "worldview",
+  "text": "off",
+  "note": "离开表面：从附着面上脱落"
+ },
+ {
+  "id": "wv_beside",
+  "kind": "worldview",
+  "text": "beside",
+  "note": "在旁边：紧挨一物的一侧"
+ },
+ {
+  "id": "wv_behind",
+  "kind": "worldview",
+  "text": "behind",
+  "note": "在身后：处在某物的背面一侧"
+ },
+ {
+  "id": "wv_in_front_of",
+  "kind": "worldview",
+  "text": "in front of",
+  "note": "在前方：处在某物的正面一侧"
+ },
+ {
+  "id": "wv_near",
+  "kind": "worldview",
+  "text": "near",
+  "note": "附近：距离不远，不接触"
+ },
+ {
+  "id": "wv_doing",
+  "kind": "worldview",
+  "text": "doing",
+  "note": "主动进行：能量向外，主语发出动作"
+ },
+ {
+  "id": "wv_done",
+  "kind": "worldview",
+  "text": "done",
+  "note": "被动完成：能量向内，主语承受动作"
+ },
+ {
+  "id": "wv_participle_as_modifier",
+  "kind": "worldview",
+  "text": "participle as modifier",
+  "note": "定语流向：先看修饰词落向谁，再定主动被动"
+ },
+ {
+  "id": "wv_participle_as_adverbial",
+  "kind": "worldview",
+  "text": "participle as adverbial",
+  "note": "状语流向：句首分词的发出者必须是主句主语"
+ },
+ {
+  "id": "wv_be_done",
+  "kind": "worldview",
+  "text": "be + done",
+  "note": "被动承接：be + done，能量落到主语上"
+ },
+ {
+  "id": "wv_causative_perception",
+  "kind": "worldview",
+  "text": "causative / perception",
+  "note": "使役与感官：看/让对象处在发出还是被处理的状态"
+ },
+ {
+  "id": "wv_be_doing",
+  "kind": "worldview",
+  "text": "be + doing",
+  "note": "进行中：能量正在持续，尚未完成"
+ },
+ {
+  "id": "wv_get_done",
+  "kind": "worldview",
+  "text": "get + done",
+  "note": "变得被…：一个变化落到主语身上"
+ },
+ {
+  "id": "wv_sv",
+  "kind": "worldview",
+  "text": "SV",
+  "note": "自足：动词自己站住，不需要落点"
+ },
+ {
+  "id": "wv_svo",
+  "kind": "worldview",
+  "text": "SVO",
+  "note": "作用一物：动作落到一个对象上"
+ },
+ {
+  "id": "wv_svoo",
+  "kind": "worldview",
+  "text": "SVOO",
+  "note": "传递两方：一人收到一物，动作传给两个对象"
+ },
+ {
+  "id": "wv_svoc",
+  "kind": "worldview",
+  "text": "SVOC",
+  "note": "宾补附加：给对象再附上一个状态"
+ },
+ {
+  "id": "wv_svp",
+  "kind": "worldview",
+  "text": "SVP",
+  "note": "连接属性：系动词把主语和属性连起来"
+ },
+ {
+  "id": "wv_subject_first",
+  "kind": "worldview",
+  "text": "subject first",
+  "note": "主体先立：句子先锁定谁在做，再谈动作"
+ },
+ {
+  "id": "wv_article",
+  "kind": "worldview",
+  "text": "article",
+  "note": "冠词显指：名词的类别与特指要用冠词标出"
+ },
+ {
+  "id": "wv_preposition_link",
+  "kind": "worldview",
+  "text": "preposition link",
+  "note": "介词连接：事物之间的关系靠介词画出来，不靠意会"
+ },
+ {
+  "id": "wv_tense_mark",
+  "kind": "worldview",
+  "text": "tense mark",
+  "note": "时态标记：时间关系用动词形态标出"
+ },
+ {
+  "id": "wv_clear_reference",
+  "kind": "worldview",
+  "text": "clear reference",
+  "note": "代词指称：指代对象必须清楚，不悬空"
+ },
+ {
+  "id": "wv_transitive",
+  "kind": "worldview",
+  "text": "transitive",
+  "note": "及物：作用力需要落点，后面必须接对象"
+ },
+ {
+  "id": "wv_intransitive",
+  "kind": "worldview",
+  "text": "intransitive",
+  "note": "不及物：作用力不外落，后面不接对象"
+ },
+ {
+  "id": "wv_ditransitive",
+  "kind": "worldview",
+  "text": "ditransitive",
+  "note": "双宾动词：作用力传给两方，一人一物"
+ },
+ {
+  "id": "wv_complex_object",
+  "kind": "worldview",
+  "text": "complex-object",
+  "note": "宾补动词：作用力改变对象的状态"
+ },
+ {
+  "id": "wv_abstract_force",
+  "kind": "worldview",
+  "text": "abstract force",
+  "note": "抽象作用力：抽象动词也有方向和落点，不是空转"
+ }
+]

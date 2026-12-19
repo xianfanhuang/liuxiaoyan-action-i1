@@ -1,0 +1,692 @@
+[
+ {
+  "id": "ph_get_up",
+  "word": "get up",
+  "meaning": "起床；站起身",
+  "gloss": "to rise from bed; stand up",
+  "example": "She usually gets up at six.",
+  "translation": "她通常六点起床。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_get_on",
+  "word": "get on",
+  "meaning": "上（车、船）；进展",
+  "gloss": "to board a bus/train; make progress",
+  "example": "He got on the bus without a ticket.",
+  "translation": "他没买票就上了公交。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_get_off",
+  "word": "get off",
+  "meaning": "下（车、船）；离开",
+  "gloss": "to leave a vehicle",
+  "example": "She got off at the next stop.",
+  "translation": "她在下一站下车。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_get_over",
+  "word": "get over",
+  "meaning": "从…恢复；克服",
+  "gloss": "to recover from; overcome",
+  "example": "It took her weeks to get over the flu.",
+  "translation": "她花了几周才从流感中恢复过来。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_get_along_with",
+  "word": "get along with",
+  "meaning": "与…相处融洽",
+  "gloss": "to have a good relationship with",
+  "example": "I get along well with my coworkers.",
+  "translation": "我和同事相处得很好。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_get_back",
+  "word": "get back",
+  "meaning": "回来；归还",
+  "gloss": "to return; give back",
+  "example": "When did you get back home?",
+  "translation": "你什么时候回的家？",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_get_through",
+  "word": "get through",
+  "meaning": "完成；通过；接通电话",
+  "gloss": "to finish; reach by phone",
+  "example": "I finally got through the report.",
+  "translation": "我终于写完了报告。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_give_up",
+  "word": "give up",
+  "meaning": "放弃；认输",
+  "gloss": "to stop trying; quit",
+  "example": "Don't give up halfway.",
+  "translation": "别半途而废。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_give_away",
+  "word": "give away",
+  "meaning": "赠送；泄露（秘密）",
+  "gloss": "to give for free; reveal",
+  "example": "He gave away his old books.",
+  "translation": "他把旧书送人了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_give_out",
+  "word": "give out",
+  "meaning": "分发；耗尽",
+  "gloss": "to distribute; run out",
+  "example": "The teacher gave out the papers.",
+  "translation": "老师分发了试卷。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_give_in",
+  "word": "give in",
+  "meaning": "屈服；让步",
+  "gloss": "to yield; stop resisting",
+  "example": "He refused to give in to pressure.",
+  "translation": "他拒绝向压力屈服。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_look_after",
+  "word": "look after",
+  "meaning": "照顾；照看",
+  "gloss": "to take care of",
+  "example": "She looks after her little brother.",
+  "translation": "她照顾弟弟。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_look_for",
+  "word": "look for",
+  "meaning": "寻找",
+  "gloss": "to search for",
+  "example": "I'm looking for my keys.",
+  "translation": "我在找钥匙。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_look_forward_to",
+  "word": "look forward to",
+  "meaning": "期待；盼望",
+  "gloss": "to anticipate eagerly",
+  "example": "We look forward to the holiday.",
+  "translation": "我们期待着假期。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_look_up",
+  "word": "look up",
+  "meaning": "查阅；（情况）好转",
+  "gloss": "to search in a reference; improve",
+  "example": "Look up the word in the dictionary.",
+  "translation": "去词典里查这个词。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_look_out",
+  "word": "look out",
+  "meaning": "小心；留神",
+  "gloss": "to be careful; watch out",
+  "example": "Look out! A car is coming.",
+  "translation": "小心！有车过来了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_look_into",
+  "word": "look into",
+  "meaning": "调查；研究",
+  "gloss": "to investigate",
+  "example": "They are looking into the accident.",
+  "translation": "他们正在调查这起事故。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_take_off",
+  "word": "take off",
+  "meaning": "（飞机）起飞；脱下",
+  "gloss": "to leave the ground; remove clothing",
+  "example": "The plane took off on time.",
+  "translation": "飞机准点起飞。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_take_on",
+  "word": "take on",
+  "meaning": "承担（工作）；聘用",
+  "gloss": "to accept work; hire",
+  "example": "She took on extra responsibilities.",
+  "translation": "她承担了额外的职责。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_take_over",
+  "word": "take over",
+  "meaning": "接管；接任",
+  "gloss": "to take control of",
+  "example": "He took over the company from his father.",
+  "translation": "他从父亲手里接管了公司。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_take_after",
+  "word": "take after",
+  "meaning": "（长相）像长辈",
+  "gloss": "to resemble a relative",
+  "example": "She takes after her mother.",
+  "translation": "她长得像她母亲。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_take_up",
+  "word": "take up",
+  "meaning": "开始从事（爱好）；占据",
+  "gloss": "to start a hobby; occupy space",
+  "example": "He took up running last year.",
+  "translation": "他去年开始跑步。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_put_on",
+  "word": "put on",
+  "meaning": "穿上；上演",
+  "gloss": "to dress in; stage",
+  "example": "Put on your coat.",
+  "translation": "穿上外套。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_put_off",
+  "word": "put off",
+  "meaning": "推迟；拖延",
+  "gloss": "to postpone",
+  "example": "They put off the meeting till Friday.",
+  "translation": "他们把会议推迟到了周五。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_put_away",
+  "word": "put away",
+  "meaning": "收好；存起",
+  "gloss": "to store neatly",
+  "example": "Put away your toys.",
+  "translation": "把玩具收好。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_put_out",
+  "word": "put out",
+  "meaning": "扑灭；熄灭",
+  "gloss": "to extinguish",
+  "example": "Firefighters put out the fire.",
+  "translation": "消防员扑灭了火。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_turn_on",
+  "word": "turn on",
+  "meaning": "打开（电器）",
+  "gloss": "to switch on",
+  "example": "Turn on the light, please.",
+  "translation": "请开灯。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_turn_off",
+  "word": "turn off",
+  "meaning": "关掉（电器）",
+  "gloss": "to switch off",
+  "example": "Turn off the TV before bed.",
+  "translation": "睡前关掉电视。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_turn_up",
+  "word": "turn up",
+  "meaning": "调大（音量）；出现",
+  "gloss": "to increase volume; arrive",
+  "example": "Turn up the music.",
+  "translation": "把音乐调大些。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_turn_down",
+  "word": "turn down",
+  "meaning": "调小；拒绝（提议）",
+  "gloss": "to lower; refuse",
+  "example": "She turned down the job offer.",
+  "translation": "她拒绝了那份工作。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_turn_out",
+  "word": "turn out",
+  "meaning": "结果是；证明是",
+  "gloss": "to prove to be",
+  "example": "The party turned out great.",
+  "translation": "聚会结果很棒。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_find_out",
+  "word": "find out",
+  "meaning": "查明；发现",
+  "gloss": "to discover",
+  "example": "Find out when the train leaves.",
+  "translation": "查一下火车几点发车。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_work_out",
+  "word": "work out",
+  "meaning": "锻炼；解决；算出",
+  "gloss": "to exercise; solve",
+  "example": "I work out three times a week.",
+  "translation": "我每周锻炼三次。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_break_down",
+  "word": "break down",
+  "meaning": "出故障；（身体）垮掉",
+  "gloss": "to stop working; collapse",
+  "example": "My car broke down on the way.",
+  "translation": "我的车在路上抛锚了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_break_up",
+  "word": "break up",
+  "meaning": "分手；解散",
+  "gloss": "to end a relationship; separate",
+  "example": "They broke up last month.",
+  "translation": "他们上个月分手了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_break_out",
+  "word": "break out",
+  "meaning": "（战争、火灾）突然爆发",
+  "gloss": "to start suddenly",
+  "example": "A fire broke out at night.",
+  "translation": "夜里发生了火灾。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_set_up",
+  "word": "set up",
+  "meaning": "建立；搭建",
+  "gloss": "to establish; assemble",
+  "example": "They set up a small shop.",
+  "translation": "他们开了一家小店。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_set_off",
+  "word": "set off",
+  "meaning": "出发；动身",
+  "gloss": "to depart; begin a journey",
+  "example": "We set off at dawn.",
+  "translation": "我们天一亮就出发了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_pick_up",
+  "word": "pick up",
+  "meaning": "捡起；接人；（偶然）学会",
+  "gloss": "to lift; collect; learn informally",
+  "example": "I'll pick you up at seven.",
+  "translation": "我七点来接你。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_pick_out",
+  "word": "pick out",
+  "meaning": "挑选；认出",
+  "gloss": "to choose; identify",
+  "example": "She picked out a blue dress.",
+  "translation": "她挑了一条蓝裙子。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_come_up_with",
+  "word": "come up with",
+  "meaning": "想出（主意、办法）",
+  "gloss": "to think of an idea",
+  "example": "He came up with a good plan.",
+  "translation": "他想出了一个好计划。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_come_across",
+  "word": "come across",
+  "meaning": "偶然遇见；碰到",
+  "gloss": "to find by chance",
+  "example": "I came across an old photo.",
+  "translation": "我偶然翻到一张旧照片。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_come_out",
+  "word": "come out",
+  "meaning": "出版；问世",
+  "gloss": "to be published; appear",
+  "example": "Her new book came out last month.",
+  "translation": "她的新书上月出版了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_go_on",
+  "word": "go on",
+  "meaning": "继续；发生",
+  "gloss": "to continue; happen",
+  "example": "What's going on here?",
+  "translation": "这里发生什么事了？",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_go_out",
+  "word": "go out",
+  "meaning": "外出（社交）；（火）熄灭",
+  "gloss": "to leave home; stop burning",
+  "example": "Let's go out tonight.",
+  "translation": "今晚我们出去吧。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_go_over",
+  "word": "go over",
+  "meaning": "复习；仔细检查",
+  "gloss": "to review; examine",
+  "example": "Let's go over the plan again.",
+  "translation": "我们再把计划过一遍。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_go_through",
+  "word": "go through",
+  "meaning": "经历；浏览",
+  "gloss": "to experience; examine",
+  "example": "She went through a hard time.",
+  "translation": "她经历了一段艰难时期。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_run_out_of",
+  "word": "run out of",
+  "meaning": "用完；耗尽",
+  "gloss": "to have no more of",
+  "example": "We've run out of milk.",
+  "translation": "我们的牛奶喝完了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_run_into",
+  "word": "run into",
+  "meaning": "偶遇；撞上",
+  "gloss": "to meet by chance; collide",
+  "example": "I ran into an old friend.",
+  "translation": "我碰到一位老朋友。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_make_up",
+  "word": "make up",
+  "meaning": "编造；和好；化妆",
+  "gloss": "to invent; reconcile; put makeup on",
+  "example": "They made up after the fight.",
+  "translation": "争吵之后他们和好了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_make_up_for",
+  "word": "make up for",
+  "meaning": "弥补；补偿",
+  "gloss": "to compensate for",
+  "example": "Hard work makes up for lack of talent.",
+  "translation": "勤奋可以弥补天赋的不足。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_bring_up",
+  "word": "bring up",
+  "meaning": "抚养；提起（话题）",
+  "gloss": "to raise a child; mention",
+  "example": "She was brought up in the country.",
+  "translation": "她在乡下长大。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_carry_out",
+  "word": "carry out",
+  "meaning": "执行；实施",
+  "gloss": "to perform; complete",
+  "example": "They carried out the plan successfully.",
+  "translation": "他们成功实施了计划。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_keep_on",
+  "word": "keep on",
+  "meaning": "继续（做某事）",
+  "gloss": "to continue doing",
+  "example": "He kept on working late.",
+  "translation": "他一直工作到很晚。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_cut_down",
+  "word": "cut down",
+  "meaning": "砍倒；削减（数量）",
+  "gloss": "to fell; reduce",
+  "example": "Cut down on sugar.",
+  "translation": "少吃糖。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_drop_out",
+  "word": "drop out",
+  "meaning": "退学；退出（比赛）",
+  "gloss": "to leave school or a competition",
+  "example": "He dropped out of college.",
+  "translation": "他从大学退学了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_fill_out",
+  "word": "fill out",
+  "meaning": "填写（表格）",
+  "gloss": "to complete a form",
+  "example": "Fill out this form, please.",
+  "translation": "请填写这张表。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_hold_on",
+  "word": "hold on",
+  "meaning": "稍等；坚持住",
+  "gloss": "to wait; persevere",
+  "example": "Hold on a moment, please.",
+  "translation": "请稍等一下。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_pass_away",
+  "word": "pass away",
+  "meaning": "去世（委婉）",
+  "gloss": "to die (polite)",
+  "example": "His grandfather passed away last year.",
+  "translation": "他祖父去年去世了。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_point_out",
+  "word": "point out",
+  "meaning": "指出；点明",
+  "gloss": "to indicate; mention",
+  "example": "She pointed out my mistake.",
+  "translation": "她指出了我的错误。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_show_up",
+  "word": "show up",
+  "meaning": "出现；露面",
+  "gloss": "to arrive; appear",
+  "example": "He finally showed up at nine.",
+  "translation": "他九点才终于露面。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_wake_up",
+  "word": "wake up",
+  "meaning": "醒来；叫醒",
+  "gloss": "to stop sleeping",
+  "example": "I woke up early today.",
+  "translation": "我今天醒得早。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_watch_out",
+  "word": "watch out",
+  "meaning": "当心；提防",
+  "gloss": "to be cautious",
+  "example": "Watch out for the ice.",
+  "translation": "当心地面结冰。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_write_down",
+  "word": "write down",
+  "meaning": "写下；记下",
+  "gloss": "to record in writing",
+  "example": "Write down the address.",
+  "translation": "把地址写下来。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_ask_for",
+  "word": "ask for",
+  "meaning": "请求；索要",
+  "gloss": "to request",
+  "example": "He asked for help.",
+  "translation": "他请求帮助。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_bring_about",
+  "word": "bring about",
+  "meaning": "导致；引起",
+  "gloss": "to cause",
+  "example": "The war brought about great changes.",
+  "translation": "战争带来了巨大的变化。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_come_back",
+  "word": "come back",
+  "meaning": "回来；返回",
+  "gloss": "to return",
+  "example": "Come back soon.",
+  "translation": "早点回来。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_go_back",
+  "word": "go back",
+  "meaning": "返回；回到",
+  "gloss": "to go back",
+  "example": "Let's go back home.",
+  "translation": "我们回家吧。",
+  "category": "phrasal",
+  "pack": "phrases"
+ },
+ {
+  "id": "ph_look_back",
+  "word": "look back",
+  "meaning": "回顾；回首",
+  "gloss": "to think about the past",
+  "example": "She looked back on her school days.",
+  "translation": "她回顾自己的学生时代。",
+  "category": "phrasal",
+  "pack": "phrases"
+ }
+]

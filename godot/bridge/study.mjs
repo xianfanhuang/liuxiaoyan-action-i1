@@ -50,6 +50,7 @@ export const reviewDelay=(due,now)=>{
 };
 const retention=(card,now)=>card?.stability>0&&card.last_review?scheduler.forgetting_curve(Math.max(0,(now-new Date(card.last_review))/DAY),card.stability):null;
 export const SOURCES={new:'未学新词',due:'到期复习',wrong:'错词巩固',saved:'我的收藏',all:'全部词汇'};
+export const PILLARS=Object.freeze({space:'空间图式',flow:'能量流向',skeleton:'句型骨架',explicit:'关系显性化',force:'动词作用力'});
 export const localDay=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 const validPos=new Set(['all','noun','verb','adjective']);
 const matchesPos=(w,pos)=>pos==='all'||({noun:/(^|[\s;；])n\./i,verb:/(^|[\s;；])v[ti]?\./i,adjective:/(^|[\s;；])(?:a|adj)\./i}[pos]?.test(w.meaning));
@@ -139,6 +140,11 @@ export class StudyPlanner {
     this.data.days[key]=d;
     const previous=this.data.cards[word.id];
     const evidence=this.data.evidence[word.id]??{independent:0,spaced:0,recallDays:[],history:[],unresolved:false};
+    // 桩点标签：错题要能追溯到所属五桩；普通词书没有桩，记 null。
+    const pillar=context.module||word.module||evidence.pillar||null;
+    if(pillar)evidence.pillar=pillar;
+    // 回流复验基线：本次之前是否处于薄弱 / 有错，供二次答对记复验通过。
+    const wasWeak=!!evidence.unresolved||Object.keys(evidence.errPillars??{}).length>0;
     const sameAttempt=!!context.attempt&&evidence.attempt===context.attempt;
     const elapsed=previous?now-new Date(previous.last_review):Infinity;
     const due=!previous||new Date(previous.due)<=now;
@@ -168,7 +174,20 @@ export class StudyPlanner {
         d.recalled??=[];if(!d.recalled.includes(word.id))d.recalled.push(word.id);
       }
     }
-    if(!correct||(assisted&&context.recall))evidence.unresolved=true;
+    if(!correct||(assisted&&context.recall)){
+      evidence.unresolved=true;
+      // 错因归桩：错题记到所属五桩，供按桩回流；普通词书没有桩，跳过。
+      const pillar=evidence.pillar||null;
+      if(pillar){
+        evidence.errPillars=evidence.errPillars||{};
+        evidence.errPillars[pillar]=(evidence.errPillars[pillar]??0)+1;
+      }
+    }else if(wasWeak){
+      // 缺口回流复验：薄弱 / 有错的词二次答对，记一次复验通过，解除未决状态。
+      evidence.reverify=(evidence.reverify??0)+1;
+      evidence.lastReverify=now.toISOString();
+      evidence.unresolved=false;
+    }
     if(context.attempt)evidence.attempt=context.attempt;
     // 听力三关第一关的原始证据：反应时、对错、错因。归因决定后面给什么题。
     const ms=Number(context.latency);
@@ -187,7 +206,7 @@ export class StudyPlanner {
     this.data.evidence[word.id]=evidence;
     this.save();
     const card=this.data.cards[word.id];
-    return {wordId:word.id,word:word.word,meaning:word.meaning,phonetic:word.phonetic??'',correct,independent,recognized,accepted,
+    return {wordId:word.id,word:word.word,meaning:word.meaning,phonetic:word.phonetic??'',pillar:evidence.pillar||null,correct,independent,recognized,accepted,
       strength:this.strengthOf(word.id),retention:retentionBefore===null?null:Math.round(retentionBefore*100),
       intervalBefore,intervalAfter,gainDays:Math.max(0,intervalAfter-intervalBefore),
       kind:!correct?'wrong':recognized?'recognition':context.corrected?'corrected':independent?'recall':context.recall?'hinted':'copy',
@@ -204,7 +223,7 @@ export class StudyPlanner {
     const base=allBookWords(book).filter(w=>matchesPos(w,s.pos));
     const seen=w=>!!cards[w.id]||!!profile.words[w.id];
     const due=w=>seen(w)&&new Date(cards[w.id]?.due??profile.words[w.id]?.due??0).getTime()<=now.getTime();
-    const wrong=w=>this.data.evidence[w.id]?.unresolved||cards[w.id]?.lastRating===Rating.Again||(!cards[w.id]&&(profile.words[w.id]?.attempts??0)>(profile.words[w.id]?.correct??0)&&(profile.words[w.id]?.streak??0)<3);
+    const wrong=w=>{const e=this.data.evidence[w.id];const err=e?.errPillars&&Object.keys(e.errPillars).length>0;return e?.unresolved||cards[w.id]?.lastRating===Rating.Again||(err&&!e?.reverify)||(!cards[w.id]&&(profile.words[w.id]?.attempts??0)>(profile.words[w.id]?.correct??0)&&(profile.words[w.id]?.streak??0)<3);};
     const rules={new:w=>!seen(w),due,wrong,saved:w=>saved.has(w.id),all:()=>true};
     const counts=Object.fromEntries(Object.entries(rules).map(([k,fn])=>[k,base.filter(fn).length]));
     // New words are ordered by nearest known anchor first (same word stem as a
@@ -257,7 +276,38 @@ export class StudyPlanner {
     return {words,attempts,avgMs:attempts?Math.round(sum/attempts):0,fastRate:attempts?Math.round(fast/attempts*100):0,
       accuracy:attempts?Math.round(ok/attempts*100):0,missAudio:audio,missFamily:family,missUnknown:unknown,target:5000};
   }
-  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
+  // 回流复验指标：已复验通过数、仍未决数、带错因词数；回流复现率＝复验通过 /（未决＋复验通过）。
+  reverifyStats(){
+    let reverified=0,unresolved=0,errWords=0;
+    for(const e of Object.values(this.data.evidence)){
+      if((e.reverify??0)>0)reverified++;
+      if(e.unresolved)unresolved++;
+      if(Object.keys(e.errPillars??{}).length>0)errWords++;
+    }
+    const base=unresolved+reverified;
+    return {reverified,unresolved,errWords,recallRate:base?Math.round(reverified/base*100):0};
+  }
+  // 桩级薄弱汇总：把错题与低掌握词归到五桩，供定向句料与产出阶梯按桩回流。
+  pillarStats(book=null){
+    const now=this.now();
+    const pool=book?allBookWords(book):[];
+    const byId=new Map(pool.map(w=>[w.id,w]));
+    const groups=new Map();
+    for(const [id,e] of Object.entries(this.data.evidence)){
+      const w=byId.get(id);
+      const pillar=e.pillar||w?.module||null;
+      if(!pillar)continue;
+      const card=this.data.cards[id];
+      const errs=e.errPillars?.[pillar]??0;
+      const weak=!!e.unresolved||card?.lastRating===Rating.Again||this.strengthOf(id)<0.5;
+      if(!groups.has(pillar))groups.set(pillar,{seen:0,weak:0,err:0,words:[]});
+      const g=groups.get(pillar);g.seen++;g.err+=errs;
+      const name=w?.word||card?.word||id;
+      if(weak||errs>0){g.weak+=weak?1:0;g.words.push({id,word:name,err:errs,strength:Math.round(this.strengthOf(id)*100),retention:card?Math.round((retention(card,now)??0)*100):null});}
+    }
+    return [...groups.entries()].map(([pillar,g])=>({pillar,label:PILLARS[pillar]||pillar,seen:g.seen,weak:g.weak,err:g.err,words:g.words.sort((a,b)=>b.err-a.err||a.strength-b.strength)})).sort((a,b)=>(b.err+b.weak)-(a.err+a.weak));
+  }
+  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),reverify:this.reverifyStats(),scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
   wordStatus(w,profile,now=this.now()){
     const card=this.data.cards[w.id],e=this.data.evidence[w.id],due=card?.due??profile.words[w.id]?.due??0;
     const stable=(e?.recallDays.length??0)>=3&&(card?.scheduled_days??0)>=7&&card?.lastRating===Rating.Good&&!e?.unresolved&&new Date(due)>now;

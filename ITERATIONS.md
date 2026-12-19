@@ -103,3 +103,78 @@ v1 只能改 JS 层。v2 装上 Godot 4.5.1 与同版本 Web 导出模板（`~/.
 - 奖励改复利：`awardRecall` 按本次复习间隔给档（3/7/14/30 天 → 11/14/18/22 XP 与 5/7/9/11 币），首次独立回忆仍为 12 XP/6 币；四选一辨认降到 4/2（复看 3/1），避免刷币。
 - 学习关隐藏战技：`choice_ui` 与 `mobile_ui` 在 `stage.studyMode` 且非总监挑战时不渲染 Q/E/Z/C 四个技能按钮，只留血条、连击与进度；挑战关不变。
 - 界面：学习中心与学习首页显示「今日新词 / 到期清账 x / y」，未清账时打卡按钮文案改为「到期欠账还差 N 词」。
+
+## 闭环环-1 · 桩点标签进证据链
+
+按 `docs/loop-engineering.md` 的闭环顺序，先把错题追溯到五桩（空间图式 / 能量流向 / 句型骨架 / 关系显性化 / 动词作用力）。此前证据只到词级，无法按桩汇总薄弱点。
+
+- 标签落库：`study.record()` 上下文接收 `module`，缺省时回退到词条自带的 `word.module`；桩点写入 `evidence.pillar`，返回结果一并带上 `pillar`。普通词书没有桩，记 `null`，不影响既有行为。
+- 桩级汇总：新增 `pillarStats(book)`，按桩分组统计已学、薄弱（未解决 / 上次 Again / 强度 <0.5）与薄弱词清单，按薄弱数排序；`summary()` 输出挂 `pillar` 字段，供后续定向句料与产出阶梯按桩回流。
+- 接线：`session.mjs` 作答记录时把 `this.word.module` 传入上下文。
+
+改动文件：`godot/bridge/study.mjs`、`godot/bridge/session.mjs`。
+
+验证：43 个世界观节点 × `worldview_map` / `worldview_flow` 两题型全量出题 0 失败；桩标签与桩级汇总在打包桥接层后冒烟通过；`cd web && npm run build` 通过。已知边界：桩级清单目前只在数据层产出，界面展示尚未接；新答对的生词因强度低仍会进薄弱清单，待产出阶梯上线后再收紧口径。
+
+## 闭环环-2 · 句料挖空层承接输入
+
+在环-1 桩标签之上，把框架词放回句子上下文里考：新题型 `worldview_cloze`（看句子填空），例句里挖掉框架词，同桩内出三个干扰项，在句境中选对框架词。
+
+- 出题构造：`choice-questions.mjs` 定位例句中与框架词一致的成分（含 `out of` / `in front of` 这类多词跨度），挖成 `___`；干扰项取同模块节点；正确项唯一、四项互异。框架词没作为句子成分出现的节点（SV、article、分词形态等）不出挖空题，自动回落 `worldview_map`。
+- i+1 闸门：例句除目标点外生词 ≤1、句长 ≤14；本批例句最长 8 词、平均 5.1 词。不满足挖空条件的宁缺勿滥，不硬出。
+- 接线：`ANSWER_MODES` / `isChoice` / `plan-start` 白名单登记；`choice_ui`、`mobile_ui`、`action_flow` 补模式标题与字号；`study.mjs` 按 `ANSWER_MODES` 自动放行，辨认记奖励与 FSRS 口径不变。
+
+改动文件：`godot/bridge/choice-questions.mjs`、`godot/bridge/plan-start.mjs`、`godot/scripts/choice_ui.gd`、`godot/scripts/mobile_ui.gd`、`godot/scripts/action_flow.gd`。
+
+验证：43 节点全量出题 0 失败；20 个空间介词 + 7 个 flow 分词出挖空题，16 个回落框架画面题；选项唯一互异；`cd web && npm run build` 通过。已知边界：骨架/关系/作用力节点的可挖槽位尚未支持（由归类、还原题承接）；句料只挂在节点例句上，未接分级真实语料；未按薄弱桩自动派发；句末标点在挖空时可能丢失；Godot 脚本未做本地 `--check-only`（本机无导出模板），需导出模板环境复核。
+
+### 补 · flow 分词挖槽
+
+flow 节点框架词是类别名（doing / done），句子里是分词形态（running / broken），lemma 对不上；在构建脚本里加显式 `blank` 字段标注挖空词，出题构造优先用显式槽位，干扰项只在同桩同样有槽位的节点里取。`participle as modifier` 例句是双从句，不单列槽位，回落画面题。
+
+改动文件：`tools/build_worldview.py`、`godot/data/books/worldview.json`、`godot/bridge/choice-questions.mjs`。
+
+验证：7 个 flow 节点出分词挖空题，选项为分词形态、正确项唯一；全量 27 道挖空、16 回落，0 失败；`npm run build` 通过。
+
+## 闭环环-3 · 排词成句
+
+产出阶梯第一级：新题型 `worldview_order`（排词成句），例句拆词打乱，题干给打乱词序，选项是四种排列，选出还原后的正确句子；接在辨认之后，错序按既有选择口径回流 FSRS。
+
+- 出题构造：例句拆成词元，正确排列为原句，再生成三个不同排列作干扰；正确项唯一、四项互异。例句 <3 词、>8 词或含双从句（`/`）的节点不出题，回落框架画面题。
+- 接线：`ANSWER_MODES` / `isChoice` / `plan-start` 白名单登记；`choice_ui`、`mobile_ui`、`action_flow` 补模式标题与字号；辨认记奖励与排期口径不变。
+
+改动文件：`godot/bridge/choice-questions.mjs`、`godot/bridge/plan-start.mjs`、`godot/scripts/choice_ui.gd`、`godot/scripts/mobile_ui.gd`、`godot/scripts/action_flow.gd`。
+
+验证：43 节点全量出题 0 失败；40 个节点出排序题，3 个回落（两个 2 词句、一个双从句）；正确选项与原句逐词一致；`cd web && npm run build` 通过。已知边界：当前是排列辨认级（从四个排列里选对），还不是自由点选排序；造句、改错、汉译英在环-4；Godot 脚本未做本地 `--check-only`，需导出模板环境复核。
+
+## 闭环环-4 · 受控产出与错因归因
+
+把产出缺口接到证据链：错题按五桩归因，并上第一道受控产出题型。
+
+- 错因归桩：`record()` 在答错 / 提示后回忆失败时，把错误计入 `evidence.errPillars` 对应桩；`pillarStats()` 汇总桩级错误计数 `err`，词级清单带 `err` 次数，按错误 + 薄弱排序。普通词书无桩，跳过。
+- 改错成句 `worldview_fix`：例句框架词换成同桩错误形式（介词 / 分词），四个选项里选出框架用得对的一句；无可替换槽位的节点回落框架画面题。这是辨认级改错，不是自由产出。
+- 接线：`ANSWER_MODES` / `isChoice` / `plan-start` 白名单登记；`choice_ui`、`mobile_ui`、`action_flow` 补模式标题与字号。
+
+改动文件：`godot/bridge/study.mjs`、`godot/bridge/choice-questions.mjs`、`godot/bridge/plan-start.mjs`、`godot/scripts/choice_ui.gd`、`godot/scripts/mobile_ui.gd`、`godot/scripts/action_flow.gd`。
+
+验证：43 节点改错题 0 失败；27 个出改错题、16 回落，正确项与原句一致、四项互异；错因归桩冒烟通过（space / flow 各记 1 次错误，词级 err 可追溯）；`cd web && npm run build` 通过。已知边界：自由排序、造句、汉译英仍需文本输入与 AI 反馈通道；错因只到桩级，未细分搭配 / 流向 / 句型；模式选择按钮增多，桌面端排距需在导出模板环境复核；Godot 脚本未做本地 `--check-only`。
+
+## v11 · 闭环环-5 缺口回流复验（2026-12-20）
+
+**目标**：薄弱 / 错题回流再练，二次答对记复验通过，证据可追踪复验次数与回流指标；闭合「产出缺口 → 回流输入」边。
+
+实现：
+- `study.mjs` 记录前捕获 `wasWeak`（未决或带错因）；二次答对记 `reverify` 计数、`lastReverify` 时间戳，解除未决。
+- 错词来源纳入带错因且未复验的词；复验通过后不再仅凭历史错因回流（Again 卡仍由 FSRS 排期召回）。
+- 新增 `reverifyStats()`：复验通过数、未决数、带错因词数、回流复现率；接入 `summary()`。
+
+改动文件：`godot/bridge/study.mjs`、`docs/loop-engineering.md`、`ITERATIONS.md`。
+
+验证：冒烟——答错记 unresolved + 桩错因，二次答对 reverify=1、unresolved=false，stats 计数与复现率正确，错题进入错词池；`cd web && npm run build` 通过。已知边界：复验在现有例句内完成，跨不同真实句复现待分级语料层；未按薄弱桩自动派发；成熟词间隔稳定性长期追踪待样本积累。
+
+## 待做（闭环顺序）
+
+- 环-5 待补：跨新句复现、按薄弱桩自动派发、成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类
+- 环-2 待补：骨架/关系/作用力节点挖槽（归类、还原题承接）、按薄弱桩自动派发、分级真实句料层
+- 例句覆盖继续向后推进（四级 350→1000、六级、考研），学术类词句会更长，需要单独放宽词数上限
+- 听句挖空（句级音频，现有 `speech/` 只有单词级）

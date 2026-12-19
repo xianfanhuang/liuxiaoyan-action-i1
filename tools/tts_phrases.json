@@ -1,0 +1,416 @@
+[
+ {
+  "id": "ph_get_up",
+  "kind": "phrase",
+  "text": "get up",
+  "note": "起床；站起身"
+ },
+ {
+  "id": "ph_get_on",
+  "kind": "phrase",
+  "text": "get on",
+  "note": "上（车、船）；进展"
+ },
+ {
+  "id": "ph_get_off",
+  "kind": "phrase",
+  "text": "get off",
+  "note": "下（车、船）；离开"
+ },
+ {
+  "id": "ph_get_over",
+  "kind": "phrase",
+  "text": "get over",
+  "note": "从…恢复；克服"
+ },
+ {
+  "id": "ph_get_along_with",
+  "kind": "phrase",
+  "text": "get along with",
+  "note": "与…相处融洽"
+ },
+ {
+  "id": "ph_get_back",
+  "kind": "phrase",
+  "text": "get back",
+  "note": "回来；归还"
+ },
+ {
+  "id": "ph_get_through",
+  "kind": "phrase",
+  "text": "get through",
+  "note": "完成；通过；接通电话"
+ },
+ {
+  "id": "ph_give_up",
+  "kind": "phrase",
+  "text": "give up",
+  "note": "放弃；认输"
+ },
+ {
+  "id": "ph_give_away",
+  "kind": "phrase",
+  "text": "give away",
+  "note": "赠送；泄露（秘密）"
+ },
+ {
+  "id": "ph_give_out",
+  "kind": "phrase",
+  "text": "give out",
+  "note": "分发；耗尽"
+ },
+ {
+  "id": "ph_give_in",
+  "kind": "phrase",
+  "text": "give in",
+  "note": "屈服；让步"
+ },
+ {
+  "id": "ph_look_after",
+  "kind": "phrase",
+  "text": "look after",
+  "note": "照顾；照看"
+ },
+ {
+  "id": "ph_look_for",
+  "kind": "phrase",
+  "text": "look for",
+  "note": "寻找"
+ },
+ {
+  "id": "ph_look_forward_to",
+  "kind": "phrase",
+  "text": "look forward to",
+  "note": "期待；盼望"
+ },
+ {
+  "id": "ph_look_up",
+  "kind": "phrase",
+  "text": "look up",
+  "note": "查阅；（情况）好转"
+ },
+ {
+  "id": "ph_look_out",
+  "kind": "phrase",
+  "text": "look out",
+  "note": "小心；留神"
+ },
+ {
+  "id": "ph_look_into",
+  "kind": "phrase",
+  "text": "look into",
+  "note": "调查；研究"
+ },
+ {
+  "id": "ph_take_off",
+  "kind": "phrase",
+  "text": "take off",
+  "note": "（飞机）起飞；脱下"
+ },
+ {
+  "id": "ph_take_on",
+  "kind": "phrase",
+  "text": "take on",
+  "note": "承担（工作）；聘用"
+ },
+ {
+  "id": "ph_take_over",
+  "kind": "phrase",
+  "text": "take over",
+  "note": "接管；接任"
+ },
+ {
+  "id": "ph_take_after",
+  "kind": "phrase",
+  "text": "take after",
+  "note": "（长相）像长辈"
+ },
+ {
+  "id": "ph_take_up",
+  "kind": "phrase",
+  "text": "take up",
+  "note": "开始从事（爱好）；占据"
+ },
+ {
+  "id": "ph_put_on",
+  "kind": "phrase",
+  "text": "put on",
+  "note": "穿上；上演"
+ },
+ {
+  "id": "ph_put_off",
+  "kind": "phrase",
+  "text": "put off",
+  "note": "推迟；拖延"
+ },
+ {
+  "id": "ph_put_away",
+  "kind": "phrase",
+  "text": "put away",
+  "note": "收好；存起"
+ },
+ {
+  "id": "ph_put_out",
+  "kind": "phrase",
+  "text": "put out",
+  "note": "扑灭；熄灭"
+ },
+ {
+  "id": "ph_turn_on",
+  "kind": "phrase",
+  "text": "turn on",
+  "note": "打开（电器）"
+ },
+ {
+  "id": "ph_turn_off",
+  "kind": "phrase",
+  "text": "turn off",
+  "note": "关掉（电器）"
+ },
+ {
+  "id": "ph_turn_up",
+  "kind": "phrase",
+  "text": "turn up",
+  "note": "调大（音量）；出现"
+ },
+ {
+  "id": "ph_turn_down",
+  "kind": "phrase",
+  "text": "turn down",
+  "note": "调小；拒绝（提议）"
+ },
+ {
+  "id": "ph_turn_out",
+  "kind": "phrase",
+  "text": "turn out",
+  "note": "结果是；证明是"
+ },
+ {
+  "id": "ph_find_out",
+  "kind": "phrase",
+  "text": "find out",
+  "note": "查明；发现"
+ },
+ {
+  "id": "ph_work_out",
+  "kind": "phrase",
+  "text": "work out",
+  "note": "锻炼；解决；算出"
+ },
+ {
+  "id": "ph_break_down",
+  "kind": "phrase",
+  "text": "break down",
+  "note": "出故障；（身体）垮掉"
+ },
+ {
+  "id": "ph_break_up",
+  "kind": "phrase",
+  "text": "break up",
+  "note": "分手；解散"
+ },
+ {
+  "id": "ph_break_out",
+  "kind": "phrase",
+  "text": "break out",
+  "note": "（战争、火灾）突然爆发"
+ },
+ {
+  "id": "ph_set_up",
+  "kind": "phrase",
+  "text": "set up",
+  "note": "建立；搭建"
+ },
+ {
+  "id": "ph_set_off",
+  "kind": "phrase",
+  "text": "set off",
+  "note": "出发；动身"
+ },
+ {
+  "id": "ph_pick_up",
+  "kind": "phrase",
+  "text": "pick up",
+  "note": "捡起；接人；（偶然）学会"
+ },
+ {
+  "id": "ph_pick_out",
+  "kind": "phrase",
+  "text": "pick out",
+  "note": "挑选；认出"
+ },
+ {
+  "id": "ph_come_up_with",
+  "kind": "phrase",
+  "text": "come up with",
+  "note": "想出（主意、办法）"
+ },
+ {
+  "id": "ph_come_across",
+  "kind": "phrase",
+  "text": "come across",
+  "note": "偶然遇见；碰到"
+ },
+ {
+  "id": "ph_come_out",
+  "kind": "phrase",
+  "text": "come out",
+  "note": "出版；问世"
+ },
+ {
+  "id": "ph_go_on",
+  "kind": "phrase",
+  "text": "go on",
+  "note": "继续；发生"
+ },
+ {
+  "id": "ph_go_out",
+  "kind": "phrase",
+  "text": "go out",
+  "note": "外出（社交）；（火）熄灭"
+ },
+ {
+  "id": "ph_go_over",
+  "kind": "phrase",
+  "text": "go over",
+  "note": "复习；仔细检查"
+ },
+ {
+  "id": "ph_go_through",
+  "kind": "phrase",
+  "text": "go through",
+  "note": "经历；浏览"
+ },
+ {
+  "id": "ph_run_out_of",
+  "kind": "phrase",
+  "text": "run out of",
+  "note": "用完；耗尽"
+ },
+ {
+  "id": "ph_run_into",
+  "kind": "phrase",
+  "text": "run into",
+  "note": "偶遇；撞上"
+ },
+ {
+  "id": "ph_make_up",
+  "kind": "phrase",
+  "text": "make up",
+  "note": "编造；和好；化妆"
+ },
+ {
+  "id": "ph_make_up_for",
+  "kind": "phrase",
+  "text": "make up for",
+  "note": "弥补；补偿"
+ },
+ {
+  "id": "ph_bring_up",
+  "kind": "phrase",
+  "text": "bring up",
+  "note": "抚养；提起（话题）"
+ },
+ {
+  "id": "ph_carry_out",
+  "kind": "phrase",
+  "text": "carry out",
+  "note": "执行；实施"
+ },
+ {
+  "id": "ph_keep_on",
+  "kind": "phrase",
+  "text": "keep on",
+  "note": "继续（做某事）"
+ },
+ {
+  "id": "ph_cut_down",
+  "kind": "phrase",
+  "text": "cut down",
+  "note": "砍倒；削减（数量）"
+ },
+ {
+  "id": "ph_drop_out",
+  "kind": "phrase",
+  "text": "drop out",
+  "note": "退学；退出（比赛）"
+ },
+ {
+  "id": "ph_fill_out",
+  "kind": "phrase",
+  "text": "fill out",
+  "note": "填写（表格）"
+ },
+ {
+  "id": "ph_hold_on",
+  "kind": "phrase",
+  "text": "hold on",
+  "note": "稍等；坚持住"
+ },
+ {
+  "id": "ph_pass_away",
+  "kind": "phrase",
+  "text": "pass away",
+  "note": "去世（委婉）"
+ },
+ {
+  "id": "ph_point_out",
+  "kind": "phrase",
+  "text": "point out",
+  "note": "指出；点明"
+ },
+ {
+  "id": "ph_show_up",
+  "kind": "phrase",
+  "text": "show up",
+  "note": "出现；露面"
+ },
+ {
+  "id": "ph_wake_up",
+  "kind": "phrase",
+  "text": "wake up",
+  "note": "醒来；叫醒"
+ },
+ {
+  "id": "ph_watch_out",
+  "kind": "phrase",
+  "text": "watch out",
+  "note": "当心；提防"
+ },
+ {
+  "id": "ph_write_down",
+  "kind": "phrase",
+  "text": "write down",
+  "note": "写下；记下"
+ },
+ {
+  "id": "ph_ask_for",
+  "kind": "phrase",
+  "text": "ask for",
+  "note": "请求；索要"
+ },
+ {
+  "id": "ph_bring_about",
+  "kind": "phrase",
+  "text": "bring about",
+  "note": "导致；引起"
+ },
+ {
+  "id": "ph_come_back",
+  "kind": "phrase",
+  "text": "come back",
+  "note": "回来；返回"
+ },
+ {
+  "id": "ph_go_back",
+  "kind": "phrase",
+  "text": "go back",
+  "note": "返回；回到"
+ },
+ {
+  "id": "ph_look_back",
+  "kind": "phrase",
+  "text": "look back",
+  "note": "回顾；回首"
+ }
+]
