@@ -206,6 +206,15 @@ BLANKS = {
     "get + done": "hurt",
 }
 
+# explicit 节点：句子里必须显性化、可被还原的那个成分（主语 / 冠词 / 介词 / 时态动词 / 指称词）。
+RESTORE = {
+    "subject first": "It",
+    "article": "The",
+    "preposition link": "in",
+    "tense mark": "left",
+    "clear reference": "his",
+}
+
 
 def slug(word: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "_", word.lower()).strip("_")
@@ -235,6 +244,7 @@ def build():
             "translation": translation,
             "note": note,
             "blank": BLANKS.get(word, ""),
+            "restore": RESTORE.get(word, ""),
             "pack": "worldview",
             "level": level,
             "frequency": 100 - level * 10,

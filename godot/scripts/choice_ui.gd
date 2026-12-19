@@ -1,8 +1,8 @@
 extends RefCounted
 const T=preload("res://scripts/design_tokens.gd")
 const DirectorBoss=preload("res://scripts/director_boss.gd")
-const MODES=["spelling","choose_meaning","choose_word","listen_meaning","listen_picture","worldview_map","worldview_flow","worldview_classify","worldview_cloze","worldview_order","worldview_fix"]
-const NAMES=["拼写单词","看词选义","看义选词","听音选义","听音选图","看框架选画面","看句子判流向","例句归框架","看句子填空","排词成句","改错成句"]
+const MODES=["spelling","choose_meaning","choose_word","listen_meaning","listen_picture","worldview_map","worldview_flow","worldview_classify","worldview_restore","worldview_cloze","worldview_order","worldview_fix"]
+const NAMES=["拼写单词","看词选义","看义选词","听音选义","听音选图","看框架选画面","看句子判流向","例句归框架","补显性成分","看句子填空","排词成句","改错成句"]
 const LISTEN_MODES=["listen_meaning","listen_picture","listen_gloss"]
 const E=preload("res://scripts/emoji_tex.gd")
 static var shown_zh={}
@@ -63,7 +63,7 @@ static func draw(h) -> void:
 	h.draw_rect(Rect2(32,420,1216,184),T.INK)
 	h.panel(Rect2(32,420,584,184),T.SURFACE)
 	h.panel(Rect2(632,420,616,184),T.SURFACE)
-	h.text_at("看框架，选对应的画面" if q.mode=="worldview_map" else "看句子，判断能量流向" if q.mode=="worldview_flow" else "把例句归入对应框架" if q.mode=="worldview_classify" else "看句子，填入框架词" if q.mode=="worldview_cloze" else "把打乱的词排成句子" if q.mode=="worldview_order" else "选出框架用得对的一句" if q.mode=="worldview_fix" else "看单词，选择对应意思" if q.mode=="choose_meaning" else "看意思，选择对应单词" if q.mode=="choose_word" else "听发音，选择对应图片" if q.mode=="listen_picture" else "听发音，选择英文释义" if q.mode=="listen_gloss" else "听发音，选择对应意思",48,447,15,T.GREEN)
+	h.text_at("看框架，选对应的画面" if q.mode=="worldview_map" else "看句子，判断能量流向" if q.mode=="worldview_flow" else "把例句归入对应框架" if q.mode=="worldview_classify" else "补出必须显性化的成分" if q.mode=="worldview_restore" else "看句子，填入框架词" if q.mode=="worldview_cloze" else "把打乱的词排成句子" if q.mode=="worldview_order" else "选出框架用得对的一句" if q.mode=="worldview_fix" else "看单词，选择对应意思" if q.mode=="choose_meaning" else "看意思，选择对应单词" if q.mode=="choose_word" else "听发音，选择对应图片" if q.mode=="listen_picture" else "听发音，选择英文释义" if q.mode=="listen_gloss" else "听发音，选择对应意思",48,447,15,T.GREEN)
 	h.text_at("选择一个答案" if not q.answered else "辨认正确" if q.correct else "正确答案已标绿",648,442,13,T.GREEN if not q.answered or q.correct else T.RED)
 	if q.answered:
 		h.text_at(h.data.lastAnswer.word,48,483,29,T.TEXT,548,true)

@@ -11,6 +11,7 @@
   "translation": "在门口见我。",
   "note": "时间是空间隐喻：at six, at noon",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -27,6 +28,7 @@
   "translation": "画挂在墙上。",
   "note": "on Monday 由“面上的一天”延伸",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -43,6 +45,7 @@
   "translation": "钥匙在盒子里。",
   "note": "in May, in 2024 由“里面”延伸",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -59,6 +62,7 @@
   "translation": "猫在桌子底下。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -75,6 +79,7 @@
   "translation": "狗跳过了栅栏。",
   "note": "over 有“越过”动作，above 只表高低",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -91,6 +96,7 @@
   "translation": "温度计升到三十度以上。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -107,6 +113,7 @@
   "translation": "气温降到零度以下。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -123,6 +130,7 @@
   "translation": "我们穿过森林。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -139,6 +147,7 @@
   "translation": "她跑过马路。",
   "note": "across 走表面，through 走内部",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -155,6 +164,7 @@
   "translation": "我们沿着河边走。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -171,6 +181,7 @@
   "translation": "选择权在你我之间。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -187,6 +198,7 @@
   "translation": "她站在树丛里。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -203,6 +215,7 @@
   "translation": "她走进房间。",
   "note": "in 是静态在里面，into 是动向里去",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -219,6 +232,7 @@
   "translation": "猫跳到桌上。",
   "note": "on 是静态贴着，onto 是动向面上",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -235,6 +249,7 @@
   "translation": "他把书从包里拿出来。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -251,6 +266,7 @@
   "translation": "扣子从外套上掉了下来。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -267,6 +283,7 @@
   "translation": "椅子在床旁边。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -283,6 +300,7 @@
   "translation": "扫帚在门后。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -299,6 +317,7 @@
   "translation": "一辆车停在店门前。",
   "note": "与 behind 互为正反",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -315,6 +334,7 @@
   "translation": "酒店在车站附近。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 1,
   "frequency": 90
@@ -331,6 +351,7 @@
   "translation": "跑步的男孩朝我们挥手。",
   "note": "doing 与被修饰者是发出关系",
   "blank": "running",
+  "restore": "",
   "pack": "worldview",
   "level": 2,
   "frequency": 80
@@ -347,6 +368,7 @@
   "translation": "碎杯子躺在地上。",
   "note": "done 与被修饰者是承受关系",
   "blank": "broken",
+  "restore": "",
   "pack": "worldview",
   "level": 2,
   "frequency": 80
@@ -363,6 +385,7 @@
   "translation": "哭闹的婴儿 / 写好的信",
   "note": "哭的是婴儿，被写的是信",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 2,
   "frequency": 80
@@ -379,6 +402,7 @@
   "translation": "看到光，她停了下来。",
   "note": "看光的人是 she，不能悬空",
   "blank": "Seeing",
+  "restore": "",
   "pack": "worldview",
   "level": 2,
   "frequency": 80
@@ -395,6 +419,7 @@
   "translation": "门被关上了。",
   "note": "主语是承受者，不必说出谁关的",
   "blank": "closed",
+  "restore": "",
   "pack": "worldview",
   "level": 2,
   "frequency": 80
@@ -411,6 +436,7 @@
   "translation": "我看见他正在过马路。",
   "note": "crossing 是他自己在做",
   "blank": "crossing",
+  "restore": "",
   "pack": "worldview",
   "level": 2,
   "frequency": 80
@@ -427,6 +453,7 @@
   "translation": "八点时她正在看书。",
   "note": "doing 在这里表示动作还在半路",
   "blank": "reading",
+  "restore": "",
   "pack": "worldview",
   "level": 2,
   "frequency": 80
@@ -443,6 +470,7 @@
   "translation": "他在比赛中受了伤。",
   "note": "get 比 be 更强调变化发生",
   "blank": "hurt",
+  "restore": "",
   "pack": "worldview",
   "level": 2,
   "frequency": 80
@@ -459,6 +487,7 @@
   "translation": "鸟飞。",
   "note": "rise, happen, arrive 属这一类",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 3,
   "frequency": 70
@@ -475,6 +504,7 @@
   "translation": "她读一本书。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 3,
   "frequency": 70
@@ -491,6 +521,7 @@
   "translation": "他给了我一支笔。",
   "note": "give, show, send, teach 可带双宾",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 3,
   "frequency": 70
@@ -507,6 +538,7 @@
   "translation": "我们选他当队长。",
   "note": "captain 补充说明 him",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 3,
   "frequency": 70
@@ -523,6 +555,7 @@
   "translation": "她看上去累。",
   "note": "系动词后不是受力对象，是属性",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 3,
   "frequency": 70
@@ -539,6 +572,7 @@
   "translation": "下雨了。",
   "note": "中文可省主语，英语主语不能空",
   "blank": "",
+  "restore": "It",
   "pack": "worldview",
   "level": 4,
   "frequency": 60
@@ -555,6 +589,7 @@
   "translation": "那条狗叫了。",
   "note": "",
   "blank": "",
+  "restore": "The",
   "pack": "worldview",
   "level": 4,
   "frequency": 60
@@ -571,6 +606,7 @@
   "translation": "我们在早上见面。",
   "note": "中文把关系藏在语序里，英语要说出介词",
   "blank": "",
+  "restore": "in",
   "pack": "worldview",
   "level": 4,
   "frequency": 60
@@ -587,6 +623,7 @@
   "translation": "他昨天离开了。",
   "note": "",
   "blank": "",
+  "restore": "left",
   "pack": "worldview",
   "level": 4,
   "frequency": 60
@@ -603,6 +640,7 @@
   "translation": "他告诉弟弟自己错了。",
   "note": "歧义时要换说法或重写",
   "blank": "",
+  "restore": "his",
   "pack": "worldview",
   "level": 4,
   "frequency": 60
@@ -619,6 +657,7 @@
   "translation": "我喜欢音乐。",
   "note": "",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 5,
   "frequency": 50
@@ -635,6 +674,7 @@
   "translation": "他到晚了。",
   "note": "可加介词短语，但不直接接宾语",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 5,
   "frequency": 50
@@ -651,6 +691,7 @@
   "translation": "我教他英语。",
   "note": "give, show, send, teach",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 5,
   "frequency": 50
@@ -667,6 +708,7 @@
   "translation": "让门开着。",
   "note": "make, keep, find, name",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 5,
   "frequency": 50
@@ -683,6 +725,7 @@
   "translation": "我认为它有用。",
   "note": "consider, regard … as",
   "blank": "",
+  "restore": "",
   "pack": "worldview",
   "level": 5,
   "frequency": 50

@@ -3,9 +3,9 @@ import {sentenceWithinGate} from './known-base.mjs';
 import pictograms from '../data/pictograms.json';
 import glosses from '../data/glosses.json';
 
-export const ANSWER_MODES=Object.freeze({spelling:'拼写单词',choose_meaning:'看单词选意思',choose_word:'看意思选单词',listen_meaning:'听发音选意思',listen_picture:'听发音选图片',listen_gloss:'听发音选英文释义',worldview_map:'看框架选画面',worldview_flow:'看句子判流向',worldview_classify:'例句归框架',worldview_cloze:'看句子填空',worldview_order:'排词成句',worldview_fix:'改错成句'});
+export const ANSWER_MODES=Object.freeze({spelling:'拼写单词',choose_meaning:'看单词选意思',choose_word:'看意思选单词',listen_meaning:'听发音选意思',listen_picture:'听发音选图片',listen_gloss:'听发音选英文释义',worldview_map:'看框架选画面',worldview_flow:'看句子判流向',worldview_classify:'例句归框架',worldview_restore:'补出显性成分',worldview_cloze:'看句子填空',worldview_order:'排词成句',worldview_fix:'改错成句'});
 // Listening is a meaning-side question: the prompt is the audio, the options are meanings.
-export const isChoice=mode=>mode==='choose_meaning'||mode==='choose_word'||mode==='listen_meaning'||mode==='listen_picture'||mode==='listen_gloss'||mode==='worldview_map'||mode==='worldview_flow'||mode==='worldview_classify'||mode==='worldview_cloze'||mode==='worldview_order'||mode==='worldview_fix';
+export const isChoice=mode=>mode==='choose_meaning'||mode==='choose_word'||mode==='listen_meaning'||mode==='listen_picture'||mode==='listen_gloss'||mode==='worldview_map'||mode==='worldview_flow'||mode==='worldview_classify'||mode==='worldview_restore'||mode==='worldview_cloze'||mode==='worldview_order'||mode==='worldview_fix';
 const meaningSide=mode=>mode==='choose_meaning'||mode==='listen_meaning';
 const normal=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const meanings=w=>new Set(normal(w.meaning).replace(/\b(?:n|v|vt|vi|adj|adv|a|prep|pron|conj|int)\./g,'').split(/[;；,，、\/\n]/).map(x=>x.trim()).filter(x=>x.length>=2));
@@ -187,8 +187,31 @@ function classifyChoice(word,book,token,rng){
   return {token,mode:'worldview_classify',prompt:own.example,speak:own.word,phonetic:'',options:choices,answered:false,selected:null,correctId:choices.find(o=>o.correct).id};
 }
 
+// 关系还原：给缺显性成分的例句，补出英语必须显性化的成分（主语 / 冠词 / 介词 / 时态 / 指称）。
+function blankRestore(ex,token){
+  const parts=ex.split(/\s+/);
+  const i=parts.findIndex(p=>p.replace(/[^a-z'-]/gi,'').toLowerCase()===token.toLowerCase());
+  if(i<0)return ex;
+  return parts.slice(0,i).concat(['___']).concat(parts.slice(i+1)).join(' ');
+}
+function restoreChoice(word,book,token,rng){
+  const pool=allBookWords(book);
+  const own=pool.find(w=>w.id===word.id)??word;
+  if(!own.restore||!own.example||!own.translation||!inGate(own))return null;
+  const sib=shuffle(pool.filter(w=>w.module==='explicit'&&w.restore&&w.id!==own.id),rng).slice(0,3);
+  if(sib.length<3)return null;
+  const rows=[own.restore,...sib.map(s=>s.restore)];
+  const choices=shuffle(rows,rng).map((r,i)=>({id:token+':'+i,label:r,correct:r===own.restore}));
+  return {token,mode:'worldview_restore',prompt:blankRestore(own.example,own.restore),speak:own.word,phonetic:'',options:choices,answered:false,selected:null,correctId:choices.find(o=>o.correct).id};
+}
+
 export function createChoice(word,book,mode,token,rng=Math.random){
   if(!isChoice(mode))throw Error('请选择有效的选择题型。');
+  if(mode==='worldview_restore'){
+    const built=restoreChoice(word,book,token,rng);
+    if(built)return built;
+    mode='worldview_map';
+  }
   if(mode==='worldview_classify'){
     const built=classifyChoice(word,book,token,rng);
     if(built)return built;
