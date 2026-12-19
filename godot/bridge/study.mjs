@@ -226,20 +226,25 @@ export class StudyPlanner {
     const wrong=w=>{const e=this.data.evidence[w.id];const err=e?.errPillars&&Object.keys(e.errPillars).length>0;return e?.unresolved||cards[w.id]?.lastRating===Rating.Again||(err&&!e?.reverify)||(!cards[w.id]&&(profile.words[w.id]?.attempts??0)>(profile.words[w.id]?.correct??0)&&(profile.words[w.id]?.streak??0)<3);};
     const rules={new:w=>!seen(w),due,wrong,saved:w=>saved.has(w.id),all:()=>true};
     const counts=Object.fromEntries(Object.entries(rules).map(([k,fn])=>[k,base.filter(fn).length]));
+    // 薄弱桩定向：有薄弱 / 错因的桩优先进入复习与错词批次；其余按原规则排序。
+    const focus=this.focusPillars(book).map(g=>g.pillar);
+    const focusSet=new Set(focus);
+    const focusRank=w=>{const e=this.data.evidence[w.id];const p=e?.pillar||w.module;return (p&&focusSet.has(p))?0:1;};
+    const focusPillars=this.focusPillars(book);
     // New words are ordered by nearest known anchor first (same word stem as a
     // word already met), then by frequency: the closest step above what is known
     // is the cheapest one to take. Without any known word this reduces to the
     // original frequency order.
     const anchors = s.source === 'new' ? new Set(allBookWords(book).filter(seen).map(stem)) : null;
     const anchorRank = w => (anchors && anchors.has(stem(w)) ? 0 : 1);
-    const rows=base.filter(rules[s.source]).sort((a,b)=>s.source==='due'?(new Date(cards[a.id]?.due??profile.words[a.id]?.due??0)-new Date(cards[b.id]?.due??profile.words[b.id]?.due??0))||a.frequency-b.frequency:anchorRank(a)-anchorRank(b)||a.frequency-b.frequency||a.word.localeCompare(b.word));
+    const rows=base.filter(rules[s.source]).sort((a,b)=>{const f=focusRank(a)-focusRank(b);if(f)return f;return s.source==='due'?(new Date(cards[a.id]?.due??profile.words[a.id]?.due??0)-new Date(cards[b.id]?.due??profile.words[b.id]?.due??0))||a.frequency-b.frequency:anchorRank(a)-anchorRank(b)||a.frequency-b.frequency||a.word.localeCompare(b.word);});
     // 一章按 100 词切页，但一轮词数可以更大：每轮 150 时不能只给 100。
     const span=Math.max(100,Number(s.batch)||10);
     const chapters=Math.max(1,Math.ceil(rows.length/span)),chapter=Math.min(s.chapter,chapters-1);
     const range=rows.slice(chapter*span,chapter*span+span);
     const pool=s.source==='new'?batchWords(range,s.batch):range.slice(0,s.batch);
     const recallRequired=['due','wrong'].includes(s.source);
-    const value={settings:{...s,chapter,recall:recallRequired||s.recall},recallRequired,counts,chapters,available:rows.length,rangeCount:range.length,pool,preview:pool.map(w=>({id:w.id,word:w.word,meaning:w.meaning,phonetic:w.phonetic??''})),sourceLabel:SOURCES[s.source]};
+    const value={settings:{...s,chapter,recall:recallRequired||s.recall},recallRequired,counts,chapters,available:rows.length,rangeCount:range.length,pool,focusPillars,preview:pool.map(w=>({id:w.id,word:w.word,meaning:w.meaning,phonetic:w.phonetic??''})),sourceLabel:SOURCES[s.source]};
     if(this.selectionCache.size>=24)this.selectionCache.clear();
     this.selectionCache.set(key,value);return value;
   }
@@ -306,6 +311,10 @@ export class StudyPlanner {
       if(weak||errs>0){g.weak+=weak?1:0;g.words.push({id,word:name,err:errs,strength:Math.round(this.strengthOf(id)*100),retention:card?Math.round((retention(card,now)??0)*100):null});}
     }
     return [...groups.entries()].map(([pillar,g])=>({pillar,label:PILLARS[pillar]||pillar,seen:g.seen,weak:g.weak,err:g.err,words:g.words.sort((a,b)=>b.err-a.err||a.strength-b.strength)})).sort((a,b)=>(b.err+b.weak)-(a.err+a.weak));
+  }
+  // 薄弱桩清单：供定向派发与界面展示，仅保留有薄弱 / 错因的桩，按严重度排序。
+  focusPillars(book=null){
+    return this.pillarStats(book).filter(g=>g.weak>0||g.err>0).map(g=>({pillar:g.pillar,label:g.label,weak:g.weak,err:g.err}));
   }
   summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),reverify:this.reverifyStats(),scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
   wordStatus(w,profile,now=this.now()){
