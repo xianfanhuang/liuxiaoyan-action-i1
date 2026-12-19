@@ -2,6 +2,7 @@ import {existsSync,readFileSync,writeFileSync,renameSync,mkdirSync} from 'node:f
 import {dirname} from 'node:path';
 import {fsrs,createEmptyCard,Rating} from '../vendor/ts-fsrs/index.mjs';
 import {allBookWords,requireBook} from './wordbooks.mjs';
+import {corpusGate} from './known-base.mjs';
 import {ANSWER_MODES,isChoice,shortMeaning} from './choice-questions.mjs';
 
 // i+1 batching helpers -------------------------------------------------------
@@ -316,7 +317,7 @@ export class StudyPlanner {
   focusPillars(book=null){
     return this.pillarStats(book).filter(g=>g.weak>0||g.err>0).map(g=>({pillar:g.pillar,label:g.label,weak:g.weak,err:g.err}));
   }
-  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),reverify:this.reverifyStats(),scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
+  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);const g=corpusGate(allBookWords(book));const corpus={total:g.total,within:g.within,unknown:g.unknown,unknownDist:g.unknownDist};return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),focusPillars:this.focusPillars(book),reverify:this.reverifyStats(),corpus,scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
   wordStatus(w,profile,now=this.now()){
     const card=this.data.cards[w.id],e=this.data.evidence[w.id],due=card?.due??profile.words[w.id]?.due??0;
     const stable=(e?.recallDays.length??0)>=3&&(card?.scheduled_days??0)>=7&&card?.lastRating===Rating.Good&&!e?.unresolved&&new Date(due)>now;

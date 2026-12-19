@@ -185,9 +185,22 @@ flow 节点框架词是类别名（doing / done），句子里是分词形态（
 
 验证：冒烟——space 桩答错后进入错词池，该桩列为 focus、目标词排批次首位；新词来源排序不受影响；`cd web && npm run build` 通过。已知边界：桩级定向在现有词池内生效，按桩成组换句料、跨新句派发待分级语料层；界面定向桩标签尚未接。
 
+## v13 · 闭环环-7 已知词基础表与句料 i+1 判定（2026-12-20）
+
+**目标**：建已知词基础表，句料按 i+1 生词差入题；出覆盖率与生词分布，为后续分级真实语料抽取打底。
+
+实现：
+- 新增 `bridge/known-base.mjs`：基础功能词 + `data/books/common-words.json` 内置常用词 + 运行时注册的词池主词；`sentenceWithinGate()` 判生词差，`unknownTokens()` 列生词，`corpusGate()` 批量评估。
+- `wordbooks.mjs` 加载词池后把主词登记进已知表；挖空 / 排序 / 改错三类句料题过闸门，不满足回落图像配对。
+- `summary()` 增加 `corpus` 汇总（total / within / unknown / unknownDist）。
+
+改动文件：`godot/bridge/known-base.mjs`、`godot/bridge/wordbooks.mjs`、`godot/bridge/choice-questions.mjs`、`godot/bridge/study.mjs`、`godot/data/books/common-words.json`、`docs/loop-engineering.md`、`docs/worldview.md`、`ITERATIONS.md`。
+
+验证：世界观 43 节点 42 条过闸、1 条双从句回落；cloze 27 / order 40 / fix 27 出题与环-6 一致、0 失败；`summary().corpus` 计数正确；`cd web && npm run build` 通过。已知边界：常用词表为内置种子层，未按真实语料频率排序；新句料抽取与跨新句复验待语料层；轻形变（不规则复数 / 过去式）只做了有限后缀归并。
+
 ## 待做（闭环顺序）
 
-- 环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：跨新句复现、成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类
-- 环-2 待补：骨架/关系/作用力节点挖槽（归类、还原题承接）、分级真实句料层
+- 环-7 待补：常用词表按真实语料频率扩充、按 i+1 生词差分级抽取新句料；环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：跨新句复现、成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类
+- 环-2 待补：骨架/关系/作用力节点挖槽（归类、还原题承接）
 - 例句覆盖继续向后推进（四级 350→1000、六级、考研），学术类词句会更长，需要单独放宽词数上限
 - 听句挖空（句级音频，现有 `speech/` 只有单词级）

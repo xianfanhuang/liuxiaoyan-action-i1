@@ -1,4 +1,5 @@
 import {allBookWords} from './wordbooks.mjs';
+import {sentenceWithinGate} from './known-base.mjs';
 import pictograms from '../data/pictograms.json';
 import glosses from '../data/glosses.json';
 
@@ -89,11 +90,12 @@ function blankExample(ex,hit){
   const parts=ex.split(/\s+/);
   return parts.slice(0,hit.i).concat(['___']).concat(parts.slice(hit.i+hit.len)).join(' ');
 }
+const inGate=own=>sentenceWithinGate(own.example,[own.word,own.blank],1).within;
 function worldviewCloze(word,book,token,rng){
   const pool=allBookWords(book);
   const own=pool.find(w=>w.id===word.id)??word;
   const hit=clozeHit(own);
-  if(!own.example||!own.translation||!hit)return null;
+  if(!own.example||!own.translation||!hit||!inGate(own))return null;
   // 显式槽位节点（flow 分词）只在同桩同样有槽位的节点里取干扰项；介词节点用框架词本身。
   const sibAll=pool.filter(w=>w.id!==own.id&&w.module===own.module);
   const sib=own.blank?sibAll.filter(w=>w.blank):sibAll;
@@ -115,7 +117,7 @@ function orderChoice(word,book,token,rng){
   const pool=allBookWords(book);
   const own=pool.find(w=>w.id===word.id)??word;
   const tokens=(own.example||'').split(/\s+/).filter(Boolean);
-  if(tokens.length<3||tokens.length>8||!own.translation||own.example.includes('/'))return null;
+  if(tokens.length<3||tokens.length>8||!own.translation||own.example.includes('/')||!inGate(own))return null;
   const correct=tokens.join(' ');
   const seen=new Set([correct]);const wrong=[];
   let guard=0;
@@ -140,7 +142,7 @@ function fixChoice(word,book,token,rng){
   const pool=allBookWords(book);
   const own=pool.find(w=>w.id===word.id)??word;
   const hit=clozeHit(own);
-  if(!own.example||!own.translation||!hit)return null;
+  if(!own.example||!own.translation||!hit||!inGate(own))return null;
   const sibAll=pool.filter(w=>w.id!==own.id&&w.module===own.module);
   const sib=own.blank?sibAll.filter(w=>w.blank):sibAll;
   const subs=[];const seen=new Set([own.example]);

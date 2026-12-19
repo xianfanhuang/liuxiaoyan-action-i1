@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {WORDS} from '../legacy/packages/client/src/academy/words.ts';
+import {registerKnown} from './known-base.mjs';
 
 const read=name=>JSON.parse(readFileSync(new URL('../data/books/'+name,import.meta.url),'utf8'));
 export const BOOKS=read('catalog.json');
@@ -7,11 +8,12 @@ const pools=new Map(BOOKS.map(book=>[book.id,read(book.id+'.json')]));
 // The original engine intentionally reads its extensible StudyWord array at runtime.
 // Extend its contents without changing any source file, function or record schema.
 const known=new Set(WORDS.map(word=>word.id));
-for(const pool of pools.values())for(const word of pool){
+registerKnown(WORDS);
+for(const pool of pools.values()){registerKnown(pool);for(const word of pool){
   if(known.has(word.id))continue;
   const {id,meaning,example,translation,pack}=word;
   WORDS.push({id,word:word.word,meaning,example,translation,pack});known.add(id);
-}
+}}
 export function requireBook(id){
   const book=BOOKS.find(x=>x.id===id);
   if(!book)throw Error('请选择四级、六级或考研词书。');
