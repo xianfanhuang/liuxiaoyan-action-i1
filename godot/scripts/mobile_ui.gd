@@ -124,7 +124,7 @@ func build_plan(h) -> void:
 		card.add_theme_stylebox_override("normal",T.style(Color.TRANSPARENT,T.GREEN if draft_book==id else T.EDGE))
 		card.add_theme_stylebox_override("hover",T.style(Color(T.GREEN,0.05),T.GREEN))
 	# 训练方式同一排：拼写 / 选词义 / 选单词 / 听音选义 / 听音选图 / 选画面 / 判流向。
-	var mode_short=["拼写","选词义","选单词","听音选义","听音选图","选画面","判流向","归框架","还原","填空","排序","改错"]
+	var mode_short=["拼写","选词义","选单词","听音选义","听音选图","选画面","判流向","归框架","还原","句型","填空","排序","改错"]
 	var mw=(area-32)/Q.MODES.size()
 	for i in Q.MODES.size():
 		var mode=Q.MODES[i]
@@ -413,7 +413,7 @@ func draw_battle(h) -> void:
 	var q=h.data.get("choice")
 	h.panel(r.question,T.SURFACE)
 	if q is Dictionary:
-		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词" if q.mode=="choose_word" else "听发音，选择图片" if q.mode=="listen_picture" else "听发音，选英文释义" if q.mode=="listen_gloss" else "把例句归入对应框架" if q.mode=="worldview_classify" else "补出必须显性化的成分" if q.mode=="worldview_restore" else "看句子，填入框架词" if q.mode=="worldview_cloze" else "把打乱的词排成句子" if q.mode=="worldview_order" else "选出框架用得对的一句" if q.mode=="worldview_fix" else "听发音，选择意思"
+		var title="选择中文意思" if q.mode=="choose_meaning" else "选择英文单词" if q.mode=="choose_word" else "听发音，选择图片" if q.mode=="listen_picture" else "听发音，选英文释义" if q.mode=="listen_gloss" else "把例句归入对应框架" if q.mode=="worldview_classify" else "补出必须显性化的成分" if q.mode=="worldview_restore" else "把句子归入具体句型" if q.mode=="worldview_skeleton" else "看句子，填入框架词" if q.mode=="worldview_cloze" else "把打乱的词排成句子" if q.mode=="worldview_order" else "选出框架用得对的一句" if q.mode=="worldview_fix" else "听发音，选择意思"
 		var head=title
 		if q.answered:
 			head="看清正确答案" if not q.correct else "答对了"
@@ -428,7 +428,7 @@ func draw_battle(h) -> void:
 			label(h,"先听发音，再选图片" if q.mode=="listen_picture" else "先听发音，再选一条英文释义" if q.mode=="listen_gloss" else "先听发音，再选意思",Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),15,T.MUTED)
 		else:
 			var revealed=Q.shown_zh.get(str(q.token),false)
-			label(h,str(h.data.lastAnswer.word) if q.answered else q.prompt,Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),14 if q.answered else 19 if q.mode=="choose_word" or q.mode=="worldview_classify" or q.mode=="worldview_restore" or q.mode=="worldview_cloze" or q.mode=="worldview_order" or q.mode=="worldview_fix" else 27,T.TEXT)
+			label(h,str(h.data.lastAnswer.word) if q.answered else q.prompt,Rect2(r.question.position+Vector2(12,26),r.question.size-Vector2(24,28)),14 if q.answered else 19 if q.mode=="choose_word" or q.mode=="worldview_classify" or q.mode=="worldview_restore" or q.mode=="worldview_skeleton" or q.mode=="worldview_cloze" or q.mode=="worldview_order" or q.mode=="worldview_fix" else 27,T.TEXT)
 			if q.answered:
 				# 中文要自己点开：先确认听懂了，再对答案。
 				if revealed:
