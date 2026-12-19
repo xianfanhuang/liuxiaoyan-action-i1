@@ -44,7 +44,9 @@
 
 兼容现有词书加载链路：`id / word / meaning / example / translation / pack` 直接进引擎词池；扩展字段（module / imagery / pattern / gloss）供世界观专用题型读取。
 
-**已知词基础表**：`godot/bridge/known-base.mjs` 汇总基础功能词、`data/books/common-words.json` 内置常用词与各词池主词；`sentenceWithinGate()` 判定句料生词差，`corpusGate()` 出覆盖率与生词分布。常用词表为种子层，随真实句料覆盖补充。
+**已知词基础表**：`godot/bridge/known-base.mjs` 汇总基础功能词、`data/books/stopwords.json` 与 `data/books/common-words.json` 内置常用词、各词池主词；`sentenceWithinGate()` 判定句料生词差，`corpusGate()` 出覆盖率与生词分布。常用词表为种子层，随真实句料覆盖补充。
+
+**真实句料**：`tools/fetch_worldview_corpus.mjs` 从 Tatoeba（CC BY 2.0 FR，人工中译）按节点抽句，入库 `data/books/worldview-corpus.json`，每条留痕句子 id / 译者 / 授权 / 作者。当前为评审种子队列，关键词匹配存在语义弱匹配，未接入出题；评审通过后用于跨新句复验。
 
 ## 四、题型
 

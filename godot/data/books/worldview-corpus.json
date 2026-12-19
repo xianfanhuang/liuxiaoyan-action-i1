@@ -1,0 +1,584 @@
+{
+ "wv_at": [
+  {
+   "en": "Look at you!",
+   "zh": "看看你！",
+   "sentence": 6581132,
+   "author": "Eccles17",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Keep at it!",
+   "zh": "加油！",
+   "sentence": 3985977,
+   "author": "ddnktr",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Look at him.",
+   "zh": "看他。",
+   "sentence": 2355809,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_under": [
+  {
+   "en": "Things are under control.",
+   "zh": "一切都在控制之中。",
+   "sentence": 10553765,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Get under the table.",
+   "zh": "爬到桌子底下去。",
+   "sentence": 9131704,
+   "author": "megamanenm",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Keep it under guard.",
+   "zh": "把他看住。",
+   "sentence": 3421927,
+   "author": "AlanF_US",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_over": [
+  {
+   "en": "March is over.",
+   "zh": "三月已过。",
+   "sentence": 13187504,
+   "author": "atitarev",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "It is over.",
+   "zh": "已经结束了。",
+   "sentence": 11206166,
+   "author": "Aznay",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Winter is over.",
+   "zh": "冬天过了。",
+   "sentence": 9195428,
+   "author": "sundown",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_above": [
+  {
+   "en": "Health is above wealth.",
+   "zh": "健康比财富重要。",
+   "sentence": 238971,
+   "author": "hebrajska",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Above all, be patient.",
+   "zh": "尤其是要有耐心。",
+   "sentence": 24789,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Above all, look after yourself.",
+   "zh": "无论如何，细心地照顾你自己",
+   "sentence": 12075391,
+   "author": "sundown",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_below": [
+  {
+   "en": "He is below contempt.",
+   "zh": "他让人讨厌透顶。",
+   "sentence": 1565758,
+   "author": "CM",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Please leave a comment below.",
+   "zh": "请在下面留下评论。",
+   "sentence": 13137720,
+   "author": "atitarev",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Please translate the sentence below.",
+   "zh": "请把下面的句子翻译一下。",
+   "sentence": 9093306,
+   "author": "sundown",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_through": [
+  {
+   "en": "Strength through unity.",
+   "zh": "三个臭皮匠，赛过诸葛亮。",
+   "sentence": 1068373,
+   "author": "tomalrussell",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "I'm wet through.",
+   "zh": "我湿了。",
+   "sentence": 10794642,
+   "author": "sundown",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Please let me through.",
+   "zh": "请让我过去一下。",
+   "sentence": 7774214,
+   "author": "AlanF_US",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_across": [
+  {
+   "en": "He travels across the sea.",
+   "zh": "他在海上旅行。",
+   "sentence": 7808538,
+   "author": "sharris123",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "She came across the street.",
+   "zh": "她过了马路。",
+   "sentence": 315882,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "They live across the river.",
+   "zh": "他们住在河对面。",
+   "sentence": 307015,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_along": [
+  {
+   "en": "I played along.",
+   "zh": "我同意了。",
+   "sentence": 5569528,
+   "author": "Hybrid",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Move along, please.",
+   "zh": "继续，不要停下来。",
+   "sentence": 273574,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Bring your compass along.",
+   "zh": "拿上你们的指南针。",
+   "sentence": 11298161,
+   "author": "Aphima",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_between": [
+  {
+   "en": "Hide between the cars.",
+   "zh": "藏在车子之间。",
+   "sentence": 12152677,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Read between the lines.",
+   "zh": "读懂字里行间的意思。",
+   "sentence": 322227,
+   "author": "Eldad",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Choose between the two.",
+   "zh": "在两者之间做选择。",
+   "sentence": 280838,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_among": [
+  {
+   "en": "Choose one from among these.",
+   "zh": "从中选一个。",
+   "sentence": 55131,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "He is a gentleman among gentlemen.",
+   "zh": "他是一位绅士。",
+   "sentence": 1276667,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "There is honor even among thieves.",
+   "zh": "盗亦有道。",
+   "sentence": 441338,
+   "author": "CM",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_into": [
+  {
+   "en": "I bumped into her.",
+   "zh": "我偶然碰到了她。",
+   "sentence": 3914392,
+   "author": "CH",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Get into your car.",
+   "zh": "进你的车里。",
+   "sentence": 3636095,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Tom got into trouble.",
+   "zh": "汤姆遇上麻烦了。",
+   "sentence": 3405206,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_onto": [
+  {
+   "en": "I'll hold onto this.",
+   "zh": "让我拿着。",
+   "sentence": 2548310,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Put it onto the table.",
+   "zh": "把它放在桌上。",
+   "sentence": 770054,
+   "author": "marloncori",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "He jumped onto the table.",
+   "zh": "他跳上了桌子。",
+   "sentence": 713165,
+   "author": "CM",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_beside": [
+  {
+   "en": "Sit beside me.",
+   "zh": "坐我旁边。",
+   "sentence": 250344,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Tom sat beside Mary.",
+   "zh": "汤姆坐在玛丽旁边。",
+   "sentence": 1028117,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Everyone's here besides him.",
+   "zh": "除了他每个人都在这里。",
+   "sentence": 10268854,
+   "author": "LimeGreenTeknii",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_behind": [
+  {
+   "en": "Look behind you!",
+   "zh": "瞧你身后。",
+   "sentence": 473820,
+   "author": "FeuDRenais",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Look behind you.",
+   "zh": "瞧你身后。",
+   "sentence": 433623,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Wait behind the door.",
+   "zh": "在门后等着。",
+   "sentence": 13486794,
+   "author": "frpzzd",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_in_front_of": [
+  {
+   "en": "Use the front door.",
+   "zh": "走前门。",
+   "sentence": 3393289,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "My front teeth stick out.",
+   "zh": "我门牙突出。",
+   "sentence": 7213391,
+   "author": "CM",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Mark performed in front of people.",
+   "zh": "马克在众人面前表演。",
+   "sentence": 11567428,
+   "author": "Amastan",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_near": [
+  {
+   "en": "Christmas drew near.",
+   "zh": "圣诞节近了。",
+   "sentence": 373239,
+   "author": "kotobaboke",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Christmas is drawing near.",
+   "zh": "圣诞快到了。",
+   "sentence": 7653927,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "My flat is near.",
+   "zh": "我的公寓在这附近。",
+   "sentence": 7165429,
+   "author": "deniko",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_done": [
+  {
+   "en": "My phone got broken.",
+   "zh": "我的电话坏了。",
+   "sentence": 11640036,
+   "author": "morbrorper",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "The lock's broken.",
+   "zh": "锁坏了。",
+   "sentence": 10142070,
+   "author": "ddnktr",
+   "license": "CC0 1.0",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Is your skull broken?",
+   "zh": "你的脑袋坏了吗？",
+   "sentence": 7782262,
+   "author": "sharris123",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_participle_as_modifier": [
+  {
+   "en": "No crying outside.",
+   "zh": "不准在外面哭。",
+   "sentence": 9131507,
+   "author": "megamanenm",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_get_done": [
+  {
+   "en": "It hurts! Stop!",
+   "zh": "好痛！快住手！",
+   "sentence": 13201834,
+   "author": "LeviHighway",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "His stomach hurts.",
+   "zh": "他肚子疼。",
+   "sentence": 13087567,
+   "author": "anzart",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "My eye hurts.",
+   "zh": "我的眼睛疼。",
+   "sentence": 12278114,
+   "author": "FishlandicFishy",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_sv": [
+  {
+   "en": "Birds have wings.",
+   "zh": "鸟有翅膀。",
+   "sentence": 1476885,
+   "author": "weihaiping",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "The birds fly.",
+   "zh": "鸟类飞行。",
+   "sentence": 609681,
+   "author": "kroko",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Birds lay eggs.",
+   "zh": "鸟下蛋。",
+   "sentence": 278220,
+   "author": "CK",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_article": [
+  {
+   "en": "Serve the people.",
+   "zh": "为人民服务。",
+   "sentence": 14065492,
+   "author": "jan_OkulaJu",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "Drive the car!",
+   "zh": "你，开车！",
+   "sentence": 13922436,
+   "author": "frpzzd",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "The computer fell.",
+   "zh": "电脑崩溃了。",
+   "sentence": 13917276,
+   "author": "princessfairy45",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_intransitive": [
+  {
+   "en": "Nobody was late.",
+   "zh": "没有人迟到。",
+   "sentence": 8996196,
+   "author": "shekitten",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "It is late.",
+   "zh": "很晚了。",
+   "sentence": 4669315,
+   "author": "bandeirante",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "We are late.",
+   "zh": "我们迟到了。",
+   "sentence": 819857,
+   "author": "CC",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ],
+ "wv_ditransitive": [
+  {
+   "en": "We are English.",
+   "zh": "我们是英国人。",
+   "sentence": 9270103,
+   "author": "DJ_Saidez",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "She is English.",
+   "zh": "他是英国人。",
+   "sentence": 5236573,
+   "author": "Adelpa",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  },
+  {
+   "en": "I am English.",
+   "zh": "我是英国人。",
+   "sentence": 3221065,
+   "author": "CN",
+   "license": "CC BY 2.0 FR",
+   "source": "Tatoeba"
+  }
+ ]
+}
