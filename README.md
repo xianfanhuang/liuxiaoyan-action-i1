@@ -30,7 +30,7 @@
 
 ## 玩法
 
-选四级、六级、考研或「英语世界观」词书，按拼写、选词义、选单词、听音选义等训练完成每轮，在战斗中积累经验与哈弗币。网页版请横屏使用，进度存在浏览器本地，顶栏可导出 JSON 备份。世界观模块的体系划分与数据 schema 见 `docs/worldview.md`；全球现成方案对比见 `docs/worldview-benchmark.md`；原版娃母语习得机制对照见 `docs/native-acquisition-benchmark.md`；成人/大童全局最优解见 `docs/adult-optimal-path.md`；闭环推进模式见 `docs/loop-engineering.md`。
+选四级、六级、考研或「英语世界观」词书，按拼写、选词义、选单词、听音选义等训练完成每轮，在战斗中积累经验与哈弗币。网页版请横屏使用，进度存在浏览器本地，顶栏可导出 JSON 备份。世界观模块的体系划分与数据 schema 见 `docs/worldview.md`；全球现成方案对比见 `docs/worldview-benchmark.md`；原版娃母语习得机制对照见 `docs/native-acquisition-benchmark.md`；成人/大童全局最优解见 `docs/adult-optimal-path.md`；闭环推进模式见 `docs/loop-engineering.md`；二期 AI 驱动迭代方案见 `docs/phase2-ai-driven-plan.md`。
 
 ## 本地运行
 
