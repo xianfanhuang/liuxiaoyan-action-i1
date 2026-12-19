@@ -52,6 +52,9 @@ export const reviewDelay=(due,now)=>{
 const retention=(card,now)=>card?.stability>0&&card.last_review?scheduler.forgetting_curve(Math.max(0,(now-new Date(card.last_review))/DAY),card.stability):null;
 export const SOURCES={new:'未学新词',due:'到期复习',wrong:'错词巩固',saved:'我的收藏',all:'全部词汇'};
 export const PILLARS=Object.freeze({space:'空间图式',flow:'能量流向',skeleton:'句型骨架',explicit:'关系显性化',force:'动词作用力'});
+export const STAGES=Object.freeze({novice:'陌生',recognize:'辨认',recall:'回忆',produce:'独立产出'});
+const DIM_LABELS=Object.freeze({breadth:'词汇广度',listen:'听力辨识',recall:'回忆独立度',structure:'结构掌握'});
+const LEVEL_LABELS=Object.freeze({cold:'冷启动',beginner:'入门',intermediate:'基础',advanced:'进阶'});
 export const localDay=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 const validPos=new Set(['all','noun','verb','adjective']);
 const matchesPos=(w,pos)=>pos==='all'||({noun:/(^|[\s;；])n\./i,verb:/(^|[\s;；])v[ti]?\./i,adjective:/(^|[\s;；])(?:a|adj)\./i}[pos]?.test(w.meaning));
@@ -317,12 +320,65 @@ export class StudyPlanner {
   focusPillars(book=null){
     return this.pillarStats(book).filter(g=>g.weak>0||g.err>0).map(g=>({pillar:g.pillar,label:g.label,weak:g.weak,err:g.err}));
   }
-  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);const g=corpusGate(allBookWords(book));const corpus={total:g.total,within:g.within,unknown:g.unknown,unknownDist:g.unknownDist};return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),focusPillars:this.focusPillars(book),reverify:this.reverifyStats(),corpus,scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
+  // 掌握阶梯：陌生 → 辨认 → 回忆 → 独立产出。依据独立回忆次数、间隔稳定性、未决状态落位，供题型升降级与画像展示。
+  stageOf(id, profile, now=this.now()){
+    const card=this.data.cards[id],e=this.data.evidence[id];
+    const pw=profile?.words?.[id];
+    const seen=!!card||!!e||!!pw;
+    if(!seen)return {stage:'novice',label:STAGES.novice,reasons:['尚未见到这个词']};
+    const independent=e?.independent??0;
+    const stable=(e?.recallDays?.length??0)>=3&&(card?.scheduled_days??0)>=7&&card?.lastRating===Rating.Good&&!e?.unresolved&&new Date(card?.due??0)>now;
+    if(independent>0)return stable
+      ?{stage:'produce',label:STAGES.produce,reasons:['多次独立回忆','间隔稳定','未决已清']}
+      :{stage:'recall',label:STAGES.recall,reasons:['有独立回忆','间隔尚不稳定']};
+    return {stage:'recognize',label:STAGES.recognize,reasons:[(e?.recognized??0)>0?'辨认答对':'见过词义','尚未独立回忆']};
+  }
+  // 阶梯分布：按词书统计四档落位，供界面展示与后续按阶梯派发题型。
+  stageBreakdown(book, profile){
+    const pool=allBookWords(book);
+    const counts={novice:0,recognize:0,recall:0,produce:0};
+    const byStage={novice:[],recognize:[],recall:[],produce:[]};
+    for(const w of pool){const s=this.stageOf(w.id,profile);counts[s.stage]++;byStage[s.stage].push(w.id);}
+    return {counts,total:pool.length,byStage};
+  }
+  // 个人画像：四子维度 0–100 合成总档，标出最弱两维与可解释依据；无记录时回冷启动，规则路径可独立跑。
+  profileSummary(book, profile){
+    const now=this.now(),pool=allBookWords(book);
+    const seen=pool.filter(w=>this.data.cards[w.id]||this.data.evidence[w.id]||profile?.words?.[w.id]);
+    const g=corpusGate(pool);
+    const ls=this.listenStats();
+    let indWords=0,attempts=0,correct=0;
+    for(const e of Object.values(this.data.evidence)){if((e.independent??0)>0)indWords++;attempts+=e.attempt??0;correct+=e.correct??0;}
+    const ps=this.pillarStats(book);
+    const breadth=pool.length?Math.round(seen.length/pool.length*100):0;
+    const listen=ls.attempts?Math.round(ls.accuracy*0.7+ls.fastRate*0.3):0;
+    const recall=seen.length?Math.round(indWords/seen.length*100):0;
+    const structure=ps.length?Math.round(ps.reduce((a,p)=>a+Math.max(0,1-p.weak/p.seen),0)/ps.length*100):0;
+    const dims={breadth,listen,recall,structure};
+    const avg=Math.round(Object.values(dims).reduce((a,b)=>a+b,0)/4);
+    const level=seen.length===0?'cold':avg<34?'beginner':avg<67?'intermediate':'advanced';
+    const sorted=Object.entries(dims).sort((a,b)=>a[1]-b[1]);
+    const weakDims=sorted.slice(0,2).map(([k])=>k);
+    const miss=ls.missAudio>=ls.missFamily&&ls.missAudio>=ls.missUnknown?'missAudio':ls.missFamily>=ls.missUnknown?'missFamily':'missUnknown';
+    const missLabel={missAudio:'听不清发音',missFamily:'辨错词族',missUnknown:'生词卡住'}[miss];
+    const weakness=[];
+    if(weakDims.includes('breadth'))weakness.push({dim:'breadth',detail:`已见 ${seen.length}/${pool.length} 词`});
+    if(weakDims.includes('listen'))weakness.push({dim:'listen',detail:ls.attempts?`辨识正确率 ${ls.accuracy}%，错因偏 ${missLabel}`:'尚无听力记录'});
+    if(weakDims.includes('recall'))weakness.push({dim:'recall',detail:seen.length?`独立回忆 ${indWords}/${seen.length} 词`:'尚无回忆记录'});
+    if(weakDims.includes('structure'))weakness.push({dim:'structure',detail:ps.length?`薄弱桩 ${ps.filter(p=>p.weak>0).length}/${ps.length}`:'尚无结构记录'});
+    const reasons=seen.length===0
+      ?['暂无学习记录，按默认 i+1 档位，先以探针题估水平']
+      :[`见过 ${seen.length}/${pool.length} 词`,`四档信号：词汇 ${breadth}、听力 ${listen}、回忆 ${recall}、结构 ${structure}`];
+    return {level,levelLabel:LEVEL_LABELS[level],
+      dims:Object.fromEntries(Object.entries(dims).map(([k,v])=>[k,{score:v,label:DIM_LABELS[k]}])),
+      weakDims,weakness,seen:seen.length,total:pool.length,reasons};
+  }
+  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);const g=corpusGate(allBookWords(book));const corpus={total:g.total,within:g.within,unknown:g.unknown,unknownDist:g.unknownDist};return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),focusPillars:this.focusPillars(book),reverify:this.reverifyStats(),profile:this.profileSummary(book,profile),stages:this.stageBreakdown(book,profile),corpus,scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
   wordStatus(w,profile,now=this.now()){
     const card=this.data.cards[w.id],e=this.data.evidence[w.id],due=card?.due??profile.words[w.id]?.due??0;
     const stable=(e?.recallDays.length??0)>=3&&(card?.scheduled_days??0)>=7&&card?.lastRating===Rating.Good&&!e?.unresolved&&new Date(due)>now;
     const date=new Date(due),dueAt=card?`${String(date.getMonth()+1).padStart(2,'0')}/${String(date.getDate()).padStart(2,'0')} ${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`:'待安排';
-    return {id:w.id,word:w.word,meaning:w.meaning,phonetic:w.phonetic??'',due,dueAt,reviewIn:reviewDelay(due,now),overdue:new Date(due)<=now,stable,
+    return {id:w.id,word:w.word,meaning:w.meaning,phonetic:w.phonetic??'',due,dueAt,reviewIn:reviewDelay(due,now),overdue:new Date(due)<=now,stable,stage:this.stageOf(w.id,profile,now).stage,stageLabel:this.stageOf(w.id,profile,now).label,
       status:e?.unresolved?'需重学':stable?'较稳定':(e?.independent??0)>0?'巩固中':'待独立回忆'};
   }
   memorySummary(book,profile,selectedId='',page=0){
