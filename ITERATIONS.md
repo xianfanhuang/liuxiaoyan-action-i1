@@ -266,6 +266,19 @@ flow 节点框架词是类别名（doing / done），句子里是分词形态（
 
 验证：esbuild 探针回归四档阶梯（novice/recognize/recall/produce 均正确落位）；冷启动两本词书 level=cold、breadth=0；`cd web && npm run build` 通过。已知边界：题型升降级尚未按阶梯自动切换；画像字段未接 UI 展示；结构维度对普通词书无桩证据时记 0 并标尚无记录。
 
+## v20 · 二期第一批：难度与批次动态化（2026-12-20）
+
+**目标**：在本地规则层按画像水平、当日状态、薄弱积压动态调批次、新复习配比与 i+1 阈值。
+
+实现：
+- `study.mjs` 新增 `paceAdjustment()`：按 level、当日 accuracy/streak、未决与错因词积压，出 `factor / batch / newShare / reviewBias / gateLimit / reasons`；冷启动小批次起步，低正确率减量，薄弱积压压新词先清复习，状态稳可略加。
+- `summary()` 暴露 `pace`；`corpus` 闸门阈值随 level（cold/beginner=1，intermediate=2，advanced=3）。
+- `dailySelection()` 接入 pace：新词批次按 `newShare` 封顶，`pace` 随计划值透出。
+
+改动文件：`godot/bridge/study.mjs`、`docs/learning.js`。
+
+验证：探针回归冷启动（factor 0.8、gateLimit 1）与薄弱积压（reviewBias 0.3、newShare 0.7）；`cd web && npm run build` 通过。已知边界：出题侧 `choice-questions.mjs` 闸门仍固定 limit=1，level 阈值尚未接进实时出题；pace 为建议值，未改用户设置；画像与 pace 字段未接 UI。
+
 ## 待做（闭环顺序）
 
 - 环-11 待补：句料语义过滤与评审、评审句接入跨新句复验、未覆盖节点补召回；环-10 待补：复合句句型拆分、句型归类错因回桩、题型交叉出题；环-9 待补：多成分还原、还原错因细类、跨句指称还原；环-7 待补：常用词表按真实语料频率扩充；环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类

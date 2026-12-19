@@ -255,16 +255,18 @@ export class StudyPlanner {
   dailySelection(book,profile){
     const key=JSON.stringify([book,this.data.settings,Math.floor(this.now().getTime()/1000)]);
     if(this.dailyCache?.key===key&&this.dailyCache.profile===profile)return this.dailyCache.value;
+    const pace=this.paceAdjustment(book,profile);
     const today=this.dayStatus(),remaining=Math.max(0,today.goal-today.count);
     const due=this.selection(book,profile,{source:'due',pos:'all',chapter:0,recall:true});
     const fresh=this.selection(book,profile,{source:'new',pos:'all',chapter:0,recall:false});
     let action='done',pool=[],recall=false,title='今日计划已完成',detail='当前没有到期词。下次到期再来复习，也可以进入自主练习。';
+    const freshCap=Math.round(remaining*pace.newShare);
     if(today.ready&&!today.checked){action='checkin';title='完成今日打卡';detail='今日总目标已达到。打卡后，仍可继续复习到期词。';}
     else if(due.available){action='review';pool=due.pool;recall=true;title='先复习到期词';detail='按到期时间从早到晚安排；根据中文独立拼写，提示后会穿插复测。';}
-    else if(remaining&&fresh.available){action='learn';pool=fresh.pool.slice(0,remaining);title='学习一组新词';detail='先看词义、听读音并拼写，再遮住英文回忆同一组单词；同批已避开词形与词义相近的词。';}
+    else if(remaining&&fresh.available){action='learn';pool=fresh.pool.slice(0,Math.max(1,freshCap));title='学习一组新词';detail='先看词义、听读音并拼写，再遮住英文回忆同一组单词；同批已避开词形与词义相近的词。';}
     else if(remaining){action='empty';title='本书暂无未学新词';detail='当前也没有到期词。可以换一本词书，或进入自主练习巩固已学内容。';}
     if(isChoice(this.data.settings.answerMode)&&pool.length)detail='四选一辨认词义，答后查看解析；错题会穿插重练，辨认不计入独立拼写掌握。';
-    const value={action,title,detail,book,remaining,due:due.available,newAvailable:fresh.available,recall,pool,
+    const value={action,title,detail,book,remaining,due:due.available,newAvailable:fresh.available,recall,pool,pace,
       preview:pool.map(({id,word,meaning,phonetic=''})=>({id,word,meaning,phonetic})),
       count:pool.length,steps:pool.length*(recall||isChoice(this.data.settings.answerMode)?1:2),settings:{source:recall?'due':'new',recall,answerMode:this.data.settings.answerMode},sourceLabel:recall?'今日到期复习':'今日新词'};
     this.dailyCache={key,profile,value};return value;
@@ -373,7 +375,28 @@ export class StudyPlanner {
       dims:Object.fromEntries(Object.entries(dims).map(([k,v])=>[k,{score:v,label:DIM_LABELS[k]}])),
       weakDims,weakness,seen:seen.length,total:pool.length,reasons};
   }
-  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);const g=corpusGate(allBookWords(book));const corpus={total:g.total,within:g.within,unknown:g.unknown,unknownDist:g.unknownDist};return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),focusPillars:this.focusPillars(book),reverify:this.reverifyStats(),profile:this.profileSummary(book,profile),stages:this.stageBreakdown(book,profile),corpus,scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
+  // 难度与批次动态化：按画像水平、当日正确率、薄弱积压调批次、新复习配比与 i+1 阈值。
+  // 只给建议值与依据，不改用户设置；模型不可用时规则路径独立可跑。
+  paceAdjustment(book, profile){
+    const today=this.dayStatus();
+    const p=this.profileSummary(book,profile);
+    const rv=this.reverifyStats();
+    const reasons=[];
+    let factor=1;
+    const weakLoad=rv.unresolved+rv.errWords;
+    let reviewBias=0;
+    if(weakLoad>=5){reviewBias=0.3;reasons.push('待补薄弱词较多，先清复习');}
+    else if(weakLoad>=2){reviewBias=0.15;}
+    if(today.attempts>=5&&today.accuracy<60){factor=Math.min(factor,0.7);reasons.push('当日正确率偏低，减量巩固');}
+    if(today.accuracy>=85&&today.streak>=3){factor=Math.min(1.15,factor);reasons.push('状态稳定，可维持或略加');}
+    if(p.level==='cold'){factor=Math.min(factor,0.8);reasons.push('尚无记录，按小批次起步');}
+    const base=this.data.settings.batch;
+    const batch=Math.max(5,Math.round(base*factor/5)*5);
+    const newShare=Math.max(0.4,Math.min(0.9,1-reviewBias));
+    const gateLimit={cold:1,beginner:1,intermediate:2,advanced:3}[p.level]??1;
+    return {factor:Math.round(factor*100)/100,batch,newShare:Math.round(newShare*100)/100,reviewBias,level:p.level,gateLimit,reasons};
+  }
+  summary(book,profile){const {pool,...value}=this.selection(book,profile);const {pool:dailyPool,...daily}=this.dailySelection(book,profile);const pace=this.paceAdjustment(book,profile);const g=corpusGate(allBookWords(book),pace.gateLimit);const corpus={total:g.total,within:g.within,unknown:g.unknown,unknownDist:g.unknownDist,limit:g.limit};return {...value,daily,today:this.dayStatus(),listen:this.listenStats(),pillar:this.pillarStats(book),focusPillars:this.focusPillars(book),reverify:this.reverifyStats(),profile:this.profileSummary(book,profile),stages:this.stageBreakdown(book,profile),pace,corpus,scheduler:'FSRS 6 / ts-fsrs 5.2.3'};}
   wordStatus(w,profile,now=this.now()){
     const card=this.data.cards[w.id],e=this.data.evidence[w.id],due=card?.due??profile.words[w.id]?.due??0;
     const stable=(e?.recallDays.length??0)>=3&&(card?.scheduled_days??0)>=7&&card?.lastRating===Rating.Good&&!e?.unresolved&&new Date(due)>now;
