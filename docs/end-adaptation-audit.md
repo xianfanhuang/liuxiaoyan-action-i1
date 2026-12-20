@@ -35,8 +35,8 @@
 | 画像概览：节奏建议 | ✅ | ✅ 概览条第三行 | — | `study.pace.reasons` | P1 已镜像（v30） |
 | 错因计数 errKinds | ✅ 数据已出 | ❌ | — | `study.profile.errKinds` | **P1** 移动端展示待接 |
 | 今日目标 / 连续天数 | ✅ StudyCenter 右栏 | ⚠️ plan 页仅 count/goal 条 | — | `study.today` | **P1** 周历、streak、totalDays 移动缺 |
-| 收藏 / 错词 / 全部筛选 + 分页 | ✅ collection | ⚠️ memory 仅前 3–6 行 | — | `collectionSnapshot` / `selection` | **P1** 筛选页签与分页移动缺 |
-| 远征路线关卡选择 | ✅ map | ❌ 无入口 | — | `profile.stages` | **P1** 移动端缺入口 |
+| 收藏 / 错词 / 全部筛选 + 分页 | ✅ collection | ✅ 仓库页签 + 分页；记忆曲线分页 | — | `collectionSnapshot` / `memorySummary` | P1 已镜像（v31） |
+| 远征路线关卡选择 | ✅ map | ✅ 航路导航 + 纵向节点列表 + 开始行动 | — | `profile.stages` | P1 已镜像（v31） |
 | 符文改装 / 委托领取 | ✅ arsenal | ⚠️ progression 仅补给 | — | `profile.runes`、`profile.commissions` | **P2** 移动端缺 |
 | 干员 / 队员搭配 | ✅ spirits | ✅ draw_operators | — | `profile.avatars/spirits` | 已镜像 |
 | 补给商店 | ✅ supplies | ✅ build_growth | — | `profile.recruitment.supplies` | 已镜像 |
@@ -54,9 +54,9 @@
 ## 五、建议实施顺序
 
 1. ~~**P0 画像概览移动镜像**~~（v29 已完成）：`mobile_ui.gd` `build_overview()` 在 plan 页顶部出三行紧凑信息；`--check-only` 通过，横竖屏/真机目检待导出环境。
-2. **P1 弱项与节奏信号上屏**：`pace.reasons` 与 `errKinds` 拼进概览副行；周历 / streak 补到 plan 页底部。
-3. **P1 词汇库筛选与分页**：memory/collection 页接全部 / 待巩固 / 收藏页签与上一页下一页，复用桌面 `collected()` 口径。
-4. **P1 远征路线入口**：plan 页补「继续远征」入口到 map。
+2. **P1 弱项与节奏信号上屏**：`pace.reasons` 已上屏（v30）；`errKinds` 两端一起接，周历 / streak / totalDays 仍待补到 plan 页底部。
+3. ~~**P1 词汇库筛选与分页**~~（v31 已完成）：仓库页全部/待巩固/收藏页签 + 分页，记忆曲线独立分页；复用桌面 `collected()` 口径。
+4. ~~**P1 远征路线入口**~~（v31 已完成）：顶部「航路」入口到 map，纵向节点列表 + 开始行动；节点超 6 个的滚动留待真机。
 5. **P2 符文 / 委托、短文关移动镜像**：随批次三近线诊断一并补。
 6. **web 外壳压测**：窄屏（≤360px）顶栏三按钮是否换行/溢出；必要时压缩字号或收拢为菜单。
 

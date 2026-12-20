@@ -12,6 +12,9 @@ var draft_goal=20
 var draft_mode="spelling"
 var start_pending=false
 var orientation_paused=false
+var m_collection_filter="all"
+var m_collection_page=0
+var m_selected_stage=0
 
 static func phone_window(window) -> bool:
 	var sz:Vector2i=window.size
@@ -86,6 +89,8 @@ func build(h) -> void:
 			var b=button(h,["学习","干员","成长"][i],Rect2(194+i*64,7,60,36),func():h.go(target),selected,false,"MobileNav_"+target)
 			var normal=T.style(Color.TRANSPARENT,T.GREEN if selected else Color.TRANSPARENT)
 			normal.set_border_width_all(0);normal.border_width_bottom=2;b.add_theme_stylebox_override("normal",normal)
+	button(h,"仓库",Rect2(386,7,56,36),func():m_collection_page=0;h.go("collection"),h.page=="collection",false,"MobileNavCollection")
+	button(h,"航路",Rect2(448,7,56,36),func():h.go("map"),h.page=="map",false,"MobileNavMap")
 	button(h,"声音",Rect2(w-72,7,56,36),func():h.go("sound"),false,false,"MobileSound")
 	match h.page:
 		"battle":build_battle(h)
@@ -101,8 +106,9 @@ func build(h) -> void:
 			var calm_on=bool(h.data.get("study",{}).get("settings",{}).get("calm",false))
 			var controls=[["游戏音效",h.battle_audio.effects_enabled,func():h.battle_audio.toggle_effects();h.rebuild()],["单词读音",h.battle_audio.words_enabled,func():h.battle_audio.toggle_words();h.rebuild()],["总监语音",h.mentor_voice.enabled,func():h.mentor_voice.toggle();h.rebuild()],["减少动效",h.slow_motion,func():h.slow_motion=not h.slow_motion;h.rebuild()],["低压模式（学习不计时）",calm_on,func():h.bridge.request("study_settings",{"calm":not calm_on});h.rebuild()]]
 			for i in controls.size():button(h,controls[i][0]+("：开" if controls[i][1] else "：关"),Rect2(16 if portrait else 16+(i%2)*w/2,100+(i if portrait else i/2)*60,w-32 if portrait else w/2-24,48),controls[i][2],controls[i][1])
-		"memory","collection":
-			button(h,"复习到期词",Rect2(16,ht-106,w-32,48),func():h.bridge.request("review_start"),true,h.data.get("memory",{}).get("due",0)==0)
+		"map":build_map(h)
+		"memory":build_memory(h)
+		"collection":build_collection(h)
 		_ :build_plan(h)
 
 func plan_area() -> Rect2:
@@ -287,6 +293,76 @@ func draw_operators(h) -> void:
 	h.text_at(op.role,canvas.x*0.5+106,82,13,T.GREEN)
 	h.draw_character(op.id,h.operator_select.tab if h.operator_select.playing else "idle",h.operator_select.clock if h.operator_select.playing else h.ui_time,Rect2(canvas.x*0.75-side/2,46,side,side))
 	h.text_at(op.skill+" / "+op.ultimate,canvas.x*0.5+24,318,13,T.MUTED)
+
+func m_collected(h) -> Array:
+	var rows: Array = h.data.get("collection", [])
+	var saved: Array = h.profile().get("notebook", {}).get("saved", [])
+	if m_collection_filter == "review": return rows.filter(func(w): return w.get("needsReview", w.get("streak", 0) < 3))
+	if m_collection_filter == "saved": return rows.filter(func(w): return saved.has(w.get("id")))
+	return rows
+
+func build_collection(h) -> void:
+	var w=canvas.x;var ht=canvas.y
+	var titles={"all":"词汇仓库","review":"错词巩固","saved":"收藏词汇"}
+	h.text_at(titles.get(m_collection_filter,"词汇仓库"),16,94,22,T.TEXT)
+	button(h,"记忆曲线",Rect2(w-136,86,120,30),func():h.go("memory"),false,false,"MemoryEntry")
+	var keys=["all","review","saved"];var labels=["全部","待巩固","收藏"]
+	var tw=(w-32-16)/3
+	for i in 3:
+		var key=keys[i]
+		button(h,labels[i],Rect2(16+i*(tw+8),104,tw,34),func():m_collection_filter=key;m_collection_page=0;h.rebuild(),m_collection_filter==key,false,"MobileColTab_"+key)
+	var rows=m_collected(h)
+	var per=4
+	var pages=maxi(1,ceil(rows.size()/float(per)))
+	m_collection_page=clampi(m_collection_page,0,pages-1)
+	if rows.is_empty():
+		label(h,"这里还没有词条。先学习一个词，这里会同步出现。",Rect2(16,170,w-32,60),15,T.MUTED)
+	for i in mini(per,maxi(0,rows.size()-m_collection_page*per)):
+		var wd:Dictionary=rows[m_collection_page*per+i]
+		var r=Rect2(16,150+i*52,w-32,48)
+		h.draw_rect(r,T.PANEL)
+		h.text_at(wd.get("word",""),r.position.x+12,r.position.y+22,16,T.TEXT)
+		h.text_at(str(wd.get("meaning","")),r.position.x+150,r.position.y+22,12,T.MUTED,w-300)
+		h.text_at(str(wd.get("memoryStatus","待独立回忆"))+" / "+str(wd.get("reviewIn","待安排")),r.position.x+12,r.position.y+40,11,T.RED if wd.get("needsReview",true) else T.GREEN)
+	button(h,"上一页",Rect2(16,ht-52,120,38),func():m_collection_page-=1;h.rebuild(),false,m_collection_page==0)
+	button(h,"下一页",Rect2(w-136,ht-52,120,38),func():m_collection_page+=1;h.rebuild(),false,(m_collection_page+1)*per>=rows.size())
+	var src={"all":"all","review":"wrong","saved":"saved"}.get(m_collection_filter,"all")
+	button(h,"用本书%s训练" % {"all":"全部词","review":"错词","saved":"收藏词"}.get(m_collection_filter,"词汇"),Rect2(150,ht-52,w-300,38),func():
+		h.bridge.request("study_settings",{"planMode":"custom","source":src,"recall":true});h.go("books"),true,false,"MobileColTrain")
+
+func build_memory(h) -> void:
+	var w=canvas.x;var ht=canvas.y
+	var mem:Dictionary=h.data.get("memory",{})
+	h.text_at("记忆曲线",16,94,22,T.TEXT)
+	button(h,"返回仓库",Rect2(w-136,86,120,30),func():h.go("collection"),false,false,"MemoryBack")
+	h.text_at("已学 %d · 到期 %d · 较稳定 %d · 待回忆 %d" % [mem.get("seen",0),mem.get("due",0),mem.get("stable",0),mem.get("needsRecall",0)],16,120,12,T.MUTED)
+	var rows:Array=mem.get("rows",[])
+	for i in mini(4,rows.size()):
+		var row=rows[i]
+		var r=Rect2(16,146+i*52,w-32,48)
+		h.draw_rect(r,T.PANEL)
+		h.text_at(row.get("word",""),r.position.x+12,r.position.y+22,16,T.TEXT)
+		h.text_at(str(row.get("status","")),r.position.x+150,r.position.y+22,12,T.MUTED,w-300)
+		h.text_at("复习 "+str(row.get("reviewIn","待安排")),r.position.x+12,r.position.y+40,11,T.GREEN if row.get("stable",false) else T.MUTED)
+	var page=int(mem.get("page",0));var pages=int(mem.get("pages",1))
+	button(h,"上一页",Rect2(16,ht-52,110,38),func():h.bridge.request("memory_page",{"page":page-1});h.rebuild(),false,page==0)
+	button(h,"下一页",Rect2(w-126,ht-52,110,38),func():h.bridge.request("memory_page",{"page":page+1});h.rebuild(),false,page+1>=pages)
+	button(h,"复习到期词 · %d" % mem.get("due",0),Rect2(138,ht-52,w-276,38),func():h.bridge.request("review_start"),true,mem.get("due",0)==0,"MemoryReview")
+
+func build_map(h) -> void:
+	var w=canvas.x;var ht=canvas.y
+	var stages:Array=h.data.get("stages",[])
+	h.text_at("远征航路",16,94,22,T.TEXT)
+	if m_selected_stage>=stages.size():m_selected_stage=0
+	var per=6
+	for i in mini(per,stages.size()):
+		var st:Dictionary=stages[i]
+		var r=Rect2(16,120+i*44,w-32,38)
+		var label=str(i+1).pad_zeros(2)+"  "+str(st.get("name",""))+("  ◆" if st.get("boss",false) else "")
+		button(h,label,r,func():m_selected_stage=i;h.rebuild(),i==m_selected_stage,false,"MapStage_"+str(i))
+	if not stages.is_empty():
+		var chosen:Dictionary=stages[m_selected_stage]
+		button(h,"开始这段行动" if chosen.get("unlocked",false) else "完成前一关解锁",Rect2(16,ht-52,w-32,38),func():h.bridge.request("start",{"id":chosen.get("id")}),true,not chosen.get("unlocked",false),"MapStart")
 
 func build_growth(h) -> void:
 	var w=canvas.x;var p=h.data.progression
