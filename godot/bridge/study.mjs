@@ -359,7 +359,9 @@ export class StudyPlanner {
     const g=corpusGate(pool);
     const ls=this.listenStats();
     let indWords=0,attempts=0,correct=0;
-    for(const e of Object.values(this.data.evidence)){if((e.independent??0)>0)indWords++;attempts+=e.attempt??0;correct+=e.correct??0;}
+    const ek={};
+    for(const e of Object.values(this.data.evidence)){if((e.independent??0)>0)indWords++;attempts+=e.attempt??0;correct+=e.correct??0;
+      for(const[k,v] of Object.entries(e.errKinds??{}))ek[k]=(ek[k]??0)+v;}
     const ps=this.pillarStats(book);
     const breadth=pool.length?Math.round(seen.length/pool.length*100):0;
     const listen=ls.attempts?Math.round(ls.accuracy*0.7+ls.fastRate*0.3):0;
@@ -382,7 +384,7 @@ export class StudyPlanner {
       :[`见过 ${seen.length}/${pool.length} 词`,`四档信号：词汇 ${breadth}、听力 ${listen}、回忆 ${recall}、结构 ${structure}`];
     return {level,levelLabel:LEVEL_LABELS[level],
       dims:Object.fromEntries(Object.entries(dims).map(([k,v])=>[k,{score:v,label:DIM_LABELS[k]}])),
-      weakDims,weakness,seen:seen.length,total:pool.length,reasons};
+      weakDims,weakness,seen:seen.length,total:pool.length,errKinds:ek,reasons};
   }
   // 难度与批次动态化：按画像水平、当日正确率、薄弱积压调批次、新复习配比与 i+1 阈值。
   // 只给建议值与依据，不改用户设置；模型不可用时规则路径独立可跑。
