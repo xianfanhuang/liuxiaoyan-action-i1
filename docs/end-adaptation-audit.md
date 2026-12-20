@@ -27,11 +27,11 @@
 
 | 面板 / 信息 | 桌面 | 移动 | web 外壳 | 数据来源 | 缺口与优先级 |
 |---|---:|---:|---:|---|---|
-| 画像概览：水平档 | ✅ StudyCenter | ❌ | — | `study.profile.levelLabel` | **P0** 移动端缺 |
-| 画像概览：四档阶梯 | ✅ | ❌ | — | `study.stages.counts` | **P0** 移动端缺 |
-| 画像概览：四子维度分 | ✅ | ❌ | — | `study.profile.dims` | **P0** 移动端缺 |
-| 画像概览：薄弱桩 | ✅ | ❌ | — | `study.pillar` | **P0** 移动端缺 |
-| 画像概览：听力辨识% / 补回 / 未决 | ✅ | ❌ | — | `study.listen`、`study.reverify` | **P0** 移动端缺 |
+| 画像概览：水平档 | ✅ StudyCenter | ✅ plan 页概览条 | — | `study.profile.levelLabel` | P0 已镜像（v29） |
+| 画像概览：四档阶梯 | ✅ | ✅ | — | `study.stages.counts` | P0 已镜像（v29） |
+| 画像概览：四子维度分 | ✅ | ✅ | — | `study.profile.dims` | P0 已镜像（v29） |
+| 画像概览：薄弱桩 | ✅ | ✅ | — | `study.pillar` | P0 已镜像（v29） |
+| 画像概览：听力辨识% / 补回 / 未决 | ✅ | ✅ | — | `study.listen`、`study.reverify` | P0 已镜像（v29） |
 | 画像概览：节奏建议 | ✅ | ❌ | — | `study.pace.reasons` | **P1** 移动端缺 |
 | 错因计数 errKinds | ✅ 数据已出 | ❌ | — | `study.profile.errKinds` | **P1** 移动端展示待接 |
 | 今日目标 / 连续天数 | ✅ StudyCenter 右栏 | ⚠️ plan 页仅 count/goal 条 | — | `study.today` | **P1** 周历、streak、totalDays 移动缺 |
@@ -53,7 +53,7 @@
 
 ## 五、建议实施顺序
 
-1. **P0 画像概览移动镜像**：在 `mobile_ui.gd` 的 plan 页或独立概览区，按 `study.profile / stages / pillar / listen / reverify` 出一行紧凑信息（水平档、四档计数、四维分、薄弱桩、听力%、补回）；沿用现有 `label/button/text_at/bar` 与 canvas 相对坐标，不新增依赖。
+1. ~~**P0 画像概览移动镜像**~~（v29 已完成）：`mobile_ui.gd` `build_overview()` 在 plan 页顶部出三行紧凑信息；`--check-only` 通过，横竖屏/真机目检待导出环境。
 2. **P1 弱项与节奏信号上屏**：`pace.reasons` 与 `errKinds` 拼进概览副行；周历 / streak 补到 plan 页底部。
 3. **P1 词汇库筛选与分页**：memory/collection 页接全部 / 待巩固 / 收藏页签与上一页下一页，复用桌面 `collected()` 口径。
 4. **P1 远征路线入口**：plan 页补「继续远征」入口到 map。

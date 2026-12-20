@@ -108,9 +108,37 @@ func build(h) -> void:
 func plan_area() -> Rect2:
 	return Rect2(floor(canvas.x*0.36),58,canvas.x-floor(canvas.x*0.36)-24,320)
 
+# P0 画像概览镜像：数据全部来自桥接 study.summary，只读不反控出题。
+func build_overview(h, area: Rect2) -> void:
+	var study: Dictionary = h.data.get("study", {})
+	if study.is_empty(): return
+	var prof: Dictionary = study.get("profile", {})
+	var counts: Dictionary = study.get("stages", {}).get("counts", {})
+	var dims: Dictionary = prof.get("dims", {})
+	var lis: Dictionary = study.get("listen", {})
+	var rev: Dictionary = study.get("reverify", {})
+	var weak_labels: Array = []
+	for p in study.get("pillar", []):
+		if int(p.get("weak", 0)) > 0 or int(p.get("err", 0)) > 0: weak_labels.append(str(p.get("label", "")))
+	h.panel(area, T.SURFACE)
+	var db = int(dims.get("breadth", {}).get("score", 0))
+	var dl = int(dims.get("listen", {}).get("score", 0))
+	var dr = int(dims.get("recall", {}).get("score", 0))
+	var ds = int(dims.get("structure", {}).get("score", 0))
+	var line1 = "水平 · %s    陌生 %d · 辨认 %d · 回忆 %d · 产出 %d" % [
+		str(prof.get("levelLabel", "")), int(counts.get("novice", 0)), int(counts.get("recognize", 0)),
+		int(counts.get("recall", 0)), int(counts.get("produce", 0))]
+	var line2 = "词汇 %d · 听力 %d · 回忆 %d · 结构 %d" % [db, dl, dr, ds]
+	var line3 = "薄弱桩：%s    听力 %d%% · 补回 %d · 未决 %d" % [
+		"、".join(weak_labels) if not weak_labels.is_empty() else "无",
+		int(lis.get("accuracy", 0)), int(rev.get("reverified", 0)), int(rev.get("unresolved", 0))]
+	h.text_at(line1, area.position.x+12, area.position.y+20, 12, T.GREEN)
+	h.text_at(line2, area.position.x+12, area.position.y+38, 11, T.MUTED)
+	h.text_at(line3, area.position.x+12, area.position.y+55, 11, T.MUTED, area.size.x-24)
+
 func book_rect(index:int) -> Rect2:
 	var r=plan_area();var width=(r.size.x-16)/3
-	return Rect2(r.position.x+index*(width+8),86,width,88)
+	return Rect2(r.position.x+index*(width+8),130,width,88)
 
 func build_plan(h) -> void:
 	var w=canvas.x;var ht=canvas.y
@@ -118,6 +146,7 @@ func build_plan(h) -> void:
 		draft_book=h.data.bookSettings.selected;draft_batch=int(h.data.study.settings.batch);draft_goal=int(h.data.study.settings.goal)
 		draft_mode=h.data.study.settings.get("answerMode","spelling")
 	var r=plan_area();var x=r.position.x;var area=r.size.x
+	build_overview(h, Rect2(x,58,area,66))
 	for i in 3:
 		var id=["cet4","cet6","ky"][i]
 		var card=button(h,"",book_rect(i),func():draft_book=id;h.rebuild(),draft_book==id,start_pending,"MobileBook_"+id)
@@ -128,7 +157,7 @@ func build_plan(h) -> void:
 	var mw=(area-32)/Q.MODES.size()
 	for i in Q.MODES.size():
 		var mode=Q.MODES[i]
-		var mb=button(h,mode_short[i],Rect2(x+i*(mw+8),204,mw,42),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
+		var mb=button(h,mode_short[i],Rect2(x+i*(mw+8),222,mw,42),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
 		mb.add_theme_font_size_override("font_size",12 if mode_short[i].length()>3 else 14)
 	var half=(area-24)/2
 	# 每轮词数：5/10/15 一组，同一比例 ×10 得到 50/100/150。
@@ -137,8 +166,8 @@ func build_plan(h) -> void:
 	for i in 3:
 		var base=[5,10,15][i]
 		var value=base*10 if bboost else base
-		button(h,str(value),Rect2(x+i*(bgw+6),278,bgw,40),func():draft_batch=base*10 if bboost else base;h.rebuild(),draft_batch==value,start_pending,"MobileBatch_%d" % value)
-	button(h,"÷10" if bboost else "×10",Rect2(x+3*(bgw+6),278,bgw,40),func():draft_batch=int(ceil(draft_batch/10.0)) if bboost else mini(draft_batch*10,150);h.rebuild(),bboost,start_pending,"MobileBatchBoost")
+		button(h,str(value),Rect2(x+i*(bgw+6),296,bgw,40),func():draft_batch=base*10 if bboost else base;h.rebuild(),draft_batch==value,start_pending,"MobileBatch_%d" % value)
+	button(h,"÷10" if bboost else "×10",Rect2(x+3*(bgw+6),296,bgw,40),func():draft_batch=int(ceil(draft_batch/10.0)) if bboost else mini(draft_batch*10,150);h.rebuild(),bboost,start_pending,"MobileBatchBoost")
 	# 每日目标：5/10/20/30 为一组，按同一比例 ×10 得到 50/100/200/300（封顶 300）。
 	var boost=draft_goal>30
 	var gap=5
@@ -147,12 +176,12 @@ func build_plan(h) -> void:
 	for i in 4:
 		var base=tiers[i]
 		var value=mini(base*10,300) if boost else base
-		button(h,str(value),Rect2(x+half+24+i*(gw+gap),278,gw,40),func():draft_goal=mini(base*10,300) if boost else base;h.rebuild(),draft_goal==value,start_pending,"MobileGoal_%d" % value)
-	button(h,"÷10" if boost else "×10",Rect2(x+half+24+4*(gw+gap),278,gw,40),func():
+		button(h,str(value),Rect2(x+half+24+i*(gw+gap),296,gw,40),func():draft_goal=mini(base*10,300) if boost else base;h.rebuild(),draft_goal==value,start_pending,"MobileGoal_%d" % value)
+	button(h,"÷10" if boost else "×10",Rect2(x+half+24+4*(gw+gap),296,gw,40),func():
 		draft_goal=int(ceil(draft_goal/10.0)) if boost else mini(draft_goal*10,300)
 		h.rebuild(),boost,start_pending,"MobileGoalBoost")
 	var active=not h.state().is_empty() and h.state().get("outcome")==null
-	button(h,"正在准备行动…" if start_pending else "继续当前行动" if active else "保存计划并开始",Rect2(x,334,area,44),func():
+	button(h,"正在准备行动…" if start_pending else "继续当前行动" if active else "保存计划并开始",Rect2(x,350,area,44),func():
 		if active:h.ActionFlow.run(h)
 		else:
 			if start_pending:return
@@ -369,7 +398,7 @@ func draw_plan(h) -> void:
 	h.text_at("%d / %d 词" % [h.data.study.today.count,draft_goal],x-116,347,14,T.TEXT)
 	h.bar(Rect2(30,361,x-62,4),h.data.study.today.count,draft_goal,T.GREEN)
 	h.draw_rect(Rect2(x-12,58,area+24,328),Color(0.045,0.075,0.056,0.9))
-	h.text_at("选择词书",x,76,14,T.TEXT)
+	h.text_at("选择词书",x,126,14,T.TEXT)
 	for i in 3:
 		var book=h.data.books[i];var card=book_rect(i);var chosen=book.id==draft_book
 		h.draw_rect(card,Color("21372a") if chosen else Color("17221c"))
@@ -378,9 +407,9 @@ func draw_plan(h) -> void:
 		h.text_at("%d 词" % book.count,card.position.x+12,card.position.y+49,12,T.GREEN if chosen else T.DIM)
 		h.text_at("已学 %d" % book.seen,card.position.x+12,card.position.y+70,11,T.MUTED)
 		if chosen:h.draw_circle(card.end-Vector2(14,15),3,T.GREEN)
-	h.text_at("训练方式",x,196,13,T.TEXT)
-	h.text_at("每轮词数",x,270,13,T.MUTED)
-	h.text_at("每日目标",x+(area-24)/2+24,270,13,T.MUTED)
+	h.text_at("训练方式",x,218,13,T.TEXT)
+	h.text_at("每轮词数",x,292,13,T.MUTED)
+	h.text_at("每日目标",x+(area-24)/2+24,292,13,T.MUTED)
 
 func actor_rect(enemy:bool) -> Rect2:
 	var scene:Rect2=battle_rects().scene
