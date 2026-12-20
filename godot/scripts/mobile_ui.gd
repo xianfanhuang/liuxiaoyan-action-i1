@@ -117,6 +117,7 @@ func build_overview(h, area: Rect2) -> void:
 	var dims: Dictionary = prof.get("dims", {})
 	var lis: Dictionary = study.get("listen", {})
 	var rev: Dictionary = study.get("reverify", {})
+	var pace: Dictionary = study.get("pace", {})
 	var weak_labels: Array = []
 	for p in study.get("pillar", []):
 		if int(p.get("weak", 0)) > 0 or int(p.get("err", 0)) > 0: weak_labels.append(str(p.get("label", "")))
@@ -125,13 +126,15 @@ func build_overview(h, area: Rect2) -> void:
 	var dl = int(dims.get("listen", {}).get("score", 0))
 	var dr = int(dims.get("recall", {}).get("score", 0))
 	var ds = int(dims.get("structure", {}).get("score", 0))
+	var weak = "、".join(weak_labels) if not weak_labels.is_empty() else "无"
 	var line1 = "水平 · %s    陌生 %d · 辨认 %d · 回忆 %d · 产出 %d" % [
 		str(prof.get("levelLabel", "")), int(counts.get("novice", 0)), int(counts.get("recognize", 0)),
 		int(counts.get("recall", 0)), int(counts.get("produce", 0))]
-	var line2 = "词汇 %d · 听力 %d · 回忆 %d · 结构 %d" % [db, dl, dr, ds]
-	var line3 = "薄弱桩：%s    听力 %d%% · 补回 %d · 未决 %d" % [
-		"、".join(weak_labels) if not weak_labels.is_empty() else "无",
+	var line2 = "词汇 %d · 听力 %d · 回忆 %d · 结构 %d    薄弱桩：%s" % [db, dl, dr, ds, weak]
+	var line3 = "听力 %d%% · 补回 %d · 未决 %d" % [
 		int(lis.get("accuracy", 0)), int(rev.get("reverified", 0)), int(rev.get("unresolved", 0))]
+	var reasons: Array = pace.get("reasons", [])
+	if not reasons.is_empty(): line3 += "    建议：" + "；".join(reasons)
 	h.text_at(line1, area.position.x+12, area.position.y+20, 12, T.GREEN)
 	h.text_at(line2, area.position.x+12, area.position.y+38, 11, T.MUTED)
 	h.text_at(line3, area.position.x+12, area.position.y+55, 11, T.MUTED, area.size.x-24)

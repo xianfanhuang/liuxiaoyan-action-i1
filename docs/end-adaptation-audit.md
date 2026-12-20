@@ -32,7 +32,7 @@
 | 画像概览：四子维度分 | ✅ | ✅ | — | `study.profile.dims` | P0 已镜像（v29） |
 | 画像概览：薄弱桩 | ✅ | ✅ | — | `study.pillar` | P0 已镜像（v29） |
 | 画像概览：听力辨识% / 补回 / 未决 | ✅ | ✅ | — | `study.listen`、`study.reverify` | P0 已镜像（v29） |
-| 画像概览：节奏建议 | ✅ | ❌ | — | `study.pace.reasons` | **P1** 移动端缺 |
+| 画像概览：节奏建议 | ✅ | ✅ 概览条第三行 | — | `study.pace.reasons` | P1 已镜像（v30） |
 | 错因计数 errKinds | ✅ 数据已出 | ❌ | — | `study.profile.errKinds` | **P1** 移动端展示待接 |
 | 今日目标 / 连续天数 | ✅ StudyCenter 右栏 | ⚠️ plan 页仅 count/goal 条 | — | `study.today` | **P1** 周历、streak、totalDays 移动缺 |
 | 收藏 / 错词 / 全部筛选 + 分页 | ✅ collection | ⚠️ memory 仅前 3–6 行 | — | `collectionSnapshot` / `selection` | **P1** 筛选页签与分页移动缺 |
