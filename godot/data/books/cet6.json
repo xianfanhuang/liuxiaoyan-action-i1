@@ -2327,11 +2327,12 @@
 "id": "france",
 "word": "france",
 "meaning": "n. 法国",
-"example": "",
-"translation": "",
+"example": "They want to visit France.",
+"translation": "他们想去法国参观。",
 "pack": "cet6",
 "frequency": 829,
-"phonetic": "frɑ:ns"
+"phonetic": "frɑ:ns",
+"exampleSource": "generated"
 },
 {
 "id": "stage",
@@ -4765,11 +4766,12 @@
 "id": "wood",
 "word": "wood",
 "meaning": "n. 木材, 木制品；vt. 植林于, 给...添加木柴；vi. 收集木材",
-"example": "",
-"translation": "",
+"example": "He makes a box of wood.",
+"translation": "他用木头做一个盒子。",
 "pack": "cet6",
 "frequency": 1236,
-"phonetic": "wud"
+"phonetic": "wud",
+"exampleSource": "generated"
 },
 {
 "id": "truck",
@@ -5204,11 +5206,12 @@
 "id": "pound",
 "word": "pound",
 "meaning": "n. 磅, 英镑, 重击；vt. 强烈打击, 捣烂；vi. 连续重击, 苦干",
-"example": "",
-"translation": "",
+"example": "Active children pound actual ground.",
+"translation": "活跃的孩子们捶打实际的地面。",
 "pack": "cet6",
 "frequency": 1306,
-"phonetic": "paund"
+"phonetic": "paund",
+"exampleSource": "generated"
 },
 {
 "id": "operate",
@@ -5423,11 +5426,12 @@
 "id": "folk",
 "word": "folk",
 "meaning": "n. 人们, 家人, 亲属；a. 民间的",
-"example": "",
-"translation": "",
+"example": "Old folk like this old song.",
+"translation": "老人们喜欢这首老歌。",
 "pack": "cet6",
 "frequency": 1339,
-"phonetic": "fәuk"
+"phonetic": "fәuk",
+"exampleSource": "generated"
 },
 {
 "id": "principle",
@@ -6839,11 +6843,12 @@
 "id": "metal",
 "word": "metal",
 "meaning": "n. 金属, 金属制品, 合金；a. 金属制的；vt. 以金属覆盖",
-"example": "",
-"translation": "",
+"example": "A sharp metal can melt.",
+"translation": "锋利的金属会融化。",
 "pack": "cet6",
 "frequency": 1574,
-"phonetic": "'metәl"
+"phonetic": "'metәl",
+"exampleSource": "generated"
 },
 {
 "id": "software",
@@ -6992,11 +6997,12 @@
 "id": "surround",
 "word": "surround",
 "meaning": "vt. 包围, 环绕, 围绕；n. 围绕物",
-"example": "",
-"translation": "",
+"example": "High mountains surround the area.",
+"translation": "高山环绕着这个地区。",
 "pack": "cet6",
 "frequency": 1599,
-"phonetic": "sә'raund"
+"phonetic": "sә'raund",
+"exampleSource": "generated"
 },
 {
 "id": "athlete",
@@ -8905,11 +8911,12 @@
 "id": "separate",
 "word": "separate",
 "meaning": "n. 独立件, 抽印本；a. 分开的, 各别的；vi. 分开, 隔开",
-"example": "",
-"translation": "",
+"example": "Separate actual capital from average account.",
+"translation": "将实际资金与平均账户分开。",
 "pack": "cet6",
 "frequency": 1892,
-"phonetic": "'sepәreit"
+"phonetic": "'sepәreit",
+"exampleSource": "generated"
 },
 {
 "id": "somewhat",
@@ -9069,11 +9076,12 @@
 "id": "seed",
 "word": "seed",
 "meaning": "n. 种子, 籽, 萌芽；vt. 在...播种, 催...发育；vi. 结实, 播种",
-"example": "",
-"translation": "",
+"example": "Plant this small seed in dirt.",
+"translation": "把这颗小种子种在泥土里。",
 "pack": "cet6",
 "frequency": 1919,
-"phonetic": "si:d"
+"phonetic": "si:d",
+"exampleSource": "generated"
 },
 {
 "id": "fashion",
@@ -9980,11 +9988,12 @@
 "id": "sharp",
 "word": "sharp",
 "meaning": "n. 半升音调, 利刃, 骗子；a. 锋利的, 明显的；adv. 锐利地, 急速地",
-"example": "",
-"translation": "",
+"example": "Sharp metal can cut actual rope.",
+"translation": "锋利的金属可以割断实际的绳子。",
 "pack": "cet6",
 "frequency": 2049,
-"phonetic": "ʃɑ:p"
+"phonetic": "ʃɑ:p",
+"exampleSource": "generated"
 },
 {
 "id": "creative",
@@ -10496,11 +10505,12 @@
 "id": "dramatic",
 "word": "dramatic",
 "meaning": "a. 戏剧性的, 生动的",
-"example": "",
-"translation": "",
+"example": "The play had a very dramatic ending.",
+"translation": "这出戏有一个非常戏剧性的结局。",
 "pack": "cet6",
 "frequency": 2119,
-"phonetic": "drә'mætik"
+"phonetic": "drә'mætik",
+"exampleSource": "generated"
 },
 {
 "id": "universe",
@@ -10539,11 +10549,12 @@
 "id": "drag",
 "word": "drag",
 "meaning": "n. 拖, 拖累；v. 拖累, 拖拉",
-"example": "",
-"translation": "",
+"example": "It is heavy, do not drag it.",
+"translation": "这很重，别拖拽它。",
 "pack": "cet6",
 "frequency": 2127,
-"phonetic": "dræg"
+"phonetic": "dræg",
+"exampleSource": "generated"
 },
 {
 "id": "recover",
@@ -13265,11 +13276,12 @@
 "id": "protein",
 "word": "protein",
 "meaning": "n. 蛋白质；a. 蛋白质的",
-"example": "",
-"translation": "",
+"example": "Active protein abundant automatic acid.",
+"translation": "活性蛋白质富含自动酸。",
 "pack": "cet6",
 "frequency": 2523,
-"phonetic": "'prәuti:in"
+"phonetic": "'prәuti:in",
+"exampleSource": "generated"
 },
 {
 "id": "absence",
@@ -14264,11 +14276,12 @@
 "id": "bunch",
 "word": "bunch",
 "meaning": "n. 串, 束",
-"example": "",
-"translation": "",
+"example": "He pick a bunch of sweet grapes.",
+"translation": "他摘了一串甜葡萄。",
 "pack": "cet6",
 "frequency": 2658,
-"phonetic": "bʌntʃ"
+"phonetic": "bʌntʃ",
+"exampleSource": "generated"
 },
 {
 "id": "lawsuit",
@@ -15660,11 +15673,12 @@
 "id": "episode",
 "word": "episode",
 "meaning": "n. 插曲, 插话, 有趣的事件",
-"example": "",
-"translation": "",
+"example": "An episode was broadcast abroad.",
+"translation": "一集节目在国外播出了。",
 "pack": "cet6",
 "frequency": 2846,
-"phonetic": "'episәud"
+"phonetic": "'episәud",
+"exampleSource": "generated"
 },
 {
 "id": "tire",
@@ -16362,11 +16376,12 @@
 "id": "adapt",
 "word": "adapt",
 "meaning": "vt. 使适应, 改编；vi. 适应",
-"example": "",
-"translation": "",
+"example": "Animals adapt well to the cold climate.",
+"translation": "动物能很好地适应寒冷的气候。",
 "pack": "cet6",
 "frequency": 2933,
-"phonetic": "ә'dæpt"
+"phonetic": "ә'dæpt",
+"exampleSource": "generated"
 },
 {
 "id": "correspondent",
@@ -16911,11 +16926,12 @@
 "id": "frequency",
 "word": "frequency",
 "meaning": "n. 频率, 频数",
-"example": "",
-"translation": "",
+"example": "We must reduce the frequency of accidents.",
+"translation": "我们必须降低事故的发生频率。",
 "pack": "cet6",
 "frequency": 3009,
-"phonetic": "'fri:kwәnsi"
+"phonetic": "'fri:kwәnsi",
+"exampleSource": "generated"
 },
 {
 "id": "tobacco",
@@ -17570,11 +17586,12 @@
 "id": "explode",
 "word": "explode",
 "meaning": "vi. 爆炸, 爆发, 激增；vt. 使爆炸",
-"example": "",
-"translation": "",
+"example": "The old car will explode soon.",
+"translation": "那辆旧车很快会爆炸。",
 "pack": "cet6",
 "frequency": 3106,
-"phonetic": "ik'splәud"
+"phonetic": "ik'splәud",
+"exampleSource": "generated"
 },
 {
 "id": "scope",
@@ -19901,11 +19918,12 @@
 "id": "sculpture",
 "word": "sculpture",
 "meaning": "n. 雕刻, 雕塑；vt. 雕刻, 雕塑；vi. 当雕刻师",
-"example": "",
-"translation": "",
+"example": "I like this stone sculpture.",
+"translation": "我喜欢这座石雕。",
 "pack": "cet6",
 "frequency": 3427,
-"phonetic": "'skʌlptʃә"
+"phonetic": "'skʌlptʃә",
+"exampleSource": "generated"
 },
 {
 "id": "compound",
@@ -20120,11 +20138,12 @@
 "id": "melt",
 "word": "melt",
 "meaning": "n. 熔化, 熔化物, 溶解；v. (使)熔化, (使)溶解",
-"example": "",
-"translation": "",
+"example": "Heat can melt metal quickly.",
+"translation": "热量能迅速熔化金属。",
 "pack": "cet6",
 "frequency": 3460,
-"phonetic": "melt"
+"phonetic": "melt",
+"exampleSource": "generated"
 },
 {
 "id": "midnight",
@@ -23032,11 +23051,12 @@
 "id": "sharply",
 "word": "sharply",
 "meaning": "adv. 锐利地, 严厉地, 厉害地",
-"example": "",
-"translation": "",
+"example": "The active temperature dropped sharply.",
+"translation": "活动温度急剧下降。",
 "pack": "cet6",
 "frequency": 3908,
-"phonetic": "'ʃɑ:pli"
+"phonetic": "'ʃɑ:pli",
+"exampleSource": "generated"
 },
 {
 "id": "hint",
@@ -23141,11 +23161,12 @@
 "id": "candle",
 "word": "candle",
 "meaning": "n. 蜡烛；vt. 对着光检查",
-"example": "",
-"translation": "",
+"example": "Blow out the candle, please.",
+"translation": "请吹灭蜡烛。",
 "pack": "cet6",
 "frequency": 3928,
-"phonetic": "'kændl"
+"phonetic": "'kændl",
+"exampleSource": "generated"
 },
 {
 "id": "entity",
@@ -23228,11 +23249,12 @@
 "id": "elegant",
 "word": "elegant",
 "meaning": "a. 优雅的, 端庄的, 高雅的",
-"example": "",
-"translation": "",
+"example": "An actress wore an elegant coat.",
+"translation": "一位女演员穿了一件优雅的外套。",
 "pack": "cet6",
 "frequency": 3942,
-"phonetic": "'eligәnt"
+"phonetic": "'eligәnt",
+"exampleSource": "generated"
 },
 {
 "id": "reception",
@@ -25427,11 +25449,12 @@
 "id": "fisherman",
 "word": "fisherman",
 "meaning": "n. 渔夫, 钓鱼者, 渔船",
-"example": "",
-"translation": "",
+"example": "The old fisherman has a big boat.",
+"translation": "老渔夫有一艘大船。",
 "pack": "cet6",
 "frequency": 4272,
-"phonetic": "'fiʃәmәn"
+"phonetic": "'fiʃәmәn",
+"exampleSource": "generated"
 },
 {
 "id": "sock",
@@ -25470,11 +25493,12 @@
 "id": "breeze",
 "word": "breeze",
 "meaning": "n. 微风, 煤屑, 轻而易举的事；vi. 吹微风, 逃走",
-"example": "",
-"translation": "",
+"example": "A gentle breeze blew across the beach.",
+"translation": "一阵微风吹过海滩。",
 "pack": "cet6",
 "frequency": 4284,
-"phonetic": "bri:z"
+"phonetic": "bri:z",
+"exampleSource": "generated"
 },
 {
 "id": "costly",
@@ -26359,11 +26383,12 @@
 "id": "banker",
 "word": "banker",
 "meaning": "n. 银行家, 庄家",
-"example": "",
-"translation": "",
+"example": "The rich banker manage money every day.",
+"translation": "那个富有的银行家每天管理资金。",
 "pack": "cet6",
 "frequency": 4421,
-"phonetic": "'bæŋkә"
+"phonetic": "'bæŋkә",
+"exampleSource": "generated"
 },
 {
 "id": "oak",
@@ -27622,11 +27647,12 @@
 "id": "thrive",
 "word": "thrive",
 "meaning": "vi. 繁荣, 兴旺, 茁壮成长",
-"example": "",
-"translation": "",
+"example": "Smart children thrive in business.",
+"translation": "聪明的孩子在商业中蓬勃发展。",
 "pack": "cet6",
 "frequency": 4628,
-"phonetic": "θraiv"
+"phonetic": "θraiv",
+"exampleSource": "generated"
 },
 {
 "id": "elaborate",
@@ -28632,11 +28658,12 @@
 "id": "freely",
 "word": "freely",
 "meaning": "adv. 自由地, 随意地, 无拘束地",
-"example": "",
-"translation": "",
+"example": "Citizens can speak freely in the community.",
+"translation": "公民可以在社区里畅所欲言。",
 "pack": "cet6",
 "frequency": 4792,
-"phonetic": "'fri:li"
+"phonetic": "'fri:li",
+"exampleSource": "generated"
 },
 {
 "id": "steadily",
@@ -28939,11 +28966,12 @@
 "id": "consecutive",
 "word": "consecutive",
 "meaning": "a. 连续的, 联贯的",
-"example": "",
-"translation": "",
+"example": "Four consecutive days, abandon an actor.",
+"translation": "连续四天，放弃一个演员。",
 "pack": "cet6",
 "frequency": 4845,
-"phonetic": "kәn'sekjutiv"
+"phonetic": "kәn'sekjutiv",
+"exampleSource": "generated"
 },
 {
 "id": "spy",
@@ -29202,11 +29230,12 @@
 "id": "delight",
 "word": "delight",
 "meaning": "n. 高兴, 愉快；vt. 使高兴, 乐于；vi. 感到高兴(或愉快、快乐)",
-"example": "",
-"translation": "",
+"example": "The good news is a great delight.",
+"translation": "这个好消息是一大快事。",
 "pack": "cet6",
 "frequency": 4890,
-"phonetic": "di'lait"
+"phonetic": "di'lait",
+"exampleSource": "generated"
 },
 {
 "id": "convenience",
@@ -29937,11 +29966,12 @@
 "id": "subsequently",
 "word": "subsequently",
 "meaning": "adv. 后来, 随后",
-"example": "",
-"translation": "",
+"example": "He subsequently achieved success.",
+"translation": "他后来取得了成功。",
 "pack": "cet6",
 "frequency": 5011,
-"phonetic": "'sʌbsikwәntli"
+"phonetic": "'sʌbsikwәntli",
+"exampleSource": "generated"
 },
 {
 "id": "faithful",
@@ -30035,11 +30065,12 @@
 "id": "vein",
 "word": "vein",
 "meaning": "n. 血管, 静脉, 纹理；vt. 使有脉络, 像脉络般分布于",
-"example": "",
-"translation": "",
+"example": "You can see a blue vein.",
+"translation": "你能看到一条蓝色的静脉。",
 "pack": "cet6",
 "frequency": 5023,
-"phonetic": "vein"
+"phonetic": "vein",
+"exampleSource": "generated"
 },
 {
 "id": "surrender",
@@ -30155,11 +30186,12 @@
 "id": "hover",
 "word": "hover",
 "meaning": "vi. 盘旋, 翱翔, 徘徊；vt. 孵；n. 翱翔",
-"example": "",
-"translation": "",
+"example": "An aircraft can hover above the atmosphere.",
+"translation": "飞机可以在大气层上方盘旋。",
 "pack": "cet6",
 "frequency": 5041,
-"phonetic": "'hʌvә"
+"phonetic": "'hʌvә",
+"exampleSource": "generated"
 },
 {
 "id": "fossil",
@@ -31804,11 +31836,12 @@
 "id": "merge",
 "word": "merge",
 "meaning": "vt. 使合并, 使消失, 吞没；vi. 合并, 渐渐消失",
-"example": "",
-"translation": "",
+"example": "Merge active capital into actual area.",
+"translation": "将活跃资本并入实际区域。",
 "pack": "cet6",
 "frequency": 5365,
-"phonetic": "mә:dʒ"
+"phonetic": "mә:dʒ",
+"exampleSource": "generated"
 },
 {
 "id": "shaft",
@@ -34607,11 +34640,12 @@
 "id": "sniff",
 "word": "sniff",
 "meaning": "n. 以鼻吸气, 嗅, 气息；vi. 嗅, 蔑视；vt. 闻, 用力吸",
-"example": "",
-"translation": "",
+"example": "The animal can sniff danger.",
+"translation": "这只动物能嗅出危险。",
 "pack": "cet6",
 "frequency": 5870,
-"phonetic": "snif"
+"phonetic": "snif",
+"exampleSource": "generated"
 },
 {
 "id": "printer",
@@ -34672,11 +34706,12 @@
 "id": "transparent",
 "word": "transparent",
 "meaning": "a. 透明的, 显然的, 清晰的",
-"example": "",
-"translation": "",
+"example": "Glass is a transparent material.",
+"translation": "玻璃是一种透明材料。",
 "pack": "cet6",
 "frequency": 5884,
-"phonetic": "træns'pærәnt"
+"phonetic": "træns'pærәnt",
+"exampleSource": "generated"
 },
 {
 "id": "circulate",
@@ -35287,11 +35322,12 @@
 "id": "horizontal",
 "word": "horizontal",
 "meaning": "n. 水平线, 水平面, 水平位置；a. 水平线的, 平坦的；n. 水平",
-"example": "",
-"translation": "",
+"example": "Draw a long horizontal line here.",
+"translation": "在这里画一条长长的水平线。",
 "pack": "cet6",
 "frequency": 6000,
-"phonetic": ".hɒri'zɒntәl"
+"phonetic": ".hɒri'zɒntәl",
+"exampleSource": "generated"
 },
 {
 "id": "exceptional",
@@ -36408,11 +36444,12 @@
 "id": "flourish",
 "word": "flourish",
 "meaning": "vi. 繁荣, 茂盛, 活跃；vt. 挥舞, 夸耀；n. 挥舞, 炫耀",
-"example": "",
-"translation": "",
+"example": "A business can flourish abroad.",
+"translation": "一项生意可以在国外繁荣发展。",
 "pack": "cet6",
 "frequency": 6209,
-"phonetic": "'flʌriʃ"
+"phonetic": "'flʌriʃ",
+"exampleSource": "generated"
 },
 {
 "id": "tug",
@@ -36781,11 +36818,12 @@
 "id": "vegetation",
 "word": "vegetation",
 "meaning": "n. 植物",
-"example": "",
-"translation": "",
+"example": "Dense vegetation covers the area.",
+"translation": "密集的植被覆盖了该地区。",
 "pack": "cet6",
 "frequency": 6271,
-"phonetic": ".vedʒi'teiʃәn"
+"phonetic": ".vedʒi'teiʃәn",
+"exampleSource": "generated"
 },
 {
 "id": "magnet",
@@ -36802,11 +36840,12 @@
 "id": "emit",
 "word": "emit",
 "meaning": "vt. 发出, 放射, 发表(意见等)",
-"example": "",
-"translation": "",
+"example": "An apparatus can emit light.",
+"translation": "一个仪器可以发射光。",
 "pack": "cet6",
 "frequency": 6273,
-"phonetic": "i'mit"
+"phonetic": "i'mit",
+"exampleSource": "generated"
 },
 {
 "id": "acquaintance",
@@ -36878,11 +36917,12 @@
 "id": "stripe",
 "word": "stripe",
 "meaning": "n. 斑纹, 条纹",
-"example": "",
-"translation": "",
+"example": "This fabric has a red stripe.",
+"translation": "这块布有一道红色的条纹。",
 "pack": "cet6",
 "frequency": 6292,
-"phonetic": "straip"
+"phonetic": "straip",
+"exampleSource": "generated"
 },
 {
 "id": "foremost",
@@ -37086,11 +37126,12 @@
 "id": "dash",
 "word": "dash",
 "meaning": "n. 冲撞, 破折号, 短跑；vi. 猛冲, 冲撞；vt. 泼溅, 使猛撞",
-"example": "",
-"translation": "",
+"example": "She will dash to the store.",
+"translation": "她会冲向商店。",
 "pack": "cet6",
 "frequency": 6336,
-"phonetic": "dæʃ"
+"phonetic": "dæʃ",
+"exampleSource": "generated"
 },
 {
 "id": "deliberate",
@@ -37426,11 +37467,12 @@
 "id": "accessory",
 "word": "accessory",
 "meaning": "n. 附件, 零件, 附加物；a. 附属的, 补充的",
-"example": "",
-"translation": "",
+"example": "Every woman likes a nice fashion accessory.",
+"translation": "每个女人都喜欢一件好看的时尚配饰。",
 "pack": "cet6",
 "frequency": 6429,
-"phonetic": "әk'sesәri"
+"phonetic": "әk'sesәri",
+"exampleSource": "generated"
 },
 {
 "id": "resent",
@@ -37535,11 +37577,12 @@
 "id": "massacre",
 "word": "massacre",
 "meaning": "n. 大屠杀；vt. 大屠杀, 残杀",
-"example": "",
-"translation": "",
+"example": "It was a very sad massacre.",
+"translation": "那是一场非常悲惨的大屠杀。",
 "pack": "cet6",
 "frequency": 6457,
-"phonetic": "'mæsәkә"
+"phonetic": "'mæsәkә",
+"exampleSource": "generated"
 },
 {
 "id": "spur",
@@ -37743,11 +37786,12 @@
 "id": "migrate",
 "word": "migrate",
 "meaning": "vi. 移动, 移往, 随季节而移居",
-"example": "",
-"translation": "",
+"example": "Active actors migrate across areas.",
+"translation": "活跃的演员们迁移到各个地区。",
 "pack": "cet6",
 "frequency": 6504,
-"phonetic": "'maigreit"
+"phonetic": "'maigreit",
+"exampleSource": "generated"
 },
 {
 "id": "perfection",
@@ -40514,11 +40558,12 @@
 "id": "stew",
 "word": "stew",
 "meaning": "n. 炖, 烦恼, 热浴；vi. 炖, 焖；vt. 炖, 焖",
-"example": "",
-"translation": "",
+"example": "Boil the beef to make stew.",
+"translation": "把牛肉煮熟来做炖菜。",
 "pack": "cet6",
 "frequency": 7118,
-"phonetic": "stju:"
+"phonetic": "stju:",
+"exampleSource": "generated"
 },
 {
 "id": "antenna",
@@ -42458,11 +42503,12 @@
 "id": "foresee",
 "word": "foresee",
 "meaning": "vt. 预见, 预知",
-"example": "",
-"translation": "",
+"example": "An analyst can foresee a crisis.",
+"translation": "一位分析师能预见到一场危机。",
 "pack": "cet6",
 "frequency": 7614,
-"phonetic": "fɒ:'si:"
+"phonetic": "fɒ:'si:",
+"exampleSource": "generated"
 },
 {
 "id": "premier",
@@ -42842,11 +42888,12 @@
 "id": "foul",
 "word": "foul",
 "meaning": "a. 污秽的, 邪恶的, 恶臭的；vt. 弄脏, 妨害；vi. 腐烂, 犯规",
-"example": "",
-"translation": "",
+"example": "The bad food smells really foul.",
+"translation": "那变质的食物闻起来真臭。",
 "pack": "cet6",
 "frequency": 7712,
-"phonetic": "faul"
+"phonetic": "faul",
+"exampleSource": "generated"
 },
 {
 "id": "dove",
@@ -43985,11 +44032,12 @@
 "id": "successive",
 "word": "successive",
 "meaning": "a. 继承的, 连续的",
-"example": "",
-"translation": "",
+"example": "Successive accidents affected the area.",
+"translation": "接连不断的事故影响了该地区。",
 "pack": "cet6",
 "frequency": 8065,
-"phonetic": "sәk'sesiv"
+"phonetic": "sәk'sesiv",
+"exampleSource": "generated"
 },
 {
 "id": "conversely",
@@ -44930,11 +44978,12 @@
 "id": "trot",
 "word": "trot",
 "meaning": "n. 快步；vi. 快步走, 小跑；vt. 使小跑, 策马小跑",
-"example": "",
-"translation": "",
+"example": "The small dog begins to trot.",
+"translation": "小狗开始小跑起来。",
 "pack": "cet6",
 "frequency": 8347,
-"phonetic": "trɒt"
+"phonetic": "trɒt",
+"exampleSource": "generated"
 },
 {
 "id": "mingle",
@@ -44984,11 +45033,12 @@
 "id": "reed",
 "word": "reed",
 "meaning": "n. 芦苇, 芦笛, 簧舌；vt. 用芦苇盖, 用小凸嵌线装饰",
-"example": "",
-"translation": "",
+"example": "Abundant reed can absorb moisture.",
+"translation": "丰盛的芦苇能吸收水分。",
 "pack": "cet6",
 "frequency": 8359,
-"phonetic": "ri:d"
+"phonetic": "ri:d",
+"exampleSource": "generated"
 },
 {
 "id": "imperative",
@@ -45071,11 +45121,12 @@
 "id": "martyr",
 "word": "martyr",
 "meaning": "n. 烈士, 受苦者, 受难者；vt. 使成为烈士, 使受苦",
-"example": "",
-"translation": "",
+"example": "He is a brave young martyr.",
+"translation": "他是一位勇敢的年轻烈士。",
 "pack": "cet6",
 "frequency": 8377,
-"phonetic": "'mɑ:tә"
+"phonetic": "'mɑ:tә",
+"exampleSource": "generated"
 },
 {
 "id": "howl",
@@ -45202,11 +45253,12 @@
 "id": "butcher",
 "word": "butcher",
 "meaning": "n. 屠夫, 肉商, 小贩；vt. 屠宰, 屠杀",
-"example": "",
-"translation": "",
+"example": "The butcher sells fresh meat every day.",
+"translation": "屠夫每天卖新鲜肉。",
 "pack": "cet6",
 "frequency": 8421,
-"phonetic": "'butʃә"
+"phonetic": "'butʃә",
+"exampleSource": "generated"
 },
 {
 "id": "temperament",
@@ -45607,11 +45659,12 @@
 "id": "alas",
 "word": "alas",
 "meaning": "interj. 唉",
-"example": "",
-"translation": "",
+"example": "Alas, our brave captain was absolute alone.",
+"translation": "唉，我们勇敢的船长孤立无援。",
 "pack": "cet6",
 "frequency": 8520,
-"phonetic": "ә'læs"
+"phonetic": "ә'læs",
+"exampleSource": "generated"
 },
 {
 "id": "intuition",
@@ -45782,11 +45835,12 @@
 "id": "freight",
 "word": "freight",
 "meaning": "n. 船货, 运费, 货运；vt. 装货, 使充满",
-"example": "",
-"translation": "",
+"example": "The company will transport freight by aircraft.",
+"translation": "公司将用飞机运输货物。",
 "pack": "cet6",
 "frequency": 8566,
-"phonetic": "'freit"
+"phonetic": "'freit",
+"exampleSource": "generated"
 },
 {
 "id": "vengeance",
@@ -46099,11 +46153,12 @@
 "id": "moss",
 "word": "moss",
 "meaning": "n. 苔藓, 泥沼；vt. 使长满苔藓",
-"example": "",
-"translation": "",
+"example": "Green moss is on the rock.",
+"translation": "石头上长着绿色的苔藓。",
 "pack": "cet6",
 "frequency": 8708,
-"phonetic": "mɒs"
+"phonetic": "mɒs",
+"exampleSource": "generated"
 },
 {
 "id": "heater",
@@ -47022,11 +47077,12 @@
 "id": "fluorescent",
 "word": "fluorescent",
 "meaning": "n. 荧光；a. 荧光的",
-"example": "",
-"translation": "",
+"example": "We need a fluorescent light here.",
+"translation": "我们需要这里有一盏日光灯。",
 "pack": "cet6",
 "frequency": 9083,
-"phonetic": ".fluә'resәnt"
+"phonetic": ".fluә'resәnt",
+"exampleSource": "generated"
 },
 {
 "id": "pineapple",
@@ -47428,11 +47484,12 @@
 "id": "curly",
 "word": "curly",
 "meaning": "a. 拳曲的, 卷毛的, 弯曲的",
-"example": "",
-"translation": "",
+"example": "Curly hair actress act a action.",
+"translation": "卷发女演员表演一个动作。",
 "pack": "cet6",
 "frequency": 9234,
-"phonetic": "'kә:li"
+"phonetic": "'kә:li",
+"exampleSource": "generated"
 },
 {
 "id": "duplicate",
@@ -49341,11 +49398,12 @@
 "id": "willow",
 "word": "willow",
 "meaning": "n. 柳树, 柳木制品；a. 柳树的, 柳木制的",
-"example": "",
-"translation": "",
+"example": "A willow stands beside the brook.",
+"translation": "小溪旁立着一棵柳树。",
 "pack": "cet6",
 "frequency": 10016,
-"phonetic": "'wilәu"
+"phonetic": "'wilәu",
+"exampleSource": "generated"
 },
 {
 "id": "adjustable",
@@ -52189,11 +52247,12 @@
 "id": "mast",
 "word": "mast",
 "meaning": "n. 桅, 桅杆, 杆；vt. 装桅杆于",
-"example": "",
-"translation": "",
+"example": "The big ship has a mast.",
+"translation": "这艘大船有一根桅杆。",
 "pack": "cet6",
 "frequency": 11745,
-"phonetic": "mɑ:st"
+"phonetic": "mɑ:st",
+"exampleSource": "generated"
 },
 {
 "id": "shameful",
@@ -52265,11 +52324,12 @@
 "id": "wretched",
 "word": "wretched",
 "meaning": "a. 可怜的, 不幸的, 卑鄙的",
-"example": "",
-"translation": "",
+"example": "He lived a wretched life alone.",
+"translation": "他孤身一人过着悲惨的生活。",
 "pack": "cet6",
 "frequency": 11796,
-"phonetic": "'retʃid"
+"phonetic": "'retʃid",
+"exampleSource": "generated"
 },
 {
 "id": "ox",
@@ -54208,11 +54268,12 @@
 "id": "vowel",
 "word": "vowel",
 "meaning": "n. 元音；a. 元音的",
-"example": "",
-"translation": "",
+"example": "Every word must contain a vowel.",
+"translation": "每个单词都必须包含一个元音。",
 "pack": "cet6",
 "frequency": 13592,
-"phonetic": "'vauәl"
+"phonetic": "'vauәl",
+"exampleSource": "generated"
 },
 {
 "id": "melancholy",
@@ -54372,11 +54433,12 @@
 "id": "whisker",
 "word": "whisker",
 "meaning": "n. 腮须, 胡须, 一丝儿",
-"example": "",
-"translation": "",
+"example": "The cat has a long whisker.",
+"translation": "这只猫有一根长胡须。",
 "pack": "cet6",
 "frequency": 13794,
-"phonetic": "'hwiskә"
+"phonetic": "'hwiskә",
+"exampleSource": "generated"
 },
 {
 "id": "deviate",
@@ -54635,11 +54697,12 @@
 "id": "scorch",
 "word": "scorch",
 "meaning": "n. 烧焦, 枯萎；v. 烧焦, 拷焦",
-"example": "",
-"translation": "",
+"example": "Intense heat can scorch actual crops.",
+"translation": "强烈的热量会烤焦实际的农作物。",
 "pack": "cet6",
 "frequency": 14072,
-"phonetic": "skɒ:tʃ"
+"phonetic": "skɒ:tʃ",
+"exampleSource": "generated"
 },
 {
 "id": "advantageous",
@@ -54931,11 +54994,12 @@
 "id": "cordial",
 "word": "cordial",
 "meaning": "n. 兴奋剂, 补品；a. 热忱的, 诚恳的",
-"example": "",
-"translation": "",
+"example": "A cordial agent accept an application.",
+"translation": "一个热忱的代理人接受一份申请。",
 "pack": "cet6",
 "frequency": 14433,
-"phonetic": "'kɒ:djәl"
+"phonetic": "'kɒ:djәl",
+"exampleSource": "generated"
 },
 {
 "id": "shorthand",
@@ -56854,11 +56918,12 @@
 "id": "freshen",
 "word": "freshen",
 "meaning": "v. (使)显得新鲜, (使)精神饱满, (使)减少咸味",
-"example": "",
-"translation": "",
+"example": "Open the window to freshen the atmosphere.",
+"translation": "打开窗户让空气清新一点。",
 "pack": "cet6",
 "frequency": 18379,
-"phonetic": "'freʃn"
+"phonetic": "'freʃn",
+"exampleSource": "generated"
 },
 {
 "id": "polarity",
@@ -56941,11 +57006,12 @@
 "id": "frock",
 "word": "frock",
 "meaning": "n. 女礼服, 连衣裙, 工装",
-"example": "",
-"translation": "",
+"example": "She wears a pretty blue frock.",
+"translation": "她穿着一件漂亮的蓝色连衣裙。",
 "pack": "cet6",
 "frequency": 18634,
-"phonetic": "frɒk"
+"phonetic": "frɒk",
+"exampleSource": "generated"
 },
 {
 "id": "whilst",
@@ -57490,11 +57556,12 @@
 "id": "frost",
 "word": "frost",
 "meaning": "n. 霜, 冰冻, 冷漠；vt. 覆着霜, 冻结；vi. 受冻, 起霜",
-"example": "",
-"translation": "",
+"example": "Cold winter frost can damage agriculture.",
+"translation": "寒冬的霜冻会破坏农业。",
 "pack": "cet6",
 "frequency": 21397,
-"phonetic": "frɒst"
+"phonetic": "frɒst",
+"exampleSource": "generated"
 },
 {
 "id": "waken",
@@ -57874,11 +57941,12 @@
 "id": "shilling",
 "word": "shilling",
 "meaning": "n. 先令",
-"example": "",
-"translation": "",
+"example": "I have one old shilling here.",
+"translation": "我这里有一块旧先令。",
 "pack": "cet6",
 "frequency": 23182,
-"phonetic": "'ʃiliŋ"
+"phonetic": "'ʃiliŋ",
+"exampleSource": "generated"
 },
 {
 "id": "waggon",
