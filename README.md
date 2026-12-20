@@ -55,6 +55,9 @@ cp -f /tmp/export/index.html /tmp/export/index.pck docs/
 词库与例句是离线处理，跑完同样要 `npm run build`：
 
 ```bash
+# 本地密钥存于 .env（已 gitignore，mode 600）；脚本只从环境变量读 RELAY_KEY / RELAY_URL，运行前先加载：
+set -a; . ./.env; set +a
+
 node tools/trim-meanings.mjs                              # 释义精简（幂等）
 node tools/fetch-examples.mjs --book cet4 --limit 600     # Tatoeba 采集，缓存到 .cache/tatoeba/
 python3 tools/gen_i1.py cet6 ky                           # 按基础词表补 i+1 例句（需 RELAY_KEY）
