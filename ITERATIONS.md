@@ -304,6 +304,21 @@ flow 节点框架词是类别名（doing / done），句子里是分词形态（
 
 验证：探针回归各题型覆盖与基线一致（cloze 27 / order 40 / classify 42 / restore 5 / skeleton 5）；放宽到 3 种子句无新增回落；`cd web && npm run build` 通过。已知边界：阈值仅作用于句料闸门，生词差判定仍基于已知基础表；移动端 / legacy web 界面未接画像字段。
 
+## v23 · 中转密钥落地本地 .env（2026-12-21）
+
+**目标**：解锁第二批离线 AI 内容工厂，先把 `RELAY_KEY` 配到本地且不入库。
+
+落地：
+- 密钥取自本地 Worker 源码 `proxyKey`（与 12-15 合并表 ndjson 导出的凭证内容互证，前缀 `msai-pr`、结尾 `10`、43 位）；写入 `lxy/.env`：`RELAY_KEY`、`RELAY_URL=https://proxy.msai.eu.cc`，权限 600，`.gitignore` 忽略，未进版本库。
+- README 补运行前加载口径：`set -a; . ./.env; set +a`；脚本仍只从环境变量读，源码零硬编码。
+
+验证：
+- 中转层鉴权通过：`/gemini/v1beta/models` 返回 50 个模型；`gemini-3.5-flash-lite` generateContent 对话实测通过（`gen_i1` / `gen_pictograms` 离线 LLM 工厂解锁）。
+
+已知边界：
+- TTS 模型 `gemini-2.5-flash-preview-tts` 上游 401（Google 侧凭证无效或无 TTS 权益），非 proxyKey 问题；`gemini-flash-latest` 一次 000 超时。语音批量（短语 / 世界观 43 条音频）仍卡在 TTS 上游，需换 TTS 上游 key 或模型后再跑。
+- 本地 `/home/user/*.ndjson` 与会话目录旧表导出含完整凭证明文，属本地明文残留，待确认后清理。
+
 ## 待做（闭环顺序）
 
 - 环-11 待补：句料语义过滤与评审、评审句接入跨新句复验、未覆盖节点补召回；环-10 待补：复合句句型拆分、句型归类错因回桩、题型交叉出题；环-9 待补：多成分还原、还原错因细类、跨句指称还原；环-7 待补：常用词表按真实语料频率扩充；环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类
