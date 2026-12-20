@@ -90,9 +90,10 @@ listen：次数、正确、平均反应时、快速反应、错因分类（missA
 
 AI 待判（近线/在线，规则不硬分）：搭配、义项、流向、句型、时态/形态细类；这些需要词义词表或语境理解，先在证据链留粗类与原始输入，待近线诊断批次回填。
 
-接线契约（待真实输入与 Godot 环境复核后落地）：
-- 词级输入失败 → `classifyWordMiss(typed, expected)`；句级 → `classifySentenceMiss(typed, expected)`；结果进 `evidence.errKinds` 通用计数，不混入听力 `evidence.listen` 统计。
-- 阈值（距离 2 / 前缀词长-2 / 覆盖度 0.34）先用探针固定，拿到真实错词样本后再标定。
+接线现状（v26 已落地桥接层）：
+- 非选择题输入失败 → 词级 `classifyWordMiss(typed, expected)`、句级 `classifySentenceMiss(typed, expected)`；选择题沿用 `errorKind`；三类结果都进 `evidence.errKinds` 通用计数。
+- `evidence.listen` 听力专属统计保持原样；历史上非选择题输入也会在 listen 记一条默认 missAudio（既有口径，未在本轮改动，避免影响听力过关判定）。
+- 残留：阈值（距离 2 / 前缀词长-2 / 覆盖度 0.34）先用探针固定，拿到真实错词样本再标定；Godot 侧 `.gd` 消费 `errKinds` 与目检待导出模板环境复核。
 - 节奏画像：批次大小、反应时、连续坚持度，用于调每日强度。
 
 ### 4.4 五个动态维度

@@ -8,6 +8,7 @@ import {StudyMission} from './study-mission.mjs';
 import {migrateProgression,progressionSummary,claimLevels,setSupplyEnabled,applyLevelPerks,recordWallet,learningLevel} from './progression.mjs';
 import {migrateRecruitment,recruitmentSummary,awardRecall,awardRecognition,isUnlocked,recruit,buySupply,deploySupplies} from './recruitment.mjs';
 import {createChoice,publicChoice,isChoice} from './choice-questions.mjs';
+import {classifyWordMiss,classifySentenceMiss} from './miss-classify.mjs';
 import {DIRECTOR_RULES,directorPool,createDirector,directorCast,advanceDirector,directorIntent,directorSnapshot} from './director-boss.mjs';
 const root = '../legacy/packages/client/src/academy/';
 const [duel, learning, expedition, data, words, growth, combat, notebook, audio, chars] = await Promise.all([
@@ -254,7 +255,9 @@ export class Session {
       if (!this.chanting) {
         this.attempts.push({id:this.word.id, correct:success, hinted:!!choiceAnswer||assisted||this.wrong});
         const meta=this.answerMeta??{};this.answerMeta=null;
-        this.lastAnswer=this.study.record(this.word,success,assisted||this.wrong,{attempt:`${this.id}:${this.index}`,module:this.word?.module,recall:!choiceAnswer&&(this.recalling||this.stage.lesson==='listening'),corrected:this.wrong,answerMode:choiceAnswer?this.stage.answerMode:'spelling',latency:Number.isFinite(meta.latency)?meta.latency:undefined,errorKind:meta.errorKind});
+        // 非选择题的输入错因走规则归类器；选择题错因仍由 answerMeta.errorKind 给。
+        const classifiedKind=choiceAnswer?'':(this.stage.lesson==='sentence'?classifySentenceMiss(p.text,this.expected):classifyWordMiss(p.text,this.expected));
+        this.lastAnswer=this.study.record(this.word,success,assisted||this.wrong,{attempt:`${this.id}:${this.index}`,module:this.word?.module,recall:!choiceAnswer&&(this.recalling||this.stage.lesson==='listening'),corrected:this.wrong,answerMode:choiceAnswer?this.stage.answerMode:'spelling',latency:Number.isFinite(meta.latency)?meta.latency:undefined,errorKind:meta.errorKind,classifiedKind:classifiedKind});
         if(this.stage.bookMode){
           const credited=(choiceAnswer?awardRecognition:awardRecall)(this.profile,this.word,this.lastAnswer,this.study.now(),this.state.avatar);
           this.lastAnswer.reward=credited.reward;

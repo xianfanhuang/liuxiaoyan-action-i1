@@ -207,6 +207,15 @@ export class StudyPlanner {
       if(L.days.length>30)L.days=L.days.slice(-30);
       evidence.listen=L;
     }
+    // 通用错因计数：跨听力/拼写/句子三条路径，与听力专属 listen 统计分开。
+    // 拼写/句子细类由 miss-classify 规则器判（context.classifiedKind）；选择题沿用 errorKind。
+    if(!correct){
+      const kind=context.classifiedKind||context.errorKind||'';
+      if(kind){
+        evidence.errKinds=evidence.errKinds??{};
+        evidence.errKinds[kind]=(evidence.errKinds[kind]??0)+1;
+      }
+    }
     this.data.evidence[word.id]=evidence;
     this.save();
     const card=this.data.cards[word.id];

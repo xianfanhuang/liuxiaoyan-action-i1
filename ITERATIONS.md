@@ -346,6 +346,19 @@ flow 节点框架词是类别名（doing / done），句子里是分词形态（
 - 归类器尚未接线到 session 提交路径与 `evidence.errKinds` 通用计数；现有听力 `evidence.listen` 统计不混入。接线待真实输入样本与 Godot 环境复核后落地。
 - 句级只做「未成句 / 成句错配」二分，不做搭配/义项/流向/句型细分。
 
+## v26 · 错因归类器接线到证据链（2026-12-21）
+
+**目标**：把 v25 的规则归类器接到提交路径，错因进通用 `evidence.errKinds`，与听力专属 `listen` 统计分开。
+
+落地：
+- `session.mjs`：非选择题输入失败时，按 `lesson==='sentence'` 分派句级/词级归类器，结果以 `classifiedKind` 传入 `study.record()`；选择题仍走 `errorKind`。
+- `study.mjs`：新增通用错因计数 `evidence.errKinds`（missSpelling / missUnknown / missFragment / missMismatch / missAudio / missFamily），答错才累加；答对不计。
+- 节点探针（临时 esbuild node bundle，冒烟后已删）：3 类错因各记 1、答对不计，`errKinds` 计数符合预期；浏览器 `web` 重建通过。
+
+已知边界：
+- 阈值待真实错词样本标定；Godot `.gd` 消费 `errKinds` 与界面目检待导出模板环境复核。
+- 既有口径：非选择题输入历史上也在 `listen` 记一条默认 missAudio，本轮未改，以免影响听力过关判定；后续可把 listen 统计收敛到纯听力路径。
+
 ## 待做（闭环顺序）
 
 - 环-11 待补：句料语义过滤与评审、评审句接入跨新句复验、未覆盖节点补召回；环-10 待补：复合句句型拆分、句型归类错因回桩、题型交叉出题；环-9 待补：多成分还原、还原错因细类、跨句指称还原；环-7 待补：常用词表按真实语料频率扩充；环-6 待补：按桩成组换句料、界面定向桩标签、桩级掌握目标线；环-5 待补：成熟词间隔稳定性追踪；环-4 待补：文本输入产出、AI 产出反馈、错因细类
