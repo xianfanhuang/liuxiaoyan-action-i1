@@ -18,9 +18,9 @@ audio{width:100%;margin-top:8px;height:34px}
 .warn{margin-top:30px;padding:12px 14px;border-left:2px solid #4a4f57;color:#9aa0a8;font-size:12.5px;background:#14161a}
 </style>
 <h1>语音样本试听</h1>
-<p class="lead">同样四类内容（单词、短语、惯用语、句子），两个来源对比。</p>
+<p class="lead">单词、短语动词、固定搭配、惯用语，两个来源对比。重点听短语的连读与重音落点。</p>
 <div id="body"></div>
-<div class="warn">Gemini 一组里短语与部分单词没生成出来：中转通道对该模型返回 403（上游密钥被标记泄露），与音质无关。豆包一组走平台内建语音合成，不经过中转站。</div>
+<div class="warn">中转站 TTS 已恢复：这一批 20 条里 18 条直接通过，其余靠重试补齐（上游池里部分 key 配额耗尽会返回 429，与音质无关）。豆包一组走平台内建语音合成，不经过中转站。</div>
 <script>
 fetch('manifest.json').then(r=>r.json()).then(data=>{
   const root=document.getElementById('body');

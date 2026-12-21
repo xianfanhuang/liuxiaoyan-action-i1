@@ -1,94 +1,164 @@
 {
  "items": [
   {
-   "file": "w_abandon.m4a",
+   "file": "gemini2/w_abandon.m4a",
    "label": "Abandon",
-   "note": "v. 放弃",
-   "kind": "word",
-   "speed": 1.0,
-   "seconds": 1.13,
-   "bytes": 5749,
-   "source": "Gemini 2.5 Flash TTS · Kore"
-  },
-  {
-   "file": "w_abandon@0.85x.m4a",
-   "label": "Abandon · 0.85 倍速",
-   "note": "慢速档，用于先听清",
-   "kind": "word",
-   "speed": 0.85,
-   "seconds": 1.32,
-   "bytes": 6597,
-   "source": "Gemini 2.5 Flash TTS · Kore"
-  },
-  {
-   "file": "w_abandon@1.15x.m4a",
-   "label": "Abandon · 1.15 倍速",
-   "note": "快速档，用于语流适应",
-   "kind": "word",
-   "speed": 1.15,
-   "seconds": 0.99,
-   "bytes": 5192,
-   "source": "Gemini 2.5 Flash TTS · Kore"
-  },
-  {
-   "file": "w_efficient.m4a",
-   "label": "Efficient",
-   "note": "adj. 高效的",
-   "kind": "word",
-   "speed": 1.0,
-   "seconds": 0.93,
-   "bytes": 4976,
-   "source": "Gemini 2.5 Flash TTS · Kore"
-  },
-  {
-   "file": "w_visible.m4a",
-   "label": "Visible",
-   "note": "adj. 可见的",
-   "kind": "word",
-   "speed": 1.0,
-   "seconds": 1.13,
-   "bytes": 5759,
-   "source": "Gemini 2.5 Flash TTS · Kore"
-  },
-  {
-   "file": "w_temporary.m4a",
-   "label": "Temporary",
-   "note": "adj. 临时的",
-   "kind": "word",
-   "speed": 1.0,
+   "note": "v. 放弃 · 单词",
    "seconds": 1.09,
-   "bytes": 5621,
-   "source": "Gemini 2.5 Flash TTS · Kore"
+   "bytes": 5545,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
   },
   {
-   "file": "w_domestic.m4a",
+   "file": "gemini2/w_efficient.m4a",
+   "label": "Efficient",
+   "note": "adj. 高效的 · 单词",
+   "seconds": 1.29,
+   "bytes": 6514,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/w_visible.m4a",
+   "label": "Visible",
+   "note": "adj. 可见的 · 单词",
+   "seconds": 0.81,
+   "bytes": 4414,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/w_temporary.m4a",
+   "label": "Temporary",
+   "note": "adj. 临时的 · 单词",
+   "seconds": 1.49,
+   "bytes": 7332,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/w_domestic.m4a",
    "label": "Domestic",
-   "note": "adj. 家养的",
-   "kind": "word",
-   "speed": 1.0,
-   "seconds": 1.25,
-   "bytes": 6288,
-   "source": "Gemini 2.5 Flash TTS · Kore"
+   "note": "adj. 家养的 · 单词",
+   "seconds": 1.33,
+   "bytes": 6662,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
   },
   {
-   "file": "w_harvest.m4a",
+   "file": "gemini2/w_harvest.m4a",
    "label": "Harvest",
-   "note": "v. 收割",
-   "kind": "word",
-   "speed": 1.0,
-   "seconds": 0.97,
-   "bytes": 5174,
-   "source": "Gemini 2.5 Flash TTS · Kore"
+   "note": "v. 收割 · 单词",
+   "seconds": 0.93,
+   "bytes": 4984,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
   },
   {
-   "file": "w_tolerate.m4a",
+   "file": "gemini2/w_tolerate.m4a",
    "label": "Tolerate",
-   "note": "v. 容忍",
-   "kind": "word",
-   "speed": 1.0,
+   "note": "v. 容忍 · 单词",
+   "seconds": 1.25,
+   "bytes": 6290,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/w_predict.m4a",
+   "label": "Predict",
+   "note": "v. 预测 · 单词",
+   "seconds": 1.01,
+   "bytes": 5295,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_giveup.m4a",
+   "label": "Give up",
+   "note": "短语动词 · 放弃",
+   "seconds": 1.21,
+   "bytes": 6152,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_giveup@0.85x.m4a",
+   "label": "Give up · 0.85 倍速",
+   "note": "短语动词 · 慢速档",
+   "seconds": 1.41,
+   "bytes": 6992,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_giveup@1.15x.m4a",
+   "label": "Give up · 1.15 倍速",
+   "note": "短语动词 · 快速档",
+   "seconds": 1.06,
+   "bytes": 5503,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_lookafter.m4a",
+   "label": "Look after",
+   "note": "短语动词 · 照顾",
+   "seconds": 1.17,
+   "bytes": 5940,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_putoff.m4a",
+   "label": "Put off",
+   "note": "短语动词 · 推迟",
+   "seconds": 1.13,
+   "bytes": 5829,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_comeacross.m4a",
+   "label": "Come across",
+   "note": "短语动词 · 偶然遇到",
+   "seconds": 1.01,
+   "bytes": 5314,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_runoutof.m4a",
+   "label": "Run out of",
+   "note": "短语动词 · 用完",
    "seconds": 1.05,
-   "bytes": 5484,
-   "source": "Gemini 2.5 Flash TTS · Kore"
+   "bytes": 5486,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_takecareof.m4a",
+   "label": "Take care of",
+   "note": "短语动词 · 照看",
+   "seconds": 1.21,
+   "bytes": 6129,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_inchargeof.m4a",
+   "label": "In charge of",
+   "note": "固定搭配 · 负责",
+   "seconds": 1.37,
+   "bytes": 6731,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_makeadecision.m4a",
+   "label": "Make a decision",
+   "note": "固定搭配 · 做决定",
+   "seconds": 1.73,
+   "bytes": 8323,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_blueMoon.m4a",
+   "label": "Once in a blue moon",
+   "note": "惯用语 · 千载难逢",
+   "seconds": 2.09,
+   "bytes": 9863,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
+  },
+  {
+   "file": "gemini2/p_asamatteroffact.m4a",
+   "label": "As a matter of fact",
+   "note": "惯用语 · 事实上",
+   "seconds": 2.13,
+   "bytes": 10041,
+   "source": "Gemini 2.5 Flash TTS · Kore（中转站）"
   },
   {
    "file": "doubao/word_abandon.m4a",

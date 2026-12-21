@@ -13,8 +13,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function tts(text){
   const body={contents:[{parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],
     speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}}}};
-  for(let attempt=0;attempt<4;attempt++){
-    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-Proxy-Key':KEY},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
+  for(let attempt=0;attempt<Number(process.env.TTS_RETRY||4);attempt++){
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-Proxy-Key':KEY},body:JSON.stringify(body),signal:AbortSignal.timeout(Number(process.env.TTS_TIMEOUT||90000))});
     const d=await r.json().catch(()=>null);
     const data=d?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
     if(r.ok&&data?.data)return Buffer.from(data.data,'base64');
