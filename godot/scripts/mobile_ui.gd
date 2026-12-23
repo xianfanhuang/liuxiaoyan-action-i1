@@ -16,9 +16,14 @@ var m_collection_filter="all"
 var m_collection_page=0
 var m_selected_stage=0
 
+static func _js_flag(expr: String) -> bool:
+	if not OS.has_feature("web"):
+		return false
+	return str(JavaScriptBridge.eval(expr)).strip_edges() == "true"
+
 static func phone_window(window) -> bool:
 	var sz:Vector2i=window.size
-	return sz.x<float(sz.y)*1.2 or (sz.y<600 and sz.x<1100) or OS.has_feature("android") or OS.has_feature("ios") or OS.get_cmdline_user_args().has("--mobile-qa") or (OS.has_feature("web") and bool(JavaScriptBridge.eval("window.WordToyMobile || matchMedia('(pointer:coarse)').matches")))
+	return sz.x<float(sz.y)*1.2 or (sz.y<600 and sz.x<1100) or OS.has_feature("android") or OS.has_feature("ios") or OS.get_cmdline_user_args().has("--mobile-qa") or (OS.has_feature("web") and _js_flag("window.WordToyMobile || matchMedia('(pointer:coarse)').matches"))
 
 func sync(h) -> bool:
 	var window=h.get_window();var sz:Vector2i=window.size
@@ -27,7 +32,8 @@ func sync(h) -> bool:
 	last_size=sz;var previous=enabled
 	enabled=mobile_window
 	if enabled:
-		portrait=sz.x<float(sz.y)*1.2
+		# 竖屏方向：web 下读原始视口方向，避免 stageMetrics 把竖屏压成 16:9 横带后宽高比反转；非 web 回退窗口宽高。
+		portrait = _js_flag("window.WordToyPortrait") if OS.has_feature("web") else sz.x<float(sz.y)*1.2
 		canvas=Vector2(360,maxi(640,roundi(360.0*sz.y/maxi(1,sz.x)))) if portrait else Vector2(maxi(720,roundi(400.0*sz.x/maxi(1,sz.y))),400)
 		window.content_scale_factor=1.0;window.content_scale_size=Vector2i(canvas)
 	elif previous:

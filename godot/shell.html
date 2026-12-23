@@ -26,6 +26,7 @@ const engine=new Engine(cfg),canvas=$('#canvas'),start=$('#start');
 function resize(){
   const {width,height}=$('#stage').getBoundingClientRect();
   window.WordToyMobile=WordGame.isMobileLayout(width,height,matchMedia('(pointer:coarse)').matches);
+  window.WordToyPortrait=window.innerWidth<window.innerHeight;
   const m=WordGame.stageMetrics(width,height,devicePixelRatio,window.WordToyMobile);
   canvas.style.width=m.width+'px';canvas.style.height=m.height+'px';
   if(canvas.width!==m.pixelWidth)canvas.width=m.pixelWidth;
