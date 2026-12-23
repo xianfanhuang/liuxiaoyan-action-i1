@@ -33,8 +33,8 @@
 | 画像概览：薄弱桩 | ✅ | ✅ | — | `study.pillar` | P0 已镜像（v29） |
 | 画像概览：听力辨识% / 补回 / 未决 | ✅ | ✅ | — | `study.listen`、`study.reverify` | P0 已镜像（v29） |
 | 画像概览：节奏建议 | ✅ | ✅ 概览条第三行 | — | `study.pace.reasons` | P1 已镜像（v30） |
-| 错因计数 errKinds | ✅ 数据已出 | ❌ | — | `study.profile.errKinds` | **P1** 移动端展示待接 |
-| 今日目标 / 连续天数 | ✅ StudyCenter 右栏 | ⚠️ plan 页仅 count/goal 条 | — | `study.today` | **P1** 周历、streak、totalDays 移动缺 |
+| 错因计数 errKinds | ✅ 右栏错因分布 | ✅ 记忆曲线页底线 | — | `study.profile.errKinds` | P1 已两端接（v32） |
+| 今日目标 / 连续天数 | ✅ StudyCenter 右栏 | ⚠️ plan 页仅 count/goal 条；周历/streak/totalDays 在记忆曲线页 | — | `study.today` | P1 已补（v32，未落在 plan 页以避让概览条） |
 | 收藏 / 错词 / 全部筛选 + 分页 | ✅ collection | ✅ 仓库页签 + 分页；记忆曲线分页 | — | `collectionSnapshot` / `memorySummary` | P1 已镜像（v31） |
 | 远征路线关卡选择 | ✅ map | ✅ 航路导航 + 纵向节点列表 + 开始行动 | — | `profile.stages` | P1 已镜像（v31） |
 | 符文改装 / 委托领取 | ✅ arsenal | ⚠️ progression 仅补给 | — | `profile.runes`、`profile.commissions` | **P2** 移动端缺 |
@@ -54,9 +54,9 @@
 ## 五、建议实施顺序
 
 1. ~~**P0 画像概览移动镜像**~~（v29 已完成）：`mobile_ui.gd` `build_overview()` 在 plan 页顶部出三行紧凑信息；`--check-only` 通过，横竖屏/真机目检待导出环境。
-2. **P1 弱项与节奏信号上屏**：`pace.reasons` 已上屏（v30）；`errKinds` 两端一起接，周历 / streak / totalDays 仍待补到 plan 页底部。
+2. ~~**P1 弱项与节奏信号上屏**~~：`pace.reasons` 上屏（v30）；`errKinds` 两端接（v32：桌面右栏错因分布、移动端记忆曲线页底线）；周历 / streak / totalDays 落在移动端记忆曲线页，不改 plan 页概览条坐标。
 3. ~~**P1 词汇库筛选与分页**~~（v31 已完成）：仓库页全部/待巩固/收藏页签 + 分页，记忆曲线独立分页；复用桌面 `collected()` 口径。
-4. ~~**P1 远征路线入口**~~（v31 已完成）：顶部「航路」入口到 map，纵向节点列表 + 开始行动；节点超 6 个的滚动留待真机。
+4. ~~**P1 远征路线入口**~~（v31 入口 + v32 分段翻页）：每屏 4 段，避免 v31 六段压住「开始这段行动」；真机触控间距仍待目检。
 5. **P2 符文 / 委托、短文关移动镜像**：随批次三近线诊断一并补。
 6. **web 外壳压测**：窄屏（≤360px）顶栏三按钮是否换行/溢出；必要时压缩字号或收拢为菜单。
 

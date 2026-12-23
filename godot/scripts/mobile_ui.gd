@@ -335,15 +335,28 @@ func build_memory(h) -> void:
 	var mem:Dictionary=h.data.get("memory",{})
 	h.text_at("记忆曲线",16,94,22,T.TEXT)
 	button(h,"返回仓库",Rect2(w-136,86,120,30),func():h.go("collection"),false,false,"MemoryBack")
-	h.text_at("已学 %d · 到期 %d · 较稳定 %d · 待回忆 %d" % [mem.get("seen",0),mem.get("due",0),mem.get("stable",0),mem.get("needsRecall",0)],16,120,12,T.MUTED)
+	h.text_at("已学 %d · 到期 %d · 较稳定 %d · 待回忆 %d" % [mem.get("seen",0),mem.get("due",0),mem.get("stable",0),mem.get("needsRecall",0)],16,118,12,T.MUTED)
+	# 打卡连续与周历：与桌面右栏同位信号，移到这里不挤占学习页概览条。
+	var today:Dictionary=h.data.get("study",{}).get("today",{})
+	h.text_at("连续 %d 天 · 累计 %d 天" % [int(today.get("streak",0)),int(today.get("totalDays",0))],16,136,11,T.GREEN)
+	var week:Array=today.get("week",[])
+	for i in mini(7,week.size()):
+		var day:Dictionary=week[i];var cx=w-16-(mini(7,week.size())-i)*24
+		var chip=Rect2(cx,124,20,16)
+		h.draw_rect(chip,T.SELECTED if day.get("checked",false) else T.DEEP)
+		h.draw_rect(chip,T.GREEN if day.get("checked",false) else T.EDGE,false,1)
+		h.text_at("✓" if day.get("checked",false) else str(int(day.get("count",0))),cx+6,136,10,T.GREEN if day.get("checked",false) else T.MUTED)
 	var rows:Array=mem.get("rows",[])
-	for i in mini(4,rows.size()):
+	for i in mini(3,rows.size()):
 		var row=rows[i]
-		var r=Rect2(16,146+i*52,w-32,48)
+		var r=Rect2(16,156+i*52,w-32,48)
 		h.draw_rect(r,T.PANEL)
 		h.text_at(row.get("word",""),r.position.x+12,r.position.y+22,16,T.TEXT)
 		h.text_at(str(row.get("status","")),r.position.x+150,r.position.y+22,12,T.MUTED,w-300)
 		h.text_at("复习 "+str(row.get("reviewIn","待安排")),r.position.x+12,r.position.y+40,11,T.GREEN if row.get("stable",false) else T.MUTED)
+	# 错因分布：证据链累计的规则可判细类，移动端只展示前 4 类。
+	var miss=StudyCenter.miss_summary(h,4)
+	h.text_at(miss if not miss.is_empty() else "错因：暂无错题记录",16,322,11,T.MUTED if not miss.is_empty() else T.DIM,w-32)
 	var page=int(mem.get("page",0));var pages=int(mem.get("pages",1))
 	button(h,"上一页",Rect2(16,ht-52,110,38),func():h.bridge.request("memory_page",{"page":page-1});h.rebuild(),false,page==0)
 	button(h,"下一页",Rect2(w-126,ht-52,110,38),func():h.bridge.request("memory_page",{"page":page+1});h.rebuild(),false,page+1>=pages)
@@ -353,16 +366,23 @@ func build_map(h) -> void:
 	var w=canvas.x;var ht=canvas.y
 	var stages:Array=h.data.get("stages",[])
 	h.text_at("远征航路",16,94,22,T.TEXT)
+	if stages.is_empty():return
 	if m_selected_stage>=stages.size():m_selected_stage=0
-	var per=6
-	for i in mini(per,stages.size()):
-		var st:Dictionary=stages[i]
-		var r=Rect2(16,120+i*44,w-32,38)
-		var label=str(i+1).pad_zeros(2)+"  "+str(st.get("name",""))+("  ◆" if st.get("boss",false) else "")
-		button(h,label,r,func():m_selected_stage=i;h.rebuild(),i==m_selected_stage,false,"MapStage_"+str(i))
-	if not stages.is_empty():
-		var chosen:Dictionary=stages[m_selected_stage]
-		button(h,"开始这段行动" if chosen.get("unlocked",false) else "完成前一关解锁",Rect2(16,ht-52,w-32,38),func():h.bridge.request("start",{"id":chosen.get("id")}),true,not chosen.get("unlocked",false),"MapStart")
+	# 每屏 4 段：v31 的 6 段会压到「开始这段行动」按钮上，这里改成分段翻页。
+	var per=4
+	var pages=maxi(1,ceil(stages.size()/float(per)))
+	var page=clampi(int(m_selected_stage/per),0,pages-1)
+	for i in mini(per,stages.size()-page*per):
+		var index=page*per+i
+		var st:Dictionary=stages[index]
+		var label=str(index+1).pad_zeros(2)+"  "+str(st.get("name",""))+("  ◆" if st.get("boss",false) else "")+("" if st.get("unlocked",false) else "  · 未解锁")
+		button(h,label,Rect2(16,120+i*44,w-32,38),func():m_selected_stage=index;h.rebuild(),index==m_selected_stage,false,"MapStage_"+str(index))
+	if pages>1:
+		button(h,"‹ 上一段",Rect2(16,298,132,34),func():m_selected_stage=clampi((page-1)*per,0,stages.size()-1);h.rebuild(),false,page==0,"MapPagePrev")
+		h.text_at("第 %d / %d 段" % [page+1,pages],w*0.5-42,320,12,T.MUTED,84,true)
+		button(h,"下一段 ›",Rect2(w-148,298,132,34),func():m_selected_stage=clampi((page+1)*per,0,stages.size()-1);h.rebuild(),false,page+1>=pages,"MapPageNext")
+	var chosen:Dictionary=stages[m_selected_stage]
+	button(h,"开始这段行动" if chosen.get("unlocked",false) else "完成前一关解锁",Rect2(16,ht-52,w-32,38),func():h.bridge.request("start",{"id":chosen.get("id")}),true,not chosen.get("unlocked",false),"MapStart")
 
 func build_growth(h) -> void:
 	var w=canvas.x;var p=h.data.progression

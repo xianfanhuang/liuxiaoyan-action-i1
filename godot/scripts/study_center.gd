@@ -4,7 +4,26 @@ const T=preload("res://scripts/design_tokens.gd")
 const C=preload("res://scripts/currency_ui.gd")
 const SOURCES=[["new","新词"],["due","到期复习"],["wrong","错词"],["saved","收藏"],["all","全部"]]
 const PARTS=[["all","全部词性"],["noun","名词"],["verb","动词"],["adjective","形容词"]]
+# 错因细类标签：与 bridge/miss-classify.mjs 的 MISS_LABELS 同源，避免两端各写一套。
+const MISS_LABELS={"missAudio":"听不出","missFamily":"词族混淆","missSpelling":"拼写近形","missUnknown":"不认识","missFragment":"未成句","missMismatch":"成句错配"}
 static var preview_cache:Dictionary={}
+
+# 错因分布只读取 study.profile.errKinds（证据链累计），不反控出题。
+static func miss_rows(h,limit:int=4) -> Array:
+	var study:Dictionary=h.data.get("study",{})
+	var prof:Dictionary=study.get("profile",{})
+	var kinds:Dictionary=prof.get("errKinds",{})
+	var rows:Array=[]
+	for k in kinds:
+		rows.append({"label":str(MISS_LABELS.get(str(k),str(k))),"count":int(kinds[k])})
+	rows.sort_custom(func(a,b): return a.count>b.count)
+	if limit>0 and rows.size()>limit: rows=rows.slice(0,limit)
+	return rows
+
+static func miss_summary(h,limit:int=4) -> String:
+	var parts:Array=[]
+	for row in miss_rows(h,limit): parts.append(row.label+" "+str(row.count))
+	return " · ".join(parts)
 
 static func active(h) -> bool:return not h.state().is_empty() and h.state().get("outcome")==null
 static func daily(h) -> bool:return h.data.study.settings.get("planMode","daily")=="daily"
@@ -104,6 +123,9 @@ static func draw(h) -> void:
 	h.text_at("词汇 %d · 听力 %d · 回忆 %d · 结构 %d" % [dims.get("breadth",{}).get("score",0),dims.get("listen",{}).get("score",0),dims.get("recall",{}).get("score",0),dims.get("structure",{}).get("score",0)],48,234,12,T.MUTED)
 	h.text_at("听力辨识 %d%% · 补回 %d · 未决 %d" % [lis.get("accuracy",0),rev.get("reverified",0),rev.get("unresolved",0)],300,234,12,T.MUTED)
 	if not pace.get("reasons",[]).is_empty(): h.text_at("建议："+"；".join(pace.get("reasons",[])),520,234,11,T.DIM,300)
+	# 错因分布落在右栏 430–515 空档：只展示，不改水平档与闸门。
+	h.text_at("错因分布 / 证据累计",888,452,13,T.TEXT)
+	h.text_at(miss_summary(h,4) if not miss_rows(h,4).is_empty() else "暂无错题记录",888,477,12,T.MUTED if not miss_rows(h,4).is_empty() else T.DIM,336)
 	h.panel(Rect2(864,134,384,472),T.SURFACE)
 	h.draw_rect(Rect2(864,134,384,3),T.GREEN)
 	if daily(h):
