@@ -15,15 +15,36 @@ var orientation_paused=false
 var m_collection_filter="all"
 var m_collection_page=0
 var m_selected_stage=0
+# build() 在 _process 里跑，不在 _draw() 内，直接绘制会被引擎丢弃；几何与文案先落在这里，再由 draw_* 上屏。
+var m_overview=[]
+var m_overview_area=Rect2()
+var m_collection_rows=[]
+var m_memory={}
+var m_map_page=0
+var m_map_pages=1
 
-static func _js_flag(expr: String) -> bool:
-	if not OS.has_feature("web"):
-		return false
-	return str(JavaScriptBridge.eval(expr)).strip_edges() == "true"
+# 读外壳写在 window 上的布尔标志。历史上用 str(eval(...))=="true" 比对，实测静默失配
+# （竖屏判成横屏、横屏手机落到桌面版），这里改成按类型判定，并对拿不到的情况保留显式回退值。
+static func _js_bool(name:String, fallback:bool) -> bool:
+	if not OS.has_feature("web"): return fallback
+	var raw=JavaScriptBridge.eval("window."+name,true)
+	if typeof(raw)==TYPE_BOOL: return bool(raw)
+	if typeof(raw)==TYPE_INT: return int(raw)!=0
+	var text=str(raw).strip_edges()
+	if text=="true": return true
+	if text=="false": return false
+	return fallback
 
 static func phone_window(window) -> bool:
 	var sz:Vector2i=window.size
-	return sz.x<float(sz.y)*1.2 or (sz.y<600 and sz.x<1100) or OS.has_feature("android") or OS.has_feature("ios") or OS.get_cmdline_user_args().has("--mobile-qa") or (OS.has_feature("web") and _js_flag("window.WordToyMobile || matchMedia('(pointer:coarse)').matches"))
+	# 竖屏：竖屏视口下 stageMetrics 已按原生比例出画布，宽高比即可判定。
+	if sz.x<float(sz.y)*1.2: return true
+	if OS.has_feature("android") or OS.has_feature("ios"): return true
+	if OS.get_cmdline_user_args().has("--mobile-qa"): return true
+	# 横屏手机：stageMetrics 把画布 backing 高压在 720 以内，桌面端最小也有 675，
+	# 故这里只按高度判并放宽宽度，避免 1.5 倍缩放的 1266 宽被判成桌面。
+	if sz.y<620 and sz.x<1700: return true
+	return _js_bool("WordToyMobile", false)
 
 func sync(h) -> bool:
 	var window=h.get_window();var sz:Vector2i=window.size
@@ -32,8 +53,9 @@ func sync(h) -> bool:
 	last_size=sz;var previous=enabled
 	enabled=mobile_window
 	if enabled:
-		# 竖屏方向：web 下读原始视口方向，避免 stageMetrics 把竖屏压成 16:9 横带后宽高比反转；非 web 回退窗口宽高。
-		portrait = _js_flag("window.WordToyPortrait") if OS.has_feature("web") else sz.x<float(sz.y)*1.2
+		# 竖屏方向：优先读外壳写入的原始视口方向；拿不到时回退窗口宽高比
+		# （stageMetrics 在竖屏已按原生比例给画布，宽高比本身可信）。
+		portrait = _js_bool("WordToyPortrait", sz.x<float(sz.y))
 		canvas=Vector2(360,maxi(640,roundi(360.0*sz.y/maxi(1,sz.x)))) if portrait else Vector2(maxi(720,roundi(400.0*sz.x/maxi(1,sz.y))),400)
 		window.content_scale_factor=1.0;window.content_scale_size=Vector2i(canvas)
 	elif previous:
@@ -133,7 +155,7 @@ func build_overview(h, area: Rect2) -> void:
 	var weak_labels: Array = []
 	for p in study.get("pillar", []):
 		if int(p.get("weak", 0)) > 0 or int(p.get("err", 0)) > 0: weak_labels.append(str(p.get("label", "")))
-	h.panel(area, T.SURFACE)
+	m_overview_area=area
 	var db = int(dims.get("breadth", {}).get("score", 0))
 	var dl = int(dims.get("listen", {}).get("score", 0))
 	var dr = int(dims.get("recall", {}).get("score", 0))
@@ -147,13 +169,20 @@ func build_overview(h, area: Rect2) -> void:
 		int(lis.get("accuracy", 0)), int(rev.get("reverified", 0)), int(rev.get("unresolved", 0))]
 	var reasons: Array = pace.get("reasons", [])
 	if not reasons.is_empty(): line3 += "    建议：" + "；".join(reasons)
-	h.text_at(line1, area.position.x+12, area.position.y+20, 12, T.GREEN)
-	h.text_at(line2, area.position.x+12, area.position.y+38, 11, T.MUTED)
-	h.text_at(line3, area.position.x+12, area.position.y+55, 11, T.MUTED, area.size.x-24)
+	# build 阶段不在 _draw() 内，绘制会被引擎丢弃；这里只备好文案，交给 draw_overview 上屏。
+	m_overview_area=area;m_overview=[line1,line2,line3]
+
+func draw_overview(h) -> void:
+	if m_overview.is_empty():return
+	var area=m_overview_area
+	h.panel(area, T.SURFACE)
+	h.text_at(str(m_overview[0]), area.position.x+12, area.position.y+20, 12, T.GREEN)
+	h.text_at(str(m_overview[1]), area.position.x+12, area.position.y+38, 11, T.MUTED)
+	h.text_at(str(m_overview[2]), area.position.x+12, area.position.y+55, 11, T.MUTED, area.size.x-24)
 
 func book_rect(index:int) -> Rect2:
 	var r=plan_area();var width=(r.size.x-16)/3
-	return Rect2(r.position.x+index*(width+8),130,width,88)
+	return Rect2(r.position.x+index*(width+8),130,width,82)
 
 func build_plan(h) -> void:
 	var w=canvas.x;var ht=canvas.y
@@ -167,13 +196,21 @@ func build_plan(h) -> void:
 		var card=button(h,"",book_rect(i),func():draft_book=id;h.rebuild(),draft_book==id,start_pending,"MobileBook_"+id)
 		card.add_theme_stylebox_override("normal",T.style(Color.TRANSPARENT,T.GREEN if draft_book==id else T.EDGE))
 		card.add_theme_stylebox_override("hover",T.style(Color(T.GREEN,0.05),T.GREEN))
-	# 训练方式同一排：拼写 / 选词义 / 选单词 / 听音选义 / 听音选图 / 选画面 / 判流向。
+	# 训练方式：13 个模式单排必然溢出（720 宽画布下单格仅 31px，4 字标签都被截断、末位直接出界），
+	# 折成 7 + 6 两行，格宽按 7 格等分，长标签降字号保住不截断。
 	var mode_short=["拼写","选词义","选单词","听音选义","听音选图","选画面","判流向","归框架","还原","句型","填空","排序","改错"]
-	var mw=(area-32)/Q.MODES.size()
-	for i in Q.MODES.size():
-		var mode=Q.MODES[i]
-		var mb=button(h,mode_short[i],Rect2(x+i*(mw+8),222,mw,42),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
-		mb.add_theme_font_size_override("font_size",12 if mode_short[i].length()>3 else 14)
+	var mrows=[7,6]
+	var mgap=6
+	var mcell=(area-mgap*(mrows[0]-1))/mrows[0]
+	var mi=0
+	for row_i in mrows.size():
+		var count=int(mrows[row_i])
+		for i in count:
+			if mi>=Q.MODES.size():break
+			var mode=Q.MODES[mi]
+			var mb=button(h,mode_short[mi],Rect2(x+i*(mcell+mgap),228+row_i*36,mcell,32),func():draft_mode=mode;h.rebuild(),draft_mode==mode,start_pending,"AnswerMode_"+mode)
+			mb.add_theme_font_size_override("font_size",13 if mode_short[mi].length()<=3 else 11)
+			mi+=1
 	var half=(area-24)/2
 	# 每轮词数：5/10/15 一组，同一比例 ×10 得到 50/100/150。
 	var bboost=draft_batch>15
@@ -181,8 +218,8 @@ func build_plan(h) -> void:
 	for i in 3:
 		var base=[5,10,15][i]
 		var value=base*10 if bboost else base
-		button(h,str(value),Rect2(x+i*(bgw+6),296,bgw,40),func():draft_batch=base*10 if bboost else base;h.rebuild(),draft_batch==value,start_pending,"MobileBatch_%d" % value)
-	button(h,"÷10" if bboost else "×10",Rect2(x+3*(bgw+6),296,bgw,40),func():draft_batch=int(ceil(draft_batch/10.0)) if bboost else mini(draft_batch*10,150);h.rebuild(),bboost,start_pending,"MobileBatchBoost")
+		button(h,str(value),Rect2(x+i*(bgw+6),313,bgw,38),func():draft_batch=base*10 if bboost else base;h.rebuild(),draft_batch==value,start_pending,"MobileBatch_%d" % value)
+	button(h,"÷10" if bboost else "×10",Rect2(x+3*(bgw+6),313,bgw,38),func():draft_batch=int(ceil(draft_batch/10.0)) if bboost else mini(draft_batch*10,150);h.rebuild(),bboost,start_pending,"MobileBatchBoost")
 	# 每日目标：5/10/20/30 为一组，按同一比例 ×10 得到 50/100/200/300（封顶 300）。
 	var boost=draft_goal>30
 	var gap=5
@@ -191,12 +228,12 @@ func build_plan(h) -> void:
 	for i in 4:
 		var base=tiers[i]
 		var value=mini(base*10,300) if boost else base
-		button(h,str(value),Rect2(x+half+24+i*(gw+gap),296,gw,40),func():draft_goal=mini(base*10,300) if boost else base;h.rebuild(),draft_goal==value,start_pending,"MobileGoal_%d" % value)
-	button(h,"÷10" if boost else "×10",Rect2(x+half+24+4*(gw+gap),296,gw,40),func():
+		button(h,str(value),Rect2(x+half+24+i*(gw+gap),313,gw,38),func():draft_goal=mini(base*10,300) if boost else base;h.rebuild(),draft_goal==value,start_pending,"MobileGoal_%d" % value)
+	button(h,"÷10" if boost else "×10",Rect2(x+half+24+4*(gw+gap),313,gw,38),func():
 		draft_goal=int(ceil(draft_goal/10.0)) if boost else mini(draft_goal*10,300)
 		h.rebuild(),boost,start_pending,"MobileGoalBoost")
 	var active=not h.state().is_empty() and h.state().get("outcome")==null
-	button(h,"正在准备行动…" if start_pending else "继续当前行动" if active else "保存计划并开始",Rect2(x,350,area,44),func():
+	button(h,"正在准备行动…" if start_pending else "继续当前行动" if active else "保存计划并开始",Rect2(x,355,area,44),func():
 		if active:h.ActionFlow.run(h)
 		else:
 			if start_pending:return
@@ -206,9 +243,9 @@ func build_plan(h) -> void:
 		,true,start_pending,"MobileStart")
 	if not h.error_text.is_empty():
 		var message=Label.new()
-		message.text=h.error_text;message.position=Vector2(24,266);message.size=Vector2(x-44,62)
+		message.text=h.error_text;message.position=Vector2(x,300);message.size=Vector2(area,48)
 		message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;message.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		message.add_theme_font_override("font",h.font);message.add_theme_font_size_override("font_size",14)
+		message.add_theme_font_override("font",h.font);message.add_theme_font_size_override("font_size",13)
 		message.add_theme_color_override("font_color",T.RED);message.add_theme_stylebox_override("normal",T.style(T.INK,T.RED))
 		h.ui.add_child(message)
 
@@ -309,69 +346,94 @@ func m_collected(h) -> Array:
 
 func build_collection(h) -> void:
 	var w=canvas.x;var ht=canvas.y
-	var titles={"all":"词汇仓库","review":"错词巩固","saved":"收藏词汇"}
-	h.text_at(titles.get(m_collection_filter,"词汇仓库"),16,94,22,T.TEXT)
-	button(h,"记忆曲线",Rect2(w-136,86,120,30),func():h.go("memory"),false,false,"MemoryEntry")
+	button(h,"记忆曲线",Rect2(w-136,76,120,30),func():h.go("memory"),false,false,"MemoryEntry")
 	var keys=["all","review","saved"];var labels=["全部","待巩固","收藏"]
 	var tw=(w-32-16)/3
 	for i in 3:
 		var key=keys[i]
-		button(h,labels[i],Rect2(16+i*(tw+8),104,tw,34),func():m_collection_filter=key;m_collection_page=0;h.rebuild(),m_collection_filter==key,false,"MobileColTab_"+key)
+		button(h,labels[i],Rect2(16+i*(tw+8),112,tw,34),func():m_collection_filter=key;m_collection_page=0;h.rebuild(),m_collection_filter==key,false,"MobileColTab_"+key)
 	var rows=m_collected(h)
 	var per=4
 	var pages=maxi(1,ceil(rows.size()/float(per)))
 	m_collection_page=clampi(m_collection_page,0,pages-1)
-	if rows.is_empty():
-		label(h,"这里还没有词条。先学习一个词，这里会同步出现。",Rect2(16,170,w-32,60),15,T.MUTED)
+	# build 阶段绘制会被丢弃：这里只记录条目几何，由 draw_collection 上屏。
+	# 行距 50/高 46，避免第 4 行（298..344）压到 ht-52 起的翻页条。
+	m_collection_rows=[]
 	for i in mini(per,maxi(0,rows.size()-m_collection_page*per)):
 		var wd:Dictionary=rows[m_collection_page*per+i]
-		var r=Rect2(16,150+i*52,w-32,48)
-		h.draw_rect(r,T.PANEL)
-		h.text_at(wd.get("word",""),r.position.x+12,r.position.y+22,16,T.TEXT)
-		h.text_at(str(wd.get("meaning","")),r.position.x+150,r.position.y+22,12,T.MUTED,w-300)
-		h.text_at(str(wd.get("memoryStatus","待独立回忆"))+" / "+str(wd.get("reviewIn","待安排")),r.position.x+12,r.position.y+40,11,T.RED if wd.get("needsReview",true) else T.GREEN)
+		m_collection_rows.append({"rect":Rect2(16,152+i*50,w-32,44),"word":str(wd.get("word","")),
+			"meaning":str(wd.get("meaning","")),
+			"status":str(wd.get("memoryStatus","待独立回忆"))+" / "+str(wd.get("reviewIn","待安排")),
+			"warn":bool(wd.get("needsReview",true))})
 	button(h,"上一页",Rect2(16,ht-52,120,38),func():m_collection_page-=1;h.rebuild(),false,m_collection_page==0)
 	button(h,"下一页",Rect2(w-136,ht-52,120,38),func():m_collection_page+=1;h.rebuild(),false,(m_collection_page+1)*per>=rows.size())
 	var src={"all":"all","review":"wrong","saved":"saved"}.get(m_collection_filter,"all")
 	button(h,"用本书%s训练" % {"all":"全部词","review":"错词","saved":"收藏词"}.get(m_collection_filter,"词汇"),Rect2(150,ht-52,w-300,38),func():
 		h.bridge.request("study_settings",{"planMode":"custom","source":src,"recall":true});h.go("books"),true,false,"MobileColTrain")
 
+func draw_collection(h) -> void:
+	var w=canvas.x
+	var titles={"all":"词汇仓库","review":"错词巩固","saved":"收藏词汇"}
+	h.text_at(str(titles.get(m_collection_filter,"词汇仓库")),16,94,22,T.TEXT)
+	if m_collection_rows.is_empty():
+		label(h,"这里还没有词条。先学习一个词，这里会同步出现。",Rect2(16,170,w-32,60),15,T.MUTED)
+	for item in m_collection_rows:
+		var r:Rect2=item.rect
+		h.draw_rect(r,T.PANEL)
+		h.text_at(str(item.word),r.position.x+12,r.position.y+21,16,T.TEXT)
+		h.text_at(str(item.meaning),r.position.x+150,r.position.y+21,12,T.MUTED,w-300)
+		h.text_at(str(item.status),r.position.x+12,r.position.y+39,11,T.RED if item.warn else T.GREEN)
+
 func build_memory(h) -> void:
 	var w=canvas.x;var ht=canvas.y
 	var mem:Dictionary=h.data.get("memory",{})
-	h.text_at("记忆曲线",16,94,22,T.TEXT)
 	button(h,"返回仓库",Rect2(w-136,86,120,30),func():h.go("collection"),false,false,"MemoryBack")
-	h.text_at("已学 %d · 到期 %d · 较稳定 %d · 待回忆 %d" % [mem.get("seen",0),mem.get("due",0),mem.get("stable",0),mem.get("needsRecall",0)],16,118,12,T.MUTED)
-	# 打卡连续与周历：与桌面右栏同位信号，移到这里不挤占学习页概览条。
+	# build 阶段绘制会被丢弃：文案与周历几何先记录，由 draw_memory 上屏。
 	var today:Dictionary=h.data.get("study",{}).get("today",{})
-	h.text_at("连续 %d 天 · 累计 %d 天" % [int(today.get("streak",0)),int(today.get("totalDays",0))],16,136,11,T.GREEN)
 	var week:Array=today.get("week",[])
+	var chips:Array=[]
 	for i in mini(7,week.size()):
 		var day:Dictionary=week[i];var cx=w-16-(mini(7,week.size())-i)*24
-		var chip=Rect2(cx,124,20,16)
-		h.draw_rect(chip,T.SELECTED if day.get("checked",false) else T.DEEP)
-		h.draw_rect(chip,T.GREEN if day.get("checked",false) else T.EDGE,false,1)
-		h.text_at("✓" if day.get("checked",false) else str(int(day.get("count",0))),cx+6,136,10,T.GREEN if day.get("checked",false) else T.MUTED)
+		chips.append({"rect":Rect2(cx,124,20,16),"checked":bool(day.get("checked",false)),"label":"✓" if day.get("checked",false) else str(int(day.get("count",0)))})
 	var rows:Array=mem.get("rows",[])
+	var shown:Array=[]
 	for i in mini(3,rows.size()):
 		var row=rows[i]
-		var r=Rect2(16,156+i*52,w-32,48)
-		h.draw_rect(r,T.PANEL)
-		h.text_at(row.get("word",""),r.position.x+12,r.position.y+22,16,T.TEXT)
-		h.text_at(str(row.get("status","")),r.position.x+150,r.position.y+22,12,T.MUTED,w-300)
-		h.text_at("复习 "+str(row.get("reviewIn","待安排")),r.position.x+12,r.position.y+40,11,T.GREEN if row.get("stable",false) else T.MUTED)
-	# 错因分布：证据链累计的规则可判细类，移动端只展示前 4 类。
-	var miss=StudyCenter.miss_summary(h,4)
-	h.text_at(miss if not miss.is_empty() else "错因：暂无错题记录",16,322,11,T.MUTED if not miss.is_empty() else T.DIM,w-32)
+		shown.append({"rect":Rect2(16,156+i*52,w-32,48),"word":str(row.get("word","")),
+			"status":str(row.get("status","")),"review":"复习 "+str(row.get("reviewIn","待安排")),
+			"stable":bool(row.get("stable",false))})
+	m_memory={"stats":"已学 %d · 到期 %d · 较稳定 %d · 待回忆 %d" % [mem.get("seen",0),mem.get("due",0),mem.get("stable",0),mem.get("needsRecall",0)],
+		"streak":"连续 %d 天 · 累计 %d 天" % [int(today.get("streak",0)),int(today.get("totalDays",0))],
+		"chips":chips,"rows":shown,"miss":StudyCenter.miss_summary(h,4)}
 	var page=int(mem.get("page",0));var pages=int(mem.get("pages",1))
 	button(h,"上一页",Rect2(16,ht-52,110,38),func():h.bridge.request("memory_page",{"page":page-1});h.rebuild(),false,page==0)
 	button(h,"下一页",Rect2(w-126,ht-52,110,38),func():h.bridge.request("memory_page",{"page":page+1});h.rebuild(),false,page+1>=pages)
 	button(h,"复习到期词 · %d" % mem.get("due",0),Rect2(138,ht-52,w-276,38),func():h.bridge.request("review_start"),true,mem.get("due",0)==0,"MemoryReview")
 
+func draw_memory(h) -> void:
+	h.text_at("记忆曲线",16,94,22,T.TEXT)
+	if m_memory.is_empty():return
+	h.text_at(str(m_memory.stats),16,118,12,T.MUTED)
+	# 打卡连续与周历：与桌面右栏同位信号，移到这里不挤占学习页概览条。
+	h.text_at(str(m_memory.streak),16,136,11,T.GREEN)
+	for chip in m_memory.chips:
+		var r:Rect2=chip.rect
+		h.draw_rect(r,T.SELECTED if chip.checked else T.DEEP)
+		h.draw_rect(r,T.GREEN if chip.checked else T.EDGE,false,1)
+		h.text_at(str(chip.label),r.position.x+6,136,10,T.GREEN if chip.checked else T.MUTED)
+	for item in m_memory.rows:
+		var r:Rect2=item.rect
+		h.draw_rect(r,T.PANEL)
+		h.text_at(str(item.word),r.position.x+12,r.position.y+22,16,T.TEXT)
+		h.text_at(str(item.status),r.position.x+150,r.position.y+22,12,T.MUTED,canvas.x-300)
+		h.text_at(str(item.review),r.position.x+12,r.position.y+40,11,T.GREEN if item.stable else T.MUTED)
+	# 错因分布：证据链累计的规则可判细类，移动端只展示前 4 类。
+	var miss=str(m_memory.miss)
+	h.text_at(miss if not miss.is_empty() else "错因：暂无错题记录",16,322,11,T.MUTED if not miss.is_empty() else T.DIM,canvas.x-32)
+
 func build_map(h) -> void:
 	var w=canvas.x;var ht=canvas.y
 	var stages:Array=h.data.get("stages",[])
-	h.text_at("远征航路",16,94,22,T.TEXT)
 	if stages.is_empty():return
 	if m_selected_stage>=stages.size():m_selected_stage=0
 	# 每屏 4 段：v31 的 6 段会压到「开始这段行动」按钮上，这里改成分段翻页。
@@ -385,10 +447,15 @@ func build_map(h) -> void:
 		button(h,label,Rect2(16,120+i*44,w-32,38),func():m_selected_stage=index;h.rebuild(),index==m_selected_stage,false,"MapStage_"+str(index))
 	if pages>1:
 		button(h,"‹ 上一段",Rect2(16,298,132,34),func():m_selected_stage=clampi((page-1)*per,0,stages.size()-1);h.rebuild(),false,page==0,"MapPagePrev")
-		h.text_at("第 %d / %d 段" % [page+1,pages],w*0.5-42,320,12,T.MUTED,84,true)
 		button(h,"下一段 ›",Rect2(w-148,298,132,34),func():m_selected_stage=clampi((page+1)*per,0,stages.size()-1);h.rebuild(),false,page+1>=pages,"MapPageNext")
+	m_map_page=page;m_map_pages=pages
 	var chosen:Dictionary=stages[m_selected_stage]
 	button(h,"开始这段行动" if chosen.get("unlocked",false) else "完成前一关解锁",Rect2(16,ht-52,w-32,38),func():h.bridge.request("start",{"id":chosen.get("id")}),true,not chosen.get("unlocked",false),"MapStart")
+
+func draw_map(h) -> void:
+	h.text_at("远征航路",16,94,22,T.TEXT)
+	if m_map_pages>1:
+		h.text_at("第 %d / %d 段" % [m_map_page+1,m_map_pages],canvas.x*0.5-42,320,12,T.MUTED,84,true)
 
 func build_growth(h) -> void:
 	var w=canvas.x;var p=h.data.progression
@@ -418,8 +485,10 @@ func draw(h) -> void:
 	h.draw_rect(Rect2(Vector2.ZERO,canvas),T.INK)
 	if not h.font:return
 	if portrait:
-		h.text_at("请横置手机",28,ht*0.44,30,T.GREEN,w-56)
-		label(h,"横屏后继续选择计划与答题\n进行中的战斗会自动暂停",Rect2(28,ht*0.48,w-56,100),17,T.MUTED)
+		h.text_at("请横置手机",28,ht*0.42,30,T.GREEN,w-56)
+		var tip="横屏后继续选择计划与答题\n进行中的战斗会自动暂停"
+		if OS.has_feature("web"): tip+="\n或点右上角「全屏」，会自动转为横屏"
+		label(h,tip,Rect2(28,ht*0.47,w-56,140),17,T.MUTED)
 		if h.result_meme:h.result_meme.hide()
 		return
 	if h.textures.has("hangar"):h.image_cover(h.textures.hangar,Rect2(Vector2.ZERO,canvas),Color(0.24,0.29,0.25))
@@ -474,10 +543,9 @@ func draw(h) -> void:
 				h.text_at(item.name,x,104+i*138,20,T.TEXT)
 				h.text_at("护甲 +%d" % item.shield if item.shield>0 else "能量 +%d" % item.energy,x,132+i*138,13,T.GREEN)
 				h.text_at("库存 %d / %d" % [item.owned,item.max],w-124,132+i*138,12,T.MUTED)
-		"memory","collection":
-			h.text_at("复习排期",16,94,26,T.TEXT)
-			for i in mini(6 if portrait else 3,h.data.memory.rows.size()):
-				var row=h.data.memory.rows[i];label(h,row.word+"  /  "+row.reviewIn,Rect2(16,112+i*60,w-32,56),16,T.GREEN if row.overdue else T.TEXT)
+		"memory":draw_memory(h)
+		"collection":draw_collection(h)
+		"map":draw_map(h)
 		"spirits":
 			h.text_at("特战干员",24,82,24,T.TEXT)
 			draw_operators(h)
@@ -503,18 +571,18 @@ func draw_plan(h) -> void:
 	h.text_at("%d / %d 词" % [h.data.study.today.count,draft_goal],x-116,347,14,T.TEXT)
 	h.bar(Rect2(30,361,x-62,4),h.data.study.today.count,draft_goal,T.GREEN)
 	h.draw_rect(Rect2(x-12,58,area+24,328),Color(0.045,0.075,0.056,0.9))
-	h.text_at("选择词书",x,126,14,T.TEXT)
+	draw_overview(h)
 	for i in 3:
 		var book=h.data.books[i];var card=book_rect(i);var chosen=book.id==draft_book
 		h.draw_rect(card,Color("21372a") if chosen else Color("17221c"))
 		h.draw_rect(Rect2(card.position,Vector2(3,card.size.y)),T.GREEN if chosen else T.EDGE)
-		h.text_at(["四级词书","六级词书","考研词书"][i],card.position.x+12,card.position.y+28,18,T.TEXT if chosen else T.MUTED)
-		h.text_at("%d 词" % book.count,card.position.x+12,card.position.y+49,12,T.GREEN if chosen else T.DIM)
-		h.text_at("已学 %d" % book.seen,card.position.x+12,card.position.y+70,11,T.MUTED)
+		h.text_at(["四级词书","六级词书","考研词书"][i],card.position.x+12,card.position.y+26,18,T.TEXT if chosen else T.MUTED)
+		h.text_at("%d 词" % book.count,card.position.x+12,card.position.y+47,12,T.GREEN if chosen else T.DIM)
+		h.text_at("已学 %d" % book.seen,card.position.x+12,card.position.y+67,11,T.MUTED)
 		if chosen:h.draw_circle(card.end-Vector2(14,15),3,T.GREEN)
-	h.text_at("训练方式",x,218,13,T.TEXT)
-	h.text_at("每轮词数",x,292,13,T.MUTED)
-	h.text_at("每日目标",x+(area-24)/2+24,292,13,T.MUTED)
+	h.text_at("训练方式",x,223,11,T.MUTED)
+	h.text_at("每轮词数",x,308,11,T.MUTED)
+	h.text_at("每日目标",x+(area-24)/2+24,308,11,T.MUTED)
 
 func actor_rect(enemy:bool) -> Rect2:
 	var scene:Rect2=battle_rects().scene

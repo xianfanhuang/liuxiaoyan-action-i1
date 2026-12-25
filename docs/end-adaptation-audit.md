@@ -77,3 +77,22 @@
 | D3 | P2 待验 | web 顶栏提示语 + AI讲解/导出进度/全屏三按钮，≤360px 是否换行/溢出未压测 | `docs/index.html` header flex 横排 | 窄屏收拢为菜单或压字号，待窄屏目检 |
 
 - 边界：本机 Godot 4.5.1 二进制可 `--headless --check-only`；web 外壳可 `npm run build` 回归；触控间距、字号、换行仍需真机/导出模板目检。
+
+## 八、移动端体验全检（2026-12-26 · 真实浏览器按真机视口取证 · v34）
+
+> 手段：`tools/ux_probe.py` 起本地静态服务（带 COOP/COEP），用 chromium + playwright 按真机视口加载 `docs/` 线上同一产物（wasm 真实渲染，非无头空跑），逐页截图并读回 canvas/header 几何。视口：844×390、720×360 横屏手机，390×844、360×740 竖屏手机，1280×800 桌面回归。
+> 结论：**v33 的 D1 修复实际未生效**，并由此暴露出比 D1 更严重的一类问题（移动端判定整体失效 + 三处内容被引擎丢弃）。
+
+| 编号 | 级别 | 现象（取证） | 根因 | 处置 |
+|---|---|---|---|---|
+| D4 | P0 | 横屏手机（844×390）直接渲染**桌面版**首页：1280 宽桌面布局塞进手机横屏，文字极小、按钮不可点 | `phone_window()` 的 JS 判定静默失效；尺寸启发式 `sz.y<600 and sz.x<1100` 又被 1.5 倍缩放后的 backing（1266×532）判否 | 判定改三层：竖屏按宽高比 → 横屏按 `sz.y<620 and sz.x<1700`（移动端 backing 高恒 ≤720，桌面恒 ≥675）→ 最后才问 JS。`_js_flag` 的 `str(eval(...))=="true"` 换成按 Variant 类型判定并带显式回退值 |
+| D1 复验 | P1 | 竖屏（390×844）画布 390×219.4，暂停页被压在屏幕中段一条窄带里，上下大片纯黑 | v33 只让 Godot 知道"竖屏"，但 `stageMetrics` 仍把竖屏视口压成 16:9 横带，引擎只能在这条带里排版 | `stageMetrics` 竖屏改按原生视口比例出画布并放宽纵向像素上限；实测 390×810.6 / backing 585×1216，暂停页铺满全屏，并补一行「或点右上角全屏，会自动转为横屏」 |
+| D2 | P1 | 计划页 13 个答题模式单排：4 字标签全部截断，末位「改错」直接出画布 | `mw=(area-32)/13` 且 13 格加 12 个间距后总宽超出面板 64px | 折 7+6 两行并按 7 格等分；4 字标签降 11px；实测 720/952 两种逻辑宽下 13 个标签完整不重叠 |
+| D5 | P0 | 学习页画像概览条、词汇仓库列表、记忆曲线（统计/周历/词条/错因）、航路页标题与页码**全部不显示**；词汇仓库页被"复习排期"标题与记忆词条覆盖 | `build_*` 在 `_process → rebuild` 阶段调用 `h.panel/h.text_at/h.draw_rect`，而 `_draw()` 之外绘制会被引擎丢弃（控制台 `Drawing is only allowed inside this node's _draw()`）；`draw()` 里 `"memory","collection"` 分支又叠了一层记忆排期 | 三处改为 build 阶段只备几何/文案，由 `draw_overview / draw_collection / draw_memory / draw_map` 在 `_draw()` 内上屏；删除 `draw()` 里重复的混合分支。复验后控制台绘制错误清零，四个页面内容全部正常 |
+| D6 | P2 | 词汇仓库页「记忆曲线」按钮被「收藏」页签压住 | 按钮 86..116 与页签 104..138 纵向重叠 | 标题/按钮/页签/列表行按 `draw_string` 基线语义重排（76/112/152 起），末行止于 346，不压底栏 |
+| D3 | P2 | 360px 窄屏顶栏提示语换行，header 高 42px | `header span{flex:1}` 可收缩换行，且与画布内「请横置手机」重复 | `span` 改 ellipsis 单行，≤430px 隐藏重复提示并压字号；实测 header 42→33px，`scrollWidth` 无溢出 |
+
+- 复核项：桌面 1280×800 判定 `mobile=false`、canvas 1280×720 / backing 1920×1080 与改动前一致，桌面无回归。
+- 复核项：`--headless --check-only --script scripts/mobile_ui.gd` 通过；`index.js`/`index.wasm`/`index.audio.worklet.js` md5 与旧版一致，模板产物未变。
+- 复跑取证：`python3 tools/ux_probe.py /tmp/ux out`（依赖 chromium + playwright，非构建依赖）。
+- 剩余：短文关（`passage`）移动端仍是占位文案，属功能缺口；结果页与技能条在学习关下的隐藏策略沿用既有设计，本轮未改。
