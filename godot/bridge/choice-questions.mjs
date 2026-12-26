@@ -1,7 +1,7 @@
 import {allBookWords} from './wordbooks.mjs';
 import {sentenceWithinGate} from './known-base.mjs';
-import pictograms from '../data/pictograms.json';
-import glosses from '../data/glosses.json';
+import pictograms from '../data/pictograms.json' with { type: 'json' };
+import glosses from '../data/glosses.json' with { type: 'json' };
 
 export const ANSWER_MODES=Object.freeze({spelling:'拼写单词',choose_meaning:'看单词选意思',choose_word:'看意思选单词',listen_meaning:'听发音选意思',listen_picture:'听发音选图片',listen_gloss:'听发音选英文释义',worldview_map:'看框架选画面',worldview_flow:'看句子判流向',worldview_classify:'例句归框架',worldview_restore:'补出显性成分',worldview_skeleton:'句型归类',worldview_cloze:'看句子填空',worldview_order:'排词成句',worldview_fix:'改错成句'});
 // Listening is a meaning-side question: the prompt is the audio, the options are meanings.

@@ -58,17 +58,5 @@
     "sha256": "57fcad6071a6fda0af0bb912cd470d294a940bc45678ef8c39312ad922836814",
     "bytes": 14454,
     "changes": "None; original recording redistributed unchanged."
-  },
-  {
-    "word": "resource",
-    "author": "Dvortygirl",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:En-us-resource.ogg",
-    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f3/En-us-resource.ogg",
-    "file": "/audio/human-v1/resource.ogg",
-    "sha256": "3ca5b51728014f83b8b821ea372edeb795cee3731e6ac7a618d02367728d25f9",
-    "bytes": 15363,
-    "changes": "None; original recording redistributed unchanged."
   }
 ]

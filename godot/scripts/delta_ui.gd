@@ -120,6 +120,9 @@ func _ready() -> void:
 	mentor_voice.page_cues["boss"]={"general":mentor_voice.clips.filter(func(c): return "start" in c.get("events",[]) and c.get("scope","general")=="general").map(func(c): return c.id),"ky":mentor_voice.clips.filter(func(c): return "start" in c.get("events",[]) and c.get("scope","general")=="ky").map(func(c): return c.id)}
 	battle_audio=BattleAudio.new()
 	battle_audio.reading_changed.connect(_on_reading_changed)
+	# 听力关的 stopped 只等 heard 解锁；播放结束必须回一次 heard，否则 UI 侧任何发音
+	# 路径都不会解除该状态（旧实现只有 main.gd 的整段音频会回）。
+	battle_audio.reading_completed.connect(func(_word): if bridge: bridge.request("heard"))
 	add_child(battle_audio)
 	music=MusicDirector.new()
 	add_child(music)

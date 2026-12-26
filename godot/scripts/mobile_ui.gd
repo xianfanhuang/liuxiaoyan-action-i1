@@ -258,7 +258,7 @@ func build_battle(h) -> void:
 		for i in 4:
 			var option=Q.option(h,h.data.choice.options[i],i,r.options[i],17)
 			option.tooltip_text="";option.focus_mode=Control.FOCUS_NONE
-		if h.data.choice.mode in ["listen_meaning","listen_picture"] and not h.data.choice.answered:
+		if h.data.choice.mode in ["listen_meaning","listen_picture","listen_gloss"] and not h.data.choice.answered:
 			button(h,"▶ 重听发音",Rect2(r.next.position.x-140,r.next.position.y,132,r.next.size.y),func():h.battle_audio.enqueue_word({"id":h.data.choice.token,"word":str(h.data.choice.get("speak",""))}),false,h.data.paused,"MobileListenReplay")
 		button(h,"下一题" if h.data.choice.answered else "请选择一个答案",r.next,func():h.bridge.request("choice_next",{"token":h.data.choice.token}),true,not h.data.choice.answered or h.data.paused,"ChoiceNext")
 		if h.data.choice.answered and bool(h.data.get("ai",{}).get("configured",false)):
@@ -282,6 +282,13 @@ func build_battle(h) -> void:
 			h.field.text_submitted.connect(func(_v):h.submit());h.ui.add_child(h.field)
 			h.resume_word_input()
 		button(h,"提交单词",r.next,func():h.submit(),true,h.data.paused or h.data.cooldown>0,"Submit").focus_mode=Control.FOCUS_NONE
+		# 听力关必须先听到声音才能作答：桌面用「播放英文」按钮，移动端此前没有入口，
+		# 而 heard 只由播放结束置位，缺这一环会一直停在 stopped 状态无法提交。
+		# 位置放顶部空区：远征关的 skills 行被四个战技占满，压在那里会被盖住。
+		if lesson_of(h)=="listening":
+			# 只听不答题，暂停态也该能听：disabled 只跟播放中走，且用 accent 高亮，
+			# 否则暗色调 disabled 样式在战场景上几乎不可见。
+			button(h,"▶ 重听" if bool(h.data.get("heard",false)) else "▶ 听发音",Rect2(200,7,130,36),func():play_listening(h),true,bool(h.data.get("playing",false)),"MobileListen")
 	for i in 4:
 		var action=["surge","ward","tactic","chant"][i]
 		if bool(h.data.get("stage",{}).get("studyMode",false)) and not h.DirectorBoss.active(h):continue
@@ -295,6 +302,53 @@ func build_battle(h) -> void:
 		var cost=Label.new();cost.text=["30","20","战技","大招"][i];cost.position=Vector2(35,12)
 		cost.add_theme_font_override("font",h.font);cost.add_theme_font_size_override("font_size",12);cost.add_theme_color_override("font_color",T.DIM if disabled else T.GREEN)
 		cost.mouse_filter=Control.MOUSE_FILTER_IGNORE;b.add_child(cost)
+
+func lesson_of(h) -> String:
+	# 关型在快照顶层 stage.lesson；state 是决斗态（hp/命中），不含 lesson。
+	var stg=h.data.get("stage")
+	if not stg is Dictionary:return ""
+	return str(stg.get("lesson",""))
+
+func play_listening(h) -> void:
+	# 与桌面 main.gd.play_audio 同构：先查资源再发 audio，播完由 audio.finished 回 heard，
+	# 否则 playing 会一直为真，stopped 不解，提交按钮永远无效。
+	if h.data.get("paused",false) or bool(h.data.get("playing",false)):return
+	var path="res://legacy_media"+str(h.data.get("audio",""))
+	if ResourceLoader.exists(path):
+		h.bridge.request("audio")
+		var st:AudioStream=load(path)
+		h.audio.stream=st
+		h.audio.play()
+		# 兜底解锁：静音、蓝牙断开、系统挂起音频上下文时 finished 不会来，
+		# 关卡会永久停在 stopped。按音频时长给一次保底 heard（重听按钮始终可用，不削弱听的要求）。
+		var dur:=3.0
+		if st!=null and st.get_length()>0.0:dur=maxf(1.2,st.get_length()+0.5)
+		var hh:Node=h
+		h.get_tree().create_timer(dur).timeout.connect(func():
+			if not is_instance_valid(hh):return
+			if lesson_of(hh)!="listening":return
+			if bool(hh.data.get("heard",false)):return
+			if hh.bridge:hh.bridge.request("heard")
+			else:hh.data["heard"]=true
+			hh.rebuild())
+		return
+	# 本关真人音轨缺失时不能把题目锁死：退回到词表发音，播完同样回 heard。
+	var word=h.data.get("word",{})
+	if word is Dictionary and not str(word.get("word","")).is_empty():
+		h.say("本关真人音轨缺失，已改用标准发音。")
+		h.battle_audio.enqueue_word({"id":str(word.get("id",word.get("word",""))),"word":str(word.get("word",""))})
+		# TTS 在无模型密钥时会静默失败，同样给保底解锁，不让题目锁死。
+		var hs:Node=h
+		h.get_tree().create_timer(5.0).timeout.connect(func():
+			if not is_instance_valid(hs):return
+			if lesson_of(hs)!="listening":return
+			if bool(hs.data.get("heard",false)):return
+			if hs.bridge:hs.bridge.request("heard")
+			else:hs.data["heard"]=true
+			hs.rebuild())
+		return
+	h.say("本关缺少音频文件，请检查 legacy_media。")
+	h.rebuild()
 
 func use_skill(h,action:String) -> void:
 	if action=="chant" and is_instance_valid(h.field):

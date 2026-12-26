@@ -1,7 +1,7 @@
 // 已知词基础表：基础功能词 + 内置常用词 + 运行时注册的词池主词，
 // 供句料 i+1 判定——例句除目标框架点外，生词数量需落在可承受范围内。
-import common from '../data/books/common-words.json';
-import stopwords from '../data/books/stopwords.json';
+import common from '../data/books/common-words.json' with { type: 'json' };
+import stopwords from '../data/books/stopwords.json' with { type: 'json' };
 
 const STOPWORDS=new Set(stopwords.words);
 

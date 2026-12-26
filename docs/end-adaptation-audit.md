@@ -96,3 +96,20 @@
 - 复核项：`--headless --check-only --script scripts/mobile_ui.gd` 通过；`index.js`/`index.wasm`/`index.audio.worklet.js` md5 与旧版一致，模板产物未变。
 - 复跑取证：`python3 tools/ux_probe.py /tmp/ux out`（依赖 chromium + playwright，非构建依赖）。
 - 剩余：短文关（`passage`）移动端仍是占位文案，属功能缺口；结果页与技能条在学习关下的隐藏策略沿用既有设计，本轮未改。
+
+## 九、功能全检：数据链路与可答性（2026-12-26 · 断言矩阵 71 条 · v34）
+
+> 手段：`tools/func_probe.py` 起本地静态服务（COOP/COEP + no-store），系统 chromium + playwright 加载 `docs/` 线上同一产物，经 `window.WordGame.command(JSON)` 顺序驱动 71 条断言，覆盖存档资料面、计划闸门、选择题链路、整局打通与结算、复盘打卡、词汇仓库、记忆曲线、航路、干员、成长、补给、短文关、AI 通道、控制台错误、native node 桥。
+> 视口层已由第八节覆盖，本节只查"功能是否真的可达、可答、可结算"。
+> 结果：**71/71 通过**（改动前 71/71，修复后复跑 71/71）。
+
+| 编号 | 级别 | 现象 | 根因 | 处置 |
+|---|---|---|---|---|
+| F1 | P0 | 移动端听力关（harbor-1/2/3）完全无法作答 | `stopped = paused \|\| (lesson=='listening' && (!heard \|\| playing))`，`heard` 只由音频播完置位；而桌面战斗 UI（含 `ReadAudio`）在移动端整体不构建，移动拼写分支此前只有输入框与「提交单词」 | `mobile_ui.build_battle` 拼写分支新增听力关按钮（`MobileListen`，顶部 `Rect2(200,7,130,36)`，accent，仅播放中 disabled，暂停态允许听）；新增 `play_listening()`：真实音频优先、缺失退化为 TTS；两路都挂时长定时兜底，静音/蓝牙断开/系统挂起时补发 `heard`，避免关卡永久卡死；`delta_ui` 补 `battle_audio.reading_completed → heard` 连接 |
+| F2 | P0 | 真人音频条目与资产不一致，抽中即"找不到本关音频" | `human-voice-data.json` 的 `resource` 条目指向 `/audio/human-v1/resource.ogg`，该文件在 `legacy_media` 下不存在；harbor 关词池只取有人工音频的词 | 删除 `resource` 条目（6→5），数据与资产一致；重建后 `docs/learning.js` 内 `resource.ogg` 0 处；harbor-1 实测抽到 `climate`，`audio:/audio/human-v1/climate.ogg`（真实存在） |
+| F3 | P1 | 抽象词的 `listen_gloss` 分支缺「重听发音」 | 重听按钮条件只列 `listen_meaning` / `listen_picture` | 补 `listen_gloss` |
+| F4 | P1 | native / node 桥无法启动，`--qa`/`--mobile-qa`/`--study-qa` 与桌面版全挂 | `game_bridge.gd` 启动 node 时未带 `--import ./bridge/loader.mjs`，而源码用裸 JSON 导入，node 22 要求 import attribute | 4 处裸导入统一加 `with { type: 'json' }`；实测 `node server.mjs` + Bearer POST `state` 返回完整快照；esbuild 对语法零影响，`learning.js` md5 未变 |
+
+- 移动端 UI 侧实证（截图取证，非断言）：`harbor-1` 可经航路第 2 段选中并进关，页面为「听音后拼写」+ 顶部「▶ 听发音」+ 输入框 + 「提交单词」+ 右上「继续」；`stages[]` 中 `harbor-1` 解锁态与 `start` 行为一致（`start harbor-1` → `stage=听见海风 / listening`）。
+- 测试侧已确认的坑（写入脚本注释，防重复踩）：`tick` 参数名是 `delta`；`today` 计数字段是 `count`；`backup()` 返回字符串；`WordGame.command` 直调不驱动 Godot UI，外部 API 改动不会刷新 `h.data`，需 reload 或由 UI 自身发一次 request 才能看到新解锁态。
+- 未决观察项（非本轮引入，如实留档，待真机人工验）：headless 下战斗页顶栏按钮的 callback 可确认被执行（临时探针打出 `PROBE_PAUSE_CLICK paused=true`），但 `pause:false` 后 `paused` 仍为 `true`；航路页、启动页、计划页按钮在同一环境点击正常。判定与无头环境失焦/焦点事件缺失相关，真机需人工确认一次「继续」是否恢复。
