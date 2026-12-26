@@ -26,6 +26,7 @@ var damage = 0
 var feedback = "拼写蓄能，回车释放。连续 4 次命中触发爆发。"
 var audio: AudioStreamPlayer
 var paused_by_focus = false
+var _win_focus := true
 var slow_motion = false
 var error_text = ""
 var result_time = 0.0
@@ -77,7 +78,58 @@ func _process(delta: float) -> void:
 		if tick_clock >= 0.1 and not bridge.busy:
 			bridge.request("tick", {"delta": minf(tick_clock * 1000, 500)})
 			tick_clock = 0
+	if OS.has_feature("web"):_sync_soft_keyboard()
 	queue_redraw()
+
+# 移动端 web 的 LineEdit 画在 canvas 上，不会唤出系统键盘。
+# 外壳里放了一个隐藏 input 承接输入法，这里负责开关、回写与回车提交。
+var _kbd_on := false
+var _kbd_win = null
+var _kbd_seq := 0
+var _field_rect_sent := false
+
+func _kb_win():
+	if _kbd_win == null:_kbd_win = JavaScriptBridge.get_interface("window")
+	return _kbd_win
+
+func _publish_field_rect() -> void:
+	if not OS.has_feature("web") or not is_instance_valid(field) or not field.is_inside_tree():return
+	var vp:Vector2 = get_viewport().get_visible_rect().size
+	if vp.x <= 0.0 or vp.y <= 0.0:return
+	var r:Rect2 = field.get_global_rect()
+	var v = [r.position.x / vp.x, r.position.y / vp.y, r.end.x / vp.x, r.end.y / vp.y]
+	JavaScriptBridge.eval("window.__lxyField=%s" % JSON.stringify(v), true)
+	_field_rect_sent = true
+
+func _soft_keyboard(want: bool) -> void:
+	if not OS.has_feature("web") or want == _kbd_on:return
+	_kbd_on = want
+	if want:
+		if not _field_rect_sent:_publish_field_rect()
+		JavaScriptBridge.eval("window.lxyOpenKbd&&window.lxyOpenKbd(%s)" % JSON.stringify(field.text if is_instance_valid(field) else ""), true)
+	else:
+		JavaScriptBridge.eval("window.lxyCloseKbd&&window.lxyCloseKbd()", true)
+
+func _sync_soft_keyboard() -> void:
+	if not is_instance_valid(field) or not field.is_inside_tree():
+		_soft_keyboard(false)
+		return
+	var typing:bool = page == "battle" and field.has_focus() and not data.get("paused", false) and field.editable
+	if not typing:
+		_soft_keyboard(false)
+		return
+	_soft_keyboard(true)
+	var st = _kb_win().__lxyKbd
+	if st == null:return
+	# 只在用户真正敲键（seq 变化）时回写，避免换题清空后被隐藏 input 的旧值覆盖回来。
+	var seq:int = int(st.seq)
+	if seq != _kbd_seq:
+		_kbd_seq = seq
+		field.text = str(st.text)
+		field.caret_column = field.text.length()
+	if bool(st.enter):
+		st.enter = false
+		submit()
 
 func say(text: String) -> void:
 	mentor_text = text
@@ -140,6 +192,9 @@ func _on_update(value: Dictionary, action: String) -> void:
 		say("打得不错。别得意，能在明天默写出来，才算真本事。" if s.outcome == "victory" else "回来就练。输给单词不丢人，假装自己会了才丢人。")
 	if action == "tick" and old_chanting and not data.get("chanting", false) and is_instance_valid(field): field.text = saved_draft
 	var controls_only=old_page=="battle" and page=="battle" and action in ["tick","submit","prepare","tactic"]
+	# 换题时把隐藏输入框清空，否则下一题会从上一题的残留字母接着打。
+	if OS.has_feature("web") and old_index != int(data.get("index", 0)):
+		JavaScriptBridge.eval("window.__lxyKbd&&window.lxyOpenKbd&&window.__lxyKbd.on?window.lxyOpenKbd(''):0", true)
 	if (action != "tick" and not controls_only) or page=="result" or (old_index != int(data.get("index", 0)) and not controls_only) or old_chanting != data.get("chanting", false):
 		rebuild()
 	if controls_only: _update_battle_controls()
@@ -150,6 +205,10 @@ func resume_word_input() -> void:
 	field.grab_focus()
 	# Focus and edit mode are distinct in Godot 4.5 (e.g. after pause).
 	if not field.is_editing():field.edit()
+	if OS.has_feature("web"):
+		_field_rect_sent = false
+		_publish_field_rect()
+		_soft_keyboard(true)
 
 func go(target: String) -> void:
 	if page == "battle" and target != "battle":
@@ -164,6 +223,10 @@ func go(target: String) -> void:
 	rebuild()
 
 func _focus_lost() -> void:
+	# 只在“有焦点→失焦”的边沿暂停一次：部分环境（无头浏览器、部分内置浏览器）
+	# 会反复派发 focus_exited，无条件暂停会让“继续”永远点不回来。
+	if not _win_focus:return
+	_win_focus = false
 	if page == "battle" and not data.get("paused", false):
 		paused_by_focus = true
 		bridge.request("pause", {"value": true})
@@ -171,6 +234,7 @@ func _focus_lost() -> void:
 		bridge.request("audio_stop")
 
 func _focus_gained() -> void:
+	_win_focus = true
 	if paused_by_focus:
 		paused_by_focus = false
 		say("你回来了。点击继续，接着把这场打完。")

@@ -113,3 +113,19 @@
 - 移动端 UI 侧实证（截图取证，非断言）：`harbor-1` 可经航路第 2 段选中并进关，页面为「听音后拼写」+ 顶部「▶ 听发音」+ 输入框 + 「提交单词」+ 右上「继续」；`stages[]` 中 `harbor-1` 解锁态与 `start` 行为一致（`start harbor-1` → `stage=听见海风 / listening`）。
 - 测试侧已确认的坑（写入脚本注释，防重复踩）：`tick` 参数名是 `delta`；`today` 计数字段是 `count`；`backup()` 返回字符串；`WordGame.command` 直调不驱动 Godot UI，外部 API 改动不会刷新 `h.data`，需 reload 或由 UI 自身发一次 request 才能看到新解锁态。
 - 未决观察项（非本轮引入，如实留档，待真机人工验）：headless 下战斗页顶栏按钮的 callback 可确认被执行（临时探针打出 `PROBE_PAUSE_CLICK paused=true`），但 `pause:false` 后 `paused` 仍为 `true`；航路页、启动页、计划页按钮在同一环境点击正常。判定与无头环境失焦/焦点事件缺失相关，真机需人工确认一次「继续」是否恢复。
+
+## 十、移动端软键盘（2026-12-26 · 移动端拼写关无法输入）
+
+> 症状（用户真机反馈）：移动端进了拼写关，点输入框**调不起系统键盘**，等于打不了字。
+> 原因：Godot 把 `LineEdit` 画在 canvas 上，移动端浏览器不会为 canvas 上的节点唤起输入法；本仓此前也没有任何承接输入法的 DOM 载体。
+
+| 编号 | 级别 | 现象 | 根因 | 处置 |
+|---|---|---|---|---|
+| K1 | P0 | 移动端拼写关/听力关无法输入英文 | canvas 渲染的 `LineEdit` 不触发系统键盘；`shell.html` 里只有 AI 配置用的三个 DOM input | 外壳新增隐藏 `#kbd`（`opacity:0` + 1px + `font-size:16px` 防 iOS 缩放），`input` 事件写 `window.__lxyKbd`（含 `seq` 递增），Enter 写 `enter`；Godot 侧 `resume_word_input` 唤起、`_process` 每帧按 `seq` 回写 `field.text`、`enter` 触发 `submit`；换题时清空隐藏 input，避免残留上一题字母 |
+| K2 | P1 | iOS 只在用户手势栈内允许 `focus()`，程序化唤起会失效 | — | `pointerdown` 捕获阶段兜底：输入态下点到输入框区域（Godot 把归一化矩形发布到 `window.__lxyField`）时补一次 `focus`，仍在手势栈内 |
+| K3 | P1 | 键盘弹出遮挡下半屏 | layout viewport 不变 | 键盘激活时按 `visualViewport.height` 收 `main` 高度，`ResizeObserver` 触发重算，画布等比缩小、输入区保持可见 |
+| K4 | P1 | 点「继续」恢复后立刻又被暂停，抢不到输入态 | `_focus_lost` 无条件发 `pause:true`；无头/部分内置浏览器反复派发 `focus_exited`，形成"继续→立刻暂停"循环 | `_focus_lost` 加 `_win_focus` 边沿守卫，只承认"有焦点→失焦"那一次；`_focus_gained` 复位 |
+
+- 自动验（真浏览器 + 移动视口 844×390，走 UI 点击而非 API）：进拼写关 → 点「继续」→ `paused=false` → `document.activeElement` 为 `#kbd` → `keyboard.type(word)` → `kbd.value` 同步 → 回车 → `hits=1 / correct=true`。
+- 未决观察项：控制台仍有 `Condition "!is_inside_tree()" is true`（`can_process`），出现在 rebuild 移除旧节点之后，本轮新增代码已全部加 `is_inside_tree()` 守卫、且不影响提交与结算，判定为既有路径遗留，待单独收口。
+- 真机仍需人工确认：iOS 横屏下键盘弹出后的可视区收缩手感、以及 `enterkeyhint=go` 是否直接提交。
