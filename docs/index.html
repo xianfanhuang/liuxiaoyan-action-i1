@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>刘晓艳行动 · i+1 版｜可理解输入</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="刘晓艳行动 · i+1">
+<meta property="og:description" content="雾起山谷，一词一程。可理解输入驱动的英文远征。">
+<meta property="og:image" content="index.png">
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -9,6 +13,27 @@
 :root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#0d1512;color:#edf7ef}*{box-sizing:border-box}body{margin:0;overflow:hidden}main{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}header{display:flex;align-items:center;gap:8px;padding:3px 12px;color:#bdd6c5;font-size:13px}header span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button{flex:none}button{cursor:pointer;font:inherit;color:inherit;border:1px solid #4c6455;background:#17251e;padding:.35em .8em}section{position:relative;flex:1}canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);outline:0;touch-action:none}aside{position:fixed;inset:0;background:radial-gradient(ellipse at center,#213d2c,#090e0d 72%);display:grid;place-content:center;text-align:center;padding:16px}aside img{width:min(280px,62vw);height:60px;object-fit:cover;object-position:50% 49.5%;margin:auto}progress{width:min(360px,75vw);accent-color:#82ffaa}aside button{color:#102218;background:#93f9ad;padding:.65em 2em;font-weight:700}aside button:disabled{opacity:.45}#status{min-height:1.5em}#rotate{display:none}@media(orientation:portrait) and (pointer:coarse){#rotate{display:inline}}@media(max-width:430px){header{font-size:12px;gap:5px;padding:3px 8px}header button{padding:.35em .55em}#rotate{display:none!important}}[hidden]{display:none!important}
   dialog{border:1px solid #4c6455;background:#101b16;color:#edf7ef;padding:18px;max-width:min(420px,92vw)}dialog::backdrop{background:rgba(6,10,8,.72)}dialog label{display:block;margin:0 0 10px;font-size:13px;color:#bdd6c5}dialog input{display:block;width:100%;margin-top:4px;padding:.5em .6em;background:#0b1310;border:1px solid #3c5145;color:#edf7ef;font:inherit}dialog menu{display:flex;gap:8px;justify-content:flex-end;padding:0;margin:12px 0 0}#aistate{font-size:12px;color:#8fae9a;min-height:1.4em;margin:0}
 #kbd{position:fixed;left:0;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;background:transparent;color:transparent;font-size:16px;z-index:-1;pointer-events:none}
+#loading{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:#0d1512;overflow:hidden}
+.boot-bg{position:absolute;inset:0;background:url('boot-bg.jpg') center/cover no-repeat;opacity:.4}
+#loading::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 62% at 50% 42%,rgba(13,21,18,.42),rgba(16,20,18,.80) 60%,rgba(13,21,18,.92))}
+#loading>*{position:relative}
+.brand{display:flex;flex-direction:column;align-items:center;gap:13px}
+.mark{width:74px;height:74px;filter:drop-shadow(0 0 14px rgba(142,255,176,.18))}
+.name{margin:0;font-size:29px;font-weight:300;letter-spacing:.34em;text-indent:.34em;color:#f0f2ec}
+.rule{display:flex;align-items:center;gap:10px}
+.rule span{width:34px;height:1px;background:#3c4941}
+.rule i{width:5px;height:5px;background:#8effb0;border-radius:50%}
+.tagline{margin:0;font-size:11px;letter-spacing:.28em;text-indent:.28em;color:#a8b2a8}
+.poem{margin:0;font-size:13px;letter-spacing:.18em;text-indent:.18em;color:#78857c}
+.boot-progress{width:180px;height:1px}
+#progress{width:100%;height:1px;-webkit-appearance:none;appearance:none;background:#26322c}
+#progress::-webkit-progress-bar{background:#26322c}
+#progress::-webkit-progress-value{background:#8effb0}
+#status{min-height:1.4em;margin:0;font-size:12px;color:#8fae9a;letter-spacing:.12em}
+#start{cursor:pointer;font:inherit;letter-spacing:.24em;text-indent:.24em;color:#f0f2ec;background:transparent;border:1px solid #3c4941;padding:.7em 2.4em;border-radius:2px}
+#start:hover:not(:disabled){border-color:#8effb0;color:#8effb0}
+#start:disabled{opacity:.45}
+.credit{position:absolute;bottom:14px;margin:0;font-size:9px;letter-spacing:.12em;color:#5d6b62}
 </style></head><body>
 <input id="kbd" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-hidden="true" tabindex="-1">
 <main><header><span>本机存档 <b id="rotate">· 请横置手机</b></span><button id="aiopen">AI 讲解</button><button id="backup">导出进度</button><button id="full">全屏</button></header>
@@ -20,9 +45,9 @@
 <p id="aistate">答错的词可以点“AI 讲解”，用一句话讲清容易混的地方。</p>
 <menu><button value="cancel">关闭</button><button type="button" id="aitest">测试</button><button value="save" id="aisave">保存</button></menu>
 </form></dialog>
-<aside id="loading"><img src="wordmark.png" alt="刘晓艳行动"><p>四级 · 六级 · 考研</p><progress id="progress" max="1"></progress><p id="status" role="status">正在整备游戏资源</p><button disabled id="start">开始行动</button></aside>
+<aside id="loading"><div class="boot-bg"></div><div class="brand"><svg class="mark" viewBox="0 0 128 128" aria-hidden="true"><path d="M64 16 L112 104 L16 104 Z" fill="none" stroke="#8effb0" stroke-width="2" stroke-linejoin="round" opacity=".85"/><line x1="30" y1="100" x2="98" y2="30" stroke="#8effb0" stroke-width="1" opacity=".28"/><path d="M40 90 L56 90 L56 72 L72 72 L72 54 L88 54" fill="none" stroke="#f0f2ec" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="54" r="4.5" fill="#ff9b54"/></svg><h1 class="name">刘晓艳行动</h1><div class="rule"><span></span><i></i><span></span></div><p class="tagline">i+1 · COMPREHENSIBLE INPUT</p><p class="poem">雾起山谷，一词一程。</p></div><div class="boot-progress"><progress id="progress" max="1"></progress></div><p id="status" role="status">正在整备游戏资源</p><button disabled id="start">开始行动</button><p class="credit">基于上游 fork · 玩法与美术版权见仓库许可</p></aside>
 <script src="learning.js"></script><script src="index.js"></script><script>
-const cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":34323164,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":34295124,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const $=selector=>document.querySelector(selector);
 cfg.canvasResizePolicy=0;
 cfg.onProgress=(n,total)=>{if(total)$('#progress').value=n/total};

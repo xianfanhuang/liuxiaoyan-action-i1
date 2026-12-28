@@ -5,8 +5,8 @@ const T = preload("res://scripts/design_tokens.gd")
 const MAIN_SCENE = "res://scenes/main.tscn"
 const MAX_PARALLEL = 4
 const BRIDGE_TIMEOUT = 25.0
-var icon: Texture2D = preload("res://assets/branding/demulan-emblem-v17.png")
-var wordmark: Texture2D = preload("res://assets/branding/wordmark-v41.tres")
+var icon: Texture2D = preload("res://assets/branding/brand-badge-v1.png")
+var wordmark: Texture2D = preload("res://assets/branding/brand-wordmark-v2.png")
 var font: Font
 var mono: Font
 var shield: Control

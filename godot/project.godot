@@ -18,7 +18,7 @@ run/main_scene="res://scenes/boot.tscn"
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0, 0, 0, 1)
 config/features=PackedStringArray("4.5", "GL Compatibility")
-config/icon="res://assets/branding/demulan-emblem-v17.png"
+config/icon="res://assets/branding/brand-badge-v1.png"
 config/windows_native_icon="res://assets/branding/demulan-v17.ico"
 
 [audio]

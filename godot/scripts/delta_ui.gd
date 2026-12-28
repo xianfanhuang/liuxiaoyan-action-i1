@@ -93,11 +93,11 @@ func _ready() -> void:
 		icon.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 		textures["skill_"+key]=icon
 	var brand_icon=CanvasTexture.new()
-	brand_icon.diffuse_texture=load("res://assets/branding/demulan-emblem-v17.png")
+	brand_icon.diffuse_texture=load("res://assets/branding/brand-badge-v1.png")
 	brand_icon.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	textures["brand_icon"]=brand_icon
 	var brand_wordmark=CanvasTexture.new()
-	brand_wordmark.diffuse_texture=load("res://assets/branding/wordmark-v41.tres")
+	brand_wordmark.diffuse_texture=load("res://assets/branding/brand-wordmark-v2.png")
 	brand_wordmark.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	textures["brand_wordmark"]=brand_wordmark
 	textures["battle_stage"]=load("res://assets/generated/zero-dam-battle-v15.png")
